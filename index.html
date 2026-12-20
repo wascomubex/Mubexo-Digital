@@ -179,14 +179,15 @@ footer{padding:0 max(4vw,16px) 26px;overflow:hidden}
 /* sound */
 #snd{position:relative}
 #snd .eq{display:flex;gap:2px;align-items:end;height:16px}
-#snd .eq i{width:2.5px;height:3px;background:#fff;border-radius:2px;transition:height .3s}
+#snd .eq i{width:2.5px;height:6px;background:#fff;border-radius:2px;transition:height .3s}
 .sound-on #snd .eq i{background:var(--gold);animation:eq 1s ease-in-out infinite}
+.sound-on #snd .eq i:nth-child(2){height:11px}#snd .eq i:nth-child(3){height:8px}#snd .eq i:nth-child(4){height:13px}
 .sound-on #snd .eq i:nth-child(2){animation-delay:-.4s}.sound-on #snd .eq i:nth-child(3){animation-delay:-.7s}.sound-on #snd .eq i:nth-child(4){animation-delay:-.2s}
 @keyframes eq{0%,100%{height:4px}50%{height:15px}}
 .snd-hint{position:absolute;bottom:22px;left:max(4vw,16px);display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);color:#d9d9d6;border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .snd-hint:hover{border-color:var(--gold);color:var(--gold)}
 .sound-on .snd-hint .off,.snd-hint .on{display:none}.sound-on .snd-hint .on{display:inline}
-@media(max-width:600px){.snd-hint{left:50%;transform:translateX(-50%);bottom:64px}.scroll-cue{bottom:22px}}
+@media(max-width:760px),(max-height:760px){.snd-hint{position:static;transform:none;margin-top:22px}}
 /* cursor */
 #cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(242,183,5,.8);border-radius:50%;pointer-events:none;z-index:60;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;opacity:0;mix-blend-mode:difference}
 #cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(242,183,5,.15)}
@@ -237,7 +238,7 @@ footer{padding:0 max(4vw,16px) 26px;overflow:hidden}
   <a class="btn g wa" href="#contact">Message me on WhatsApp</a>
   <a class="btn o" href="#work">See my work</a>
  </div>
- <button class="snd-hint mono" type="button" id="snd2"><span class="off">♪ Turn on sound</span><span class="on">♪ Sound on</span></button>
+ <button class="snd-hint mono" type="button" id="snd2"><span class="off">♪ Tap anywhere for sound</span><span class="on">♪ Sound on · tap to mute</span></button>
  <span class="scroll-cue mono" aria-hidden="true">Scroll ↓</span>
 </header>
 
@@ -546,44 +547,68 @@ $("yr").textContent = new Date().getFullYear();
   document.addEventListener("pointerleave",()=>cur.classList.remove("live"));}
 
  /* ===== sound (all synthesised in the browser, nothing to download) =====
-    Soft music box over warm pads in D major, with a real reverb.
-    Interface sounds are notes from the same scale, so hovering plays along. */
- let ctx=null,master=null,dry=null,wet=null,on=false,loopT=0,chordI=0,padNodes=[];
+    Light lo-fi ambient in D major: soft bass, warm pads, music-box arpeggio.
+    Plus: whoosh while scrolling, a note as each section appears, a tap on every click. */
+ let ctx=null,master=null,dry=null,wet=null,on=false,timer=0,nextT=0,step=0,barN=0,noiseBuf=null,scrollG=null,scrollF=null;
  const hz=m=>440*Math.pow(2,(m-69)/12);
- const CHORDS=[[50,57,61,64,66],[47,54,57,61,62],[43,50,54,57,62],[45,52,57,59,64]]; // Dmaj9 · Bm9 · Gmaj7 · Aadd9 (midi)
- const SCALE=[74,76,78,81,83,86,88,90,93]; // D major pentatonic, bright octave
+ const BPM=76,S16=60/BPM/4;
+ const CH=[{r:38,t:[62,66,69,73,76]},{r:35,t:[59,62,66,69,73]},{r:31,t:[59,62,66,67,71]},{r:33,t:[57,61,64,66,69]}]; // Dmaj9 Bm9 Gmaj7 A6/9
+ const SCALE=[74,76,78,81,83,86,88,90,93];
  const build=()=>{
   ctx=new (window.AudioContext||window.webkitAudioContext)();
   master=ctx.createGain();master.gain.value=0;
-  const warm=ctx.createBiquadFilter();warm.type="highshelf";warm.frequency.value=5000;warm.gain.value=-6;
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.attack.value=.02;comp.release.value=.4;
+  const warm=ctx.createBiquadFilter();warm.type="lowpass";warm.frequency.value=7000;
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
   master.connect(warm);warm.connect(comp);comp.connect(ctx.destination);
-  // reverb: generated stereo impulse, about 4 seconds
-  const len=ctx.sampleRate*4,ir=ctx.createBuffer(2,len,ctx.sampleRate);
-  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<len;i++){lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.pow(1-i/len,3.2)}}
+  const len=Math.floor(ctx.sampleRate*2.4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<len;i++){lp=lp*.55+(Math.random()*2-1)*.45;d[i]=lp*Math.pow(1-i/len,3)}}
   const verb=ctx.createConvolver();verb.buffer=ir;
-  dry=ctx.createGain();dry.gain.value=.55;dry.connect(master);
-  wet=ctx.createGain();wet.gain.value=1;wet.connect(verb);verb.connect(master);
+  dry=ctx.createGain();dry.gain.value=.8;dry.connect(master);
+  wet=ctx.createGain();wet.gain.value=.45;wet.connect(verb);verb.connect(master);
+  noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  // scroll whoosh: filtered noise whose level follows scroll speed
+  const ns=ctx.createBufferSource();ns.buffer=noiseBuf;ns.loop=true;scrollF=ctx.createBiquadFilter();scrollF.type="bandpass";scrollF.frequency.value=800;scrollF.Q.value=.8;
+  scrollG=ctx.createGain();scrollG.gain.value=0;ns.connect(scrollF);scrollF.connect(scrollG);out(scrollG,0,.6);ns.start();
  };
- const out=(node,pan=0,send=1)=>{const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=pan;node.connect(p);p.connect(dry);const s=ctx.createGain();s.gain.value=send;p.connect(s);s.connect(wet)};
- // music-box / soft piano note
- const note=(m,g=.05,when=0,decay=2.2,pan=0)=>{if(!ctx)return;const t=ctx.currentTime+when,f=hz(m),e=ctx.createGain();
-  [[1,1],[2,.22],[3,.06]].forEach(([k,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f*k;o.detune.value=(Math.random()-.5)*6;og.gain.value=a;o.connect(og);og.connect(e);o.start(t);o.stop(t+decay+.1)});
-  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.006);e.gain.exponentialRampToValueAtTime(g*.35,t+.18);e.gain.exponentialRampToValueAtTime(.0001,t+decay);out(e,pan,1)};
- // warm pad chord that swells in and fades out
- const pad=(ch,dur)=>{const t=ctx.currentTime,lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1300,t+dur*.5);lp.frequency.linearRampToValueAtTime(600,t+dur+3);lp.Q.value=.3;
-  const e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(1,t+3);e.gain.setValueAtTime(1,t+dur);e.gain.linearRampToValueAtTime(0,t+dur+4);lp.connect(e);out(e,0,1.3);
-  ch.forEach((m,i)=>[-5,5].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=i===0?"sine":"triangle";o.frequency.value=hz(m+12);o.detune.value=d;g.gain.value=i===0?.03:.012;o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+4.2)}));};
- // generative melody: short phrases with rests, always in key
- let pos=3;
- const phrase=()=>{const n=3+Math.floor(Math.random()*4),step=.42+Math.random()*.18;let w=.2;
-  for(let i=0;i<n;i++){pos=Math.max(0,Math.min(SCALE.length-1,pos+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));note(SCALE[pos],.032+Math.random()*.012,w,2.6,(Math.random()-.5)*.8);w+=step*(Math.random()<.25?2:1)}};
- const tickBar=()=>{if(!on)return;const ch=CHORDS[chordI];chordI=(chordI+1)%CHORDS.length;pad(ch,8);note(ch[0]+12,.022,0,4,0);if(Math.random()<.8)setTimeout(()=>on&&phrase(),1200+Math.random()*1800);if(Math.random()<.5)setTimeout(()=>on&&phrase(),5200)};
- const sched=()=>{tickBar();loopT=setInterval(tickBar,8000)};
- const unsched=()=>clearInterval(loopT);
- // interface sounds: tiny glassy notes in the same key
- let lastUi=0;
- const ui=(m,g)=>{if(!ctx||!on)return;const n=performance.now();if(n-lastUi<55)return;lastUi=n;note(m,g,0,.9,(Math.random()-.5)*.4)};
+ const out=(node,pan=0,send=1)=>{let n=node;if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;node.connect(p);n=p}n.connect(dry);if(send){const s=ctx.createGain();s.gain.value=send;n.connect(s);s.connect(wet)}};
+ // music box / soft keys
+ const pluck=(m,g,t,decay=1.6,pan=0,send=1)=>{const f=hz(m),e=ctx.createGain();
+  [[1,1],[2,.18],[4,.04]].forEach(([k,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=f*k;og.gain.value=a;o.connect(og);og.connect(e);o.start(t);o.stop(t+decay+.05)});
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.005);e.gain.exponentialRampToValueAtTime(g*.3,t+.15);e.gain.exponentialRampToValueAtTime(.0001,t+decay);out(e,pan,send)};
+ // soft round bass (sine + a little octave so phone speakers can hear it)
+ const bass=(m,g,t,dur)=>{const e=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=380;
+  [[1,1,"sine"],[2,.35,"triangle"]].forEach(([k,a,ty])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=hz(m)*k;og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1)});
+  lp.connect(e);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.03);e.gain.exponentialRampToValueAtTime(g*.5,t+dur*.5);e.gain.exponentialRampToValueAtTime(.0001,t+dur);out(e,0,0)};
+ // airy pad
+ const pad=(notes,t,dur)=>{const lp=ctx.createBiquadFilter(),e=ctx.createGain();lp.type="lowpass";lp.frequency.value=1100;lp.Q.value=.2;lp.connect(e);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(1,t+1.2);e.gain.setValueAtTime(1,t+dur-.6);e.gain.linearRampToValueAtTime(0,t+dur+.8);out(e,0,1);
+  notes.slice(0,4).forEach((m,i)=>[-4,4].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=hz(m);o.detune.value=d;g.gain.value=.0065;o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+.9)}))};
+ // brushed shaker
+ const shaker=(g,t)=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),e=ctx.createGain();s.buffer=noiseBuf;f.type="highpass";f.frequency.value=6000;
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.004);e.gain.exponentialRampToValueAtTime(.0001,t+.06);s.connect(f);f.connect(e);out(e,.3,0);s.start(t,Math.random());s.stop(t+.08)};
+ // soft felt kick for the "bass" pulse
+ const thump=(g,t)=>{const o=ctx.createOscillator(),e=ctx.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(e);out(e,0,0);o.start(t);o.stop(t+.32)};
+ const ARP=[0,3,6,8,11,14];
+ const play=(st,t)=>{const c=CH[barN%CH.length];
+  if(st===0){pad(c.t,t,S16*16);bass(c.r,.17,t,S16*7);thump(.12,t)}
+  if(st===8){bass(c.r+7,.11,t,S16*5)}
+  if(st===10&&barN%2)thump(.07,t);
+  if(st===14&&barN%2)bass(c.r+12,.07,t,S16*2);
+  if(st%4===2)shaker(.011,t);
+  if(ARP.includes(st)&&Math.random()<.82){const n=c.t[(ARP.indexOf(st)+barN)%c.t.length]+12;pluck(n,.022,t,1.4,(Math.random()-.5)*.7)}
+  if(barN%4===3&&st===12)pluck(SCALE[Math.floor(Math.random()*5)+2],.03,t,2.4,0);
+ };
+ const tick=()=>{const now=ctx.currentTime;if(nextT<now)nextT=now+.05;
+  while(nextT<now+.2){play(step,nextT);nextT+=S16;step=(step+1)%16;if(step===0)barN++}};
+ const sched=()=>{clearInterval(timer);nextT=ctx.currentTime+.1;step=0;timer=setInterval(tick,40)};
+ const unsched=()=>clearInterval(timer);
+ // one-shot effects for the interface
+ const fx=(fn)=>{if(ctx&&on)fn(ctx.currentTime)};
+ const tap=()=>fx(t=>{pluck(86,.035,t,.5,0,.4);pluck(93,.02,t+.045,.6,0,.4)});
+ const hoverNote=i=>fx(t=>pluck(SCALE[i%SCALE.length],.012,t,.7,(Math.random()-.5)*.4,.6));
+ const key=()=>fx(t=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),e=ctx.createGain();s.buffer=noiseBuf;f.type="bandpass";f.frequency.value=3200;f.Q.value=2;e.gain.setValueAtTime(.02,t);e.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(f);f.connect(e);out(e,0,0);s.start(t,Math.random());s.stop(t+.05)});
+ const sectionChime=i=>fx(t=>{const c=CH[barN%CH.length];pluck(c.t[i%c.t.length]+12,.026,t,2.2,-.2);pluck(c.t[(i+2)%c.t.length]+12,.018,t+.09,2.2,.2)});
  const btns=[document.getElementById("snd"),document.getElementById("snd2")];
  const setUI=()=>{root.classList.toggle("sound-on",on);btns[0].setAttribute("aria-pressed",on);btns[0].setAttribute("aria-label",on?"Turn sound off":"Turn sound on")};
  let unlockEl=null;
@@ -593,18 +618,34 @@ $("yr").textContent = new Date().getFullYear();
    unlockEl=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"})));unlockEl.loop=true;unlockEl.setAttribute("playsinline","");}
   const pr=unlockEl.play();if(pr&&pr.catch)pr.catch(()=>{});
   const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0);};
- const soundOn=()=>{if(!ctx)build();unlock();ctx.resume();on=true;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(2.2,t+2);
-  [74,78,81,86].forEach((m,i)=>note(m,.04,i*.11,2.4,(i-1.5)*.25));unsched();setTimeout(()=>{if(on)sched()},900);setUI();try{localStorage.setItem("mubexo-sound","1")}catch(e){}};
- const soundOff=()=>{on=false;unsched();if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1);setTimeout(()=>{if(!on){ctx.suspend();if(unlockEl)unlockEl.pause()}},1100)}setUI();try{localStorage.setItem("mubexo-sound","0")}catch(e){}};
+ const VOL=.9;
+ const soundOn=()=>{if(!ctx)build();unlock();on=true;setUI();
+  const go=()=>{const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(VOL,t+1.5);[74,78,81,86].forEach((m,i)=>pluck(m,.03,t+i*.1,1.8,(i-1.5)*.25));sched()};
+  const r=ctx.resume();if(r&&r.then)r.then(()=>{if(on)go()});else go();
+  try{localStorage.setItem("mubexo-sound","1")}catch(e){}};
+ const soundOff=()=>{on=false;unsched();if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!on){ctx.suspend();if(unlockEl)unlockEl.pause()}},700)}setUI();try{localStorage.setItem("mubexo-sound","0")}catch(e){}};
  btns.forEach(b=>b.addEventListener("click",()=>on?soundOff():soundOn()));
- let want=false;try{want=localStorage.getItem("mubexo-sound")==="1"}catch(e){}
- if(want){const first=e=>{if(e.target.closest("#snd,#snd2"))return;removeEventListener("pointerdown",first,true);if(!on)soundOn()};addEventListener("pointerdown",first,true)}
- document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
- // hovering a list plays it like a scale: each row is the next note up
- let lastHover=null;
- document.addEventListener("pointerover",e=>{const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button,.pr");
-  if(el&&el!==lastHover){lastHover=el;const sib=[...el.parentElement.children].indexOf(el);ui(SCALE[Math.max(0,sib)%SCALE.length]+12*(el.matches(".btn")?0:0),.016)}else if(!el)lastHover=null});
- document.addEventListener("click",e=>{const el=e.target.closest("a,button,summary");if(!el||el.matches("#snd,#snd2"))return;ui(81,.035);setTimeout(()=>{lastUi=0;ui(86,.028)},70)});
+ // Browsers only allow sound after the visitor taps, clicks or presses a key.
+ // So sound starts on the first one anywhere, unless they switched it off before.
+ let pref=null;try{pref=localStorage.getItem("mubexo-sound")}catch(e){}
+ if(pref!=="0"){const evs=["pointerdown","keydown","touchend"],first=e=>{if(e.target.closest&&e.target.closest("#snd,#snd2"))return;evs.forEach(v=>removeEventListener(v,first,true));if(!on)soundOn()};evs.forEach(v=>addEventListener(v,first,true))}
+ document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;if(document.hidden){unsched();ctx.suspend()}else{ctx.resume().then(()=>{if(on)sched()})}});
+ // every button, link and form field gets a soft tap
+ document.addEventListener("pointerdown",e=>{const el=e.target.closest("a,button,summary,select,input,textarea,label,.wk,.row");if(el&&!el.matches("#snd,#snd2"))tap()});
+ document.addEventListener("keydown",e=>{if(e.target.matches&&e.target.matches("input,textarea"))key();else if(e.key==="Enter"||e.key===" ")tap()});
+ // hover (mouse only): rows and cards play up the scale
+ let lastHover=null,lastHT=0;
+ document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button,.pr,.st,.perks div");
+  if(el&&el!==lastHover){lastHover=el;const n=performance.now();if(n-lastHT>60){lastHT=n;hoverNote(Math.max(0,[...el.parentElement.children].indexOf(el)))}}else if(!el)lastHover=null});
+ // scrolling: a soft whoosh that follows your speed
+ let lastY=scrollY,lastS=performance.now(),quiet=0;
+ addEventListener("scroll",()=>{const n=performance.now(),dy=Math.abs(scrollY-lastY),dt=Math.max(16,n-lastS);lastY=scrollY;lastS=n;if(!ctx||!on)return;
+  const v=Math.min(1,dy/dt/4),t=ctx.currentTime;scrollG.gain.setTargetAtTime(.035*v+.004,t,.05);scrollF.frequency.setTargetAtTime(600+1600*v,t,.08);
+  clearTimeout(quiet);quiet=setTimeout(()=>{if(ctx)scrollG.gain.setTargetAtTime(0,ctx.currentTime,.18)},90)},{passive:true});
+ // a gentle chime as each section comes into view
+ const secs=[...document.querySelectorAll("header.hero,section,footer")];
+ const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&scrollY>40)sectionChime(secs.indexOf(e.target))}),{threshold:.35});
+ secs.forEach(s=>sio.observe(s));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
