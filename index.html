@@ -549,16 +549,16 @@ $("yr").textContent = new Date().getFullYear();
  /* ===== sound (all synthesised in the browser, nothing to download) =====
     Light lo-fi ambient in D major: soft bass, warm pads, music-box arpeggio.
     Plus: whoosh while scrolling, a note as each section appears, a tap on every click. */
- let ctx=null,master=null,dry=null,wet=null,on=false,timer=0,nextT=0,step=0,barN=0,noiseBuf=null,scrollG=null,scrollF=null;
+ let toneF=null,ctx=null,master=null,dry=null,wet=null,on=false,timer=0,nextT=0,step=0,barN=0,noiseBuf=null,scrollG=null,scrollF=null;
  const hz=m=>440*Math.pow(2,(m-69)/12);
  const BPM=76,S16=60/BPM/4;
  const CH=[{r:38,t:[62,66,69,73,76]},{r:35,t:[59,62,66,69,73]},{r:31,t:[59,62,66,67,71]},{r:33,t:[57,61,64,66,69]}]; // Dmaj9 Bm9 Gmaj7 A6/9
  const SCALE=[74,76,78,81,83,86,88,90,93];
  const build=()=>{
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC({latencyHint:"playback"})}catch(e){ctx=new AC()}
   master=ctx.createGain();master.gain.value=0;
-  const warm=ctx.createBiquadFilter();warm.type="lowpass";warm.frequency.value=7000;
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+  const warm=ctx.createBiquadFilter();warm.type="lowpass";warm.frequency.value=2800;warm.Q.value=.5;toneF=warm;
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=20;comp.ratio.value=2;comp.attack.value=.02;comp.release.value=.4;
   master.connect(warm);warm.connect(comp);comp.connect(ctx.destination);
   const len=Math.floor(ctx.sampleRate*2.4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<len;i++){lp=lp*.55+(Math.random()*2-1)*.45;d[i]=lp*Math.pow(1-i/len,3)}}
@@ -566,15 +566,12 @@ $("yr").textContent = new Date().getFullYear();
   dry=ctx.createGain();dry.gain.value=.8;dry.connect(master);
   wet=ctx.createGain();wet.gain.value=.45;wet.connect(verb);verb.connect(master);
   noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  // scroll whoosh: filtered noise whose level follows scroll speed
-  const ns=ctx.createBufferSource();ns.buffer=noiseBuf;ns.loop=true;scrollF=ctx.createBiquadFilter();scrollF.type="bandpass";scrollF.frequency.value=800;scrollF.Q.value=.8;
-  scrollG=ctx.createGain();scrollG.gain.value=0;ns.connect(scrollF);scrollF.connect(scrollG);out(scrollG,0,.6);ns.start();
  };
  const out=(node,pan=0,send=1)=>{let n=node;if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;node.connect(p);n=p}n.connect(dry);if(send){const s=ctx.createGain();s.gain.value=send;n.connect(s);s.connect(wet)}};
  // music box / soft keys
  const pluck=(m,g,t,decay=1.6,pan=0,send=1)=>{const f=hz(m),e=ctx.createGain();
   [[1,1],[2,.18],[4,.04]].forEach(([k,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=f*k;og.gain.value=a;o.connect(og);og.connect(e);o.start(t);o.stop(t+decay+.05)});
-  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.005);e.gain.exponentialRampToValueAtTime(g*.3,t+.15);e.gain.exponentialRampToValueAtTime(.0001,t+decay);out(e,pan,send)};
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(g*.3,t+.18);e.gain.exponentialRampToValueAtTime(.0001,t+decay);out(e,pan,send)};
  // soft round bass (sine + a little octave so phone speakers can hear it)
  const bass=(m,g,t,dur)=>{const e=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=380;
   [[1,1,"sine"],[2,.35,"triangle"]].forEach(([k,a,ty])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=hz(m)*k;og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+.1)});
@@ -595,20 +592,19 @@ $("yr").textContent = new Date().getFullYear();
   if(st===8){bass(c.r+7,.11,t,S16*5)}
   if(st===10&&barN%2)thump(.07,t);
   if(st===14&&barN%2)bass(c.r+12,.07,t,S16*2);
-  if(st%4===2)shaker(.011,t);
   if(ARP.includes(st)&&Math.random()<.82){const n=c.t[(ARP.indexOf(st)+barN)%c.t.length]+12;pluck(n,.022,t,1.4,(Math.random()-.5)*.7)}
   if(barN%4===3&&st===12)pluck(SCALE[Math.floor(Math.random()*5)+2],.03,t,2.4,0);
  };
- const tick=()=>{const now=ctx.currentTime;if(nextT<now)nextT=now+.05;
-  while(nextT<now+.2){play(step,nextT);nextT+=S16;step=(step+1)%16;if(step===0)barN++}};
- const sched=()=>{clearInterval(timer);nextT=ctx.currentTime+.1;step=0;timer=setInterval(tick,40)};
+ const tick=()=>{const now=ctx.currentTime;if(nextT<now)nextT=now+.1;
+  while(nextT<now+.7){play(step,nextT);nextT+=S16;step=(step+1)%16;if(step===0)barN++}};
+ const sched=()=>{clearInterval(timer);nextT=ctx.currentTime+.1;step=0;timer=setInterval(tick,60)};
  const unsched=()=>clearInterval(timer);
  // one-shot effects for the interface
  const fx=(fn)=>{if(ctx&&on)fn(ctx.currentTime)};
  const tap=()=>fx(t=>{pluck(86,.035,t,.5,0,.4);pluck(93,.02,t+.045,.6,0,.4)});
  const hoverNote=i=>fx(t=>pluck(SCALE[i%SCALE.length],.012,t,.7,(Math.random()-.5)*.4,.6));
- const key=()=>fx(t=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),e=ctx.createGain();s.buffer=noiseBuf;f.type="bandpass";f.frequency.value=3200;f.Q.value=2;e.gain.setValueAtTime(.02,t);e.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(f);f.connect(e);out(e,0,0);s.start(t,Math.random());s.stop(t+.05)});
- const sectionChime=i=>fx(t=>{const c=CH[barN%CH.length];pluck(c.t[i%c.t.length]+12,.026,t,2.2,-.2);pluck(c.t[(i+2)%c.t.length]+12,.018,t+.09,2.2,.2)});
+ let lastKey=0;const key=()=>{const n=performance.now();if(n-lastKey<45)return;lastKey=n;fx(t=>pluck(SCALE[Math.floor(Math.random()*SCALE.length)]+12,.006,t,.25,(Math.random()-.5)*.5,.3))};
+ let lastChime=0;const sectionChime=i=>{const n=performance.now();if(n-lastChime<900)return;lastChime=n;fx(t=>{const c=CH[barN%CH.length];pluck(c.t[i%c.t.length]+12,.026,t,2.2,-.2);pluck(c.t[(i+2)%c.t.length]+12,.018,t+.09,2.2,.2)})};
  const btns=[document.getElementById("snd"),document.getElementById("snd2")];
  const setUI=()=>{root.classList.toggle("sound-on",on);btns[0].setAttribute("aria-pressed",on);btns[0].setAttribute("aria-label",on?"Turn sound off":"Turn sound on")};
  let unlockEl=null;
@@ -631,17 +627,19 @@ $("yr").textContent = new Date().getFullYear();
  if(pref!=="0"){const evs=["pointerdown","keydown","touchend"],first=e=>{if(e.target.closest&&e.target.closest("#snd,#snd2"))return;evs.forEach(v=>removeEventListener(v,first,true));if(!on)soundOn()};evs.forEach(v=>addEventListener(v,first,true))}
  document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;if(document.hidden){unsched();ctx.suspend()}else{ctx.resume().then(()=>{if(on)sched()})}});
  // every button, link and form field gets a soft tap
- document.addEventListener("pointerdown",e=>{const el=e.target.closest("a,button,summary,select,input,textarea,label,.wk,.row");if(el&&!el.matches("#snd,#snd2"))tap()});
- document.addEventListener("keydown",e=>{if(e.target.matches&&e.target.matches("input,textarea"))key();else if(e.key==="Enter"||e.key===" ")tap()});
+ document.addEventListener("click",e=>{const el=e.target.closest("a,button,summary,select,input,textarea,label,.wk,.row");if(el&&!el.matches("#snd,#snd2"))tap()});
+ document.addEventListener("keydown",e=>{if(e.target.matches&&e.target.matches("input,textarea"))key();});
  // hover (mouse only): rows and cards play up the scale
  let lastHover=null,lastHT=0;
  document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button,.pr,.st,.perks div");
   if(el&&el!==lastHover){lastHover=el;const n=performance.now();if(n-lastHT>60){lastHT=n;hoverNote(Math.max(0,[...el.parentElement.children].indexOf(el)))}}else if(!el)lastHover=null});
- // scrolling: a soft whoosh that follows your speed
- let lastY=scrollY,lastS=performance.now(),quiet=0;
+ // scrolling: the music opens up and brightens while you scroll, plus one soft glide per gesture
+ let lastY=scrollY,lastS=performance.now(),quiet=0,moving=false;
  addEventListener("scroll",()=>{const n=performance.now(),dy=Math.abs(scrollY-lastY),dt=Math.max(16,n-lastS);lastY=scrollY;lastS=n;if(!ctx||!on)return;
-  const v=Math.min(1,dy/dt/4),t=ctx.currentTime;scrollG.gain.setTargetAtTime(.035*v+.004,t,.05);scrollF.frequency.setTargetAtTime(600+1600*v,t,.08);
-  clearTimeout(quiet);quiet=setTimeout(()=>{if(ctx)scrollG.gain.setTargetAtTime(0,ctx.currentTime,.18)},90)},{passive:true});
+  const v=Math.min(1,dy/dt/3),t=ctx.currentTime;toneF.frequency.setTargetAtTime(2800+4200*v,t,.12);
+  if(!moving){moving=true;const o=ctx.createOscillator(),e=ctx.createGain(),up=scrollY<lastY;o.frequency.setValueAtTime(up?520:880,t);o.frequency.exponentialRampToValueAtTime(up?880:520,t+.45);
+   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.012,t+.08);e.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(e);out(e,0,1);o.start(t);o.stop(t+.65)}
+  clearTimeout(quiet);quiet=setTimeout(()=>{moving=false;if(ctx)toneF.frequency.setTargetAtTime(2800,ctx.currentTime,.4)},160)},{passive:true});
  // a gentle chime as each section comes into view
  const secs=[...document.querySelectorAll("header.hero,section,footer")];
  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&scrollY>40)sectionChime(secs.indexOf(e.target))}),{threshold:.35});
