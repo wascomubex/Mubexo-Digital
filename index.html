@@ -545,33 +545,45 @@ $("yr").textContent = new Date().getFullYear();
   document.addEventListener("pointerover",e=>cur.classList.toggle("big",!!e.target.closest("a,button,summary,select,input,textarea")));
   document.addEventListener("pointerleave",()=>cur.classList.remove("live"));}
 
- /* ===== sound (all synthesised in the browser, nothing to download) ===== */
- let ctx=null,master=null,ambBus=null,fxBus=null,on=false,chordT=0,bellT=0,voices=[];
- const CH=[[440,554.37,659.25,830.61],[392,493.88,587.33,739.99],[349.23,440,523.25,659.25],[415.3,523.25,622.25,783.99]];
- let ci=0;
+ /* ===== sound (all synthesised in the browser, nothing to download) =====
+    Soft music box over warm pads in D major, with a real reverb.
+    Interface sounds are notes from the same scale, so hovering plays along. */
+ let ctx=null,master=null,dry=null,wet=null,on=false,loopT=0,chordI=0,padNodes=[];
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ const CHORDS=[[50,57,61,64,66],[47,54,57,61,62],[43,50,54,57,62],[45,52,57,59,64]]; // Dmaj9 · Bm9 · Gmaj7 · Aadd9 (midi)
+ const SCALE=[74,76,78,81,83,86,88,90,93]; // D major pentatonic, bright octave
  const build=()=>{
   ctx=new (window.AudioContext||window.webkitAudioContext)();
-  master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
-  const comp=ctx.createDynamicsCompressor();comp.connect(master);
-  // simple stereo-ish delay "space"
-  const dl=ctx.createDelay(1);dl.delayTime.value=.38;const fb=ctx.createGain();fb.gain.value=.42;const dlf=ctx.createBiquadFilter();dlf.type="lowpass";dlf.frequency.value=2400;
-  dl.connect(dlf);dlf.connect(fb);fb.connect(dl);dlf.connect(comp);
-  ambBus=ctx.createGain();ambBus.gain.value=.55;ambBus.connect(comp);ambBus.connect(dl);
-  fxBus=ctx.createGain();fxBus.gain.value=.5;fxBus.connect(comp);fxBus.connect(dl);
-  // pad voices
-  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;lp.Q.value=.6;lp.connect(ambBus);
-  const lfo=ctx.createOscillator();lfo.frequency.value=.05;const lfg=ctx.createGain();lfg.gain.value=900;lfo.connect(lfg);lfg.connect(lp.frequency);lfo.start();
-  for(let i=0;i<4;i++){const g=ctx.createGain();g.gain.value=.06;g.connect(lp);const os=[-6,6].map(d=>{const o=ctx.createOscillator();o.type=i===0?"triangle":"sawtooth";o.detune.value=d;o.frequency.value=CH[0][i];o.connect(g);o.start();return o});voices.push(os)}
-  // sub
-  const sub=ctx.createOscillator();sub.type="sine";sub.frequency.value=CH[0][0]/2;const sg=ctx.createGain();sg.gain.value=.08;sub.connect(sg);sg.connect(ambBus);sub.start();voices.push([sub]);
+  master=ctx.createGain();master.gain.value=0;
+  const warm=ctx.createBiquadFilter();warm.type="highshelf";warm.frequency.value=5000;warm.gain.value=-6;
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.attack.value=.02;comp.release.value=.4;
+  master.connect(warm);warm.connect(comp);comp.connect(ctx.destination);
+  // reverb: generated stereo impulse, about 4 seconds
+  const len=ctx.sampleRate*4,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<len;i++){lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.pow(1-i/len,3.2)}}
+  const verb=ctx.createConvolver();verb.buffer=ir;
+  dry=ctx.createGain();dry.gain.value=.55;dry.connect(master);
+  wet=ctx.createGain();wet.gain.value=1;wet.connect(verb);verb.connect(master);
  };
- const nextChord=()=>{ci=(ci+1)%CH.length;const t=ctx.currentTime;voices.forEach((os,i)=>os.forEach(o=>o.frequency.setTargetAtTime(i<4?CH[ci][i]:CH[ci][0]/2,t,1.2)))};
- const bell=(f,g=.07,when=0)=>{if(!ctx)return;const t=ctx.currentTime+when,o=ctx.createOscillator(),o2=ctx.createOscillator(),e=ctx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.01;
-  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(e);o2.connect(e);e.connect(fxBus);o.start(t);o2.start(t);o.stop(t+2.5);o2.stop(t+2.5)};
- const blip=(f,len=.05,g=.04,type="sine")=>{if(!ctx||!on)return;const t=ctx.currentTime,o=ctx.createOscillator(),e=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+len);e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(e);e.connect(fxBus);o.start(t);o.stop(t+len+.02)};
- const PENT=[880,987.77,1108.73,1318.51,1479.98,1760];
- const sched=()=>{chordT=setInterval(nextChord,9000);bellT=setInterval(()=>{if(Math.random()<.7)bell(PENT[Math.floor(Math.random()*PENT.length)],.07)},2600)};
- const unsched=()=>{clearInterval(chordT);clearInterval(bellT)};
+ const out=(node,pan=0,send=1)=>{const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=pan;node.connect(p);p.connect(dry);const s=ctx.createGain();s.gain.value=send;p.connect(s);s.connect(wet)};
+ // music-box / soft piano note
+ const note=(m,g=.05,when=0,decay=2.2,pan=0)=>{if(!ctx)return;const t=ctx.currentTime+when,f=hz(m),e=ctx.createGain();
+  [[1,1],[2,.22],[3,.06]].forEach(([k,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f*k;o.detune.value=(Math.random()-.5)*6;og.gain.value=a;o.connect(og);og.connect(e);o.start(t);o.stop(t+decay+.1)});
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.006);e.gain.exponentialRampToValueAtTime(g*.35,t+.18);e.gain.exponentialRampToValueAtTime(.0001,t+decay);out(e,pan,1)};
+ // warm pad chord that swells in and fades out
+ const pad=(ch,dur)=>{const t=ctx.currentTime,lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1300,t+dur*.5);lp.frequency.linearRampToValueAtTime(600,t+dur+3);lp.Q.value=.3;
+  const e=ctx.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(1,t+3);e.gain.setValueAtTime(1,t+dur);e.gain.linearRampToValueAtTime(0,t+dur+4);lp.connect(e);out(e,0,1.3);
+  ch.forEach((m,i)=>[-5,5].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=i===0?"sine":"triangle";o.frequency.value=hz(m+12);o.detune.value=d;g.gain.value=i===0?.03:.012;o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+4.2)}));};
+ // generative melody: short phrases with rests, always in key
+ let pos=3;
+ const phrase=()=>{const n=3+Math.floor(Math.random()*4),step=.42+Math.random()*.18;let w=.2;
+  for(let i=0;i<n;i++){pos=Math.max(0,Math.min(SCALE.length-1,pos+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));note(SCALE[pos],.032+Math.random()*.012,w,2.6,(Math.random()-.5)*.8);w+=step*(Math.random()<.25?2:1)}};
+ const tickBar=()=>{if(!on)return;const ch=CHORDS[chordI];chordI=(chordI+1)%CHORDS.length;pad(ch,8);note(ch[0]+12,.022,0,4,0);if(Math.random()<.8)setTimeout(()=>on&&phrase(),1200+Math.random()*1800);if(Math.random()<.5)setTimeout(()=>on&&phrase(),5200)};
+ const sched=()=>{tickBar();loopT=setInterval(tickBar,8000)};
+ const unsched=()=>clearInterval(loopT);
+ // interface sounds: tiny glassy notes in the same key
+ let lastUi=0;
+ const ui=(m,g)=>{if(!ctx||!on)return;const n=performance.now();if(n-lastUi<55)return;lastUi=n;note(m,g,0,.9,(Math.random()-.5)*.4)};
  const btns=[document.getElementById("snd"),document.getElementById("snd2")];
  const setUI=()=>{root.classList.toggle("sound-on",on);btns[0].setAttribute("aria-pressed",on);btns[0].setAttribute("aria-label",on?"Turn sound off":"Turn sound on")};
  let unlockEl=null;
@@ -580,19 +592,19 @@ $("yr").textContent = new Date().getFullYear();
    w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
    unlockEl=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"})));unlockEl.loop=true;unlockEl.setAttribute("playsinline","");}
   const pr=unlockEl.play();if(pr&&pr.catch)pr.catch(()=>{});
-  // a tiny silent buffer started inside the tap wakes Safari's audio
   const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0);};
- const soundOn=()=>{if(!ctx)build();unlock();ctx.resume();on=true;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(1,t+1.5);unsched();sched();[0,.12,.24].forEach((w,i)=>bell([659.25,880,1318.51][i],.12,w));setUI();try{localStorage.setItem("mubexo-sound","1")}catch(e){}};
- const soundOff=()=>{on=false;unsched();if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!on){ctx.suspend();if(unlockEl)unlockEl.pause()}},700)}setUI();try{localStorage.setItem("mubexo-sound","0")}catch(e){}};
+ const soundOn=()=>{if(!ctx)build();unlock();ctx.resume();on=true;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(2.2,t+2);
+  [74,78,81,86].forEach((m,i)=>note(m,.04,i*.11,2.4,(i-1.5)*.25));unsched();setTimeout(()=>{if(on)sched()},900);setUI();try{localStorage.setItem("mubexo-sound","1")}catch(e){}};
+ const soundOff=()=>{on=false;unsched();if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1);setTimeout(()=>{if(!on){ctx.suspend();if(unlockEl)unlockEl.pause()}},1100)}setUI();try{localStorage.setItem("mubexo-sound","0")}catch(e){}};
  btns.forEach(b=>b.addEventListener("click",()=>on?soundOff():soundOn()));
- // remember choice: browsers only allow audio after a tap/click, so resume on the first one
  let want=false;try{want=localStorage.getItem("mubexo-sound")==="1"}catch(e){}
  if(want){const first=e=>{if(e.target.closest("#snd,#snd2"))return;removeEventListener("pointerdown",first,true);if(!on)soundOn()};addEventListener("pointerdown",first,true)}
  document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
- // interface sounds
+ // hovering a list plays it like a scale: each row is the next note up
  let lastHover=null;
- document.addEventListener("pointerover",e=>{const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button");if(el&&el!==lastHover){lastHover=el;blip(1600+Math.random()*300,.05,.06)}else if(!el)lastHover=null});
- document.addEventListener("click",e=>{const el=e.target.closest("a,button,summary");if(!el||el.matches("#snd,#snd2"))return;blip(880,.12,.12,"triangle");setTimeout(()=>blip(1320,.12,.08,"triangle"),60)});
+ document.addEventListener("pointerover",e=>{const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button,.pr");
+  if(el&&el!==lastHover){lastHover=el;const sib=[...el.parentElement.children].indexOf(el);ui(SCALE[Math.max(0,sib)%SCALE.length]+12*(el.matches(".btn")?0:0),.016)}else if(!el)lastHover=null});
+ document.addEventListener("click",e=>{const el=e.target.closest("a,button,summary");if(!el||el.matches("#snd,#snd2"))return;ui(81,.035);setTimeout(()=>{lastUi=0;ui(86,.028)},70)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
