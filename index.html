@@ -547,7 +547,7 @@ $("yr").textContent = new Date().getFullYear();
 
  /* ===== sound (all synthesised in the browser, nothing to download) ===== */
  let ctx=null,master=null,ambBus=null,fxBus=null,on=false,chordT=0,bellT=0,voices=[];
- const CH=[[220,277.18,329.63,415.3],[196,246.94,293.66,369.99],[174.61,220,261.63,329.63],[207.65,261.63,311.13,392]];
+ const CH=[[440,554.37,659.25,830.61],[392,493.88,587.33,739.99],[349.23,440,523.25,659.25],[415.3,523.25,622.25,783.99]];
  let ci=0;
  const build=()=>{
   ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -559,23 +559,31 @@ $("yr").textContent = new Date().getFullYear();
   ambBus=ctx.createGain();ambBus.gain.value=.55;ambBus.connect(comp);ambBus.connect(dl);
   fxBus=ctx.createGain();fxBus.gain.value=.5;fxBus.connect(comp);fxBus.connect(dl);
   // pad voices
-  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.Q.value=.6;lp.connect(ambBus);
-  const lfo=ctx.createOscillator();lfo.frequency.value=.05;const lfg=ctx.createGain();lfg.gain.value=450;lfo.connect(lfg);lfg.connect(lp.frequency);lfo.start();
-  for(let i=0;i<4;i++){const g=ctx.createGain();g.gain.value=.045;g.connect(lp);const os=[-6,6].map(d=>{const o=ctx.createOscillator();o.type=i===0?"triangle":"sawtooth";o.detune.value=d;o.frequency.value=CH[0][i];o.connect(g);o.start();return o});voices.push(os)}
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;lp.Q.value=.6;lp.connect(ambBus);
+  const lfo=ctx.createOscillator();lfo.frequency.value=.05;const lfg=ctx.createGain();lfg.gain.value=900;lfo.connect(lfg);lfg.connect(lp.frequency);lfo.start();
+  for(let i=0;i<4;i++){const g=ctx.createGain();g.gain.value=.06;g.connect(lp);const os=[-6,6].map(d=>{const o=ctx.createOscillator();o.type=i===0?"triangle":"sawtooth";o.detune.value=d;o.frequency.value=CH[0][i];o.connect(g);o.start();return o});voices.push(os)}
   // sub
-  const sub=ctx.createOscillator();sub.type="sine";sub.frequency.value=CH[0][0]/2;const sg=ctx.createGain();sg.gain.value=.12;sub.connect(sg);sg.connect(ambBus);sub.start();voices.push([sub]);
+  const sub=ctx.createOscillator();sub.type="sine";sub.frequency.value=CH[0][0]/2;const sg=ctx.createGain();sg.gain.value=.08;sub.connect(sg);sg.connect(ambBus);sub.start();voices.push([sub]);
  };
  const nextChord=()=>{ci=(ci+1)%CH.length;const t=ctx.currentTime;voices.forEach((os,i)=>os.forEach(o=>o.frequency.setTargetAtTime(i<4?CH[ci][i]:CH[ci][0]/2,t,1.2)))};
  const bell=(f,g=.07,when=0)=>{if(!ctx)return;const t=ctx.currentTime+when,o=ctx.createOscillator(),o2=ctx.createOscillator(),e=ctx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.01;
   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(e);o2.connect(e);e.connect(fxBus);o.start(t);o2.start(t);o.stop(t+2.5);o2.stop(t+2.5)};
  const blip=(f,len=.05,g=.04,type="sine")=>{if(!ctx||!on)return;const t=ctx.currentTime,o=ctx.createOscillator(),e=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+len);e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(e);e.connect(fxBus);o.start(t);o.stop(t+len+.02)};
  const PENT=[880,987.77,1108.73,1318.51,1479.98,1760];
- const sched=()=>{chordT=setInterval(nextChord,9000);bellT=setInterval(()=>{if(Math.random()<.7)bell(PENT[Math.floor(Math.random()*PENT.length)]/2,.035)},2600)};
+ const sched=()=>{chordT=setInterval(nextChord,9000);bellT=setInterval(()=>{if(Math.random()<.7)bell(PENT[Math.floor(Math.random()*PENT.length)],.07)},2600)};
  const unsched=()=>{clearInterval(chordT);clearInterval(bellT)};
  const btns=[document.getElementById("snd"),document.getElementById("snd2")];
  const setUI=()=>{root.classList.toggle("sound-on",on);btns[0].setAttribute("aria-pressed",on);btns[0].setAttribute("aria-label",on?"Turn sound off":"Turn sound on")};
- const soundOn=()=>{if(!ctx)build();ctx.resume();on=true;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.9,t+2.5);unsched();sched();[0,.12,.24].forEach((w,i)=>bell([659.25,880,1318.51][i],.06,w));setUI();try{localStorage.setItem("mubexo-sound","1")}catch(e){}};
- const soundOff=()=>{on=false;unsched();if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!on)ctx.suspend()},700)}setUI();try{localStorage.setItem("mubexo-sound","0")}catch(e){}};
+ let unlockEl=null;
+ const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  if(!unlockEl){const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+   w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+   unlockEl=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"})));unlockEl.loop=true;unlockEl.setAttribute("playsinline","");}
+  const pr=unlockEl.play();if(pr&&pr.catch)pr.catch(()=>{});
+  // a tiny silent buffer started inside the tap wakes Safari's audio
+  const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0);};
+ const soundOn=()=>{if(!ctx)build();unlock();ctx.resume();on=true;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(1,t+1.5);unsched();sched();[0,.12,.24].forEach((w,i)=>bell([659.25,880,1318.51][i],.12,w));setUI();try{localStorage.setItem("mubexo-sound","1")}catch(e){}};
+ const soundOff=()=>{on=false;unsched();if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!on){ctx.suspend();if(unlockEl)unlockEl.pause()}},700)}setUI();try{localStorage.setItem("mubexo-sound","0")}catch(e){}};
  btns.forEach(b=>b.addEventListener("click",()=>on?soundOff():soundOn()));
  // remember choice: browsers only allow audio after a tap/click, so resume on the first one
  let want=false;try{want=localStorage.getItem("mubexo-sound")==="1"}catch(e){}
@@ -583,8 +591,8 @@ $("yr").textContent = new Date().getFullYear();
  document.addEventListener("visibilitychange",()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
  // interface sounds
  let lastHover=null;
- document.addEventListener("pointerover",e=>{const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button");if(el&&el!==lastHover){lastHover=el;blip(1600+Math.random()*300,.04,.025)}else if(!el)lastHover=null});
- document.addEventListener("click",e=>{const el=e.target.closest("a,button,summary");if(!el||el.matches("#snd,#snd2"))return;blip(520,.12,.06,"triangle");setTimeout(()=>blip(780,.12,.04,"triangle"),60)});
+ document.addEventListener("pointerover",e=>{const el=e.target.closest(".btn,.row,.wk,.nav a,.nav button,#menu a,.links a,summary,.seg button");if(el&&el!==lastHover){lastHover=el;blip(1600+Math.random()*300,.05,.06)}else if(!el)lastHover=null});
+ document.addEventListener("click",e=>{const el=e.target.closest("a,button,summary");if(!el||el.matches("#snd,#snd2"))return;blip(880,.12,.12,"triangle");setTimeout(()=>blip(1320,.12,.08,"triangle"),60)});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
