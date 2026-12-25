@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Live demo: 3D satellite property map · Mubexo Digital</title>
+<meta name="description" content="Try a live 3D satellite property map built by Mubexo Digital: zoom from space to the street, explore sample listings in 3D and see how a real estate platform can work.">
+<link rel="canonical" href="https://wascomubex.github.io/Mubexo-Digital/demo/maps.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<meta name="theme-color" content="#05070c">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#05070c}
+body{font:15px/1.5 "Inter Tight",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+#map{position:fixed;inset:0}
+.g{background:rgba(14,18,28,.66);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px -18px rgba(0,0,0,.6);border-radius:20px}
+.top{position:fixed;left:16px;right:16px;top:16px;z-index:6;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;text-decoration:none;color:#fff}
+.brand img{width:34px;height:34px;border-radius:10px}.brand b{display:block;font-size:15px;line-height:1.1}.brand small{color:#b8c0d4;font-size:12px}
+.places{display:flex;gap:6px;padding:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;max-width:max-content}
+.places::-webkit-scrollbar{display:none}
+.places button{white-space:nowrap;padding:8px 13px;border-radius:13px;font-size:14px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.places button.on{background:#f2b705;color:#1b1406;border-color:#f2b705}
+.cta{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;padding:12px 16px;border-radius:16px;background:linear-gradient(170deg,#ffe07a,#f2b705 45%,#d99a00);color:#111;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -10px rgba(242,183,5,.8)}
+.badge{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:5;padding:7px 13px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.badge i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pl 1.4s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}to{box-shadow:0 0 0 10px rgba(239,68,68,0)}}
+.list{position:fixed;right:16px;top:84px;bottom:16px;z-index:5;width:330px;padding:16px;display:flex;flex-direction:column;gap:10px;transform:translateX(120%);transition:transform .8s cubic-bezier(.2,1.1,.3,1)}
+.list.on{transform:none}
+.list h2{font-size:15px;display:flex;justify-content:space-between;align-items:center}.list h2 span{font-size:12px;color:#fcd34d;font-weight:600}
+#cards{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{display:flex;gap:12px;padding:9px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:.3s;text-align:left;width:100%}
+.card:hover{background:rgba(255,255,255,.1)}.card.act{background:rgba(242,183,5,.18);border-color:rgba(242,183,5,.6)}
+.card .ph{width:78px;height:64px;border-radius:11px;flex:none;background:#1f2937 center/cover}
+.card b{display:block;font-size:14px}.card small{display:block;color:#b8c0d4;font-size:12px}.card em{font-style:normal;color:#f6c94c;font-weight:800;font-size:14px}
+.list .note{font-size:12px;color:#9aa3b8;margin-top:auto}
+.pin{background:#111827;color:#fff;font:700 13px "Inter Tight",sans-serif;padding:6px 10px;border-radius:999px;border:2px solid #f2b705;box-shadow:0 8px 20px -6px rgba(0,0,0,.6);white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,background .3s}
+.pin.on{opacity:1;transform:none}.pin.act{background:#f2b705;color:#1b1406}
+.info{position:fixed;left:16px;bottom:16px;z-index:6;width:380px;padding:18px;transform:translateY(140%);transition:transform .8s cubic-bezier(.2,1.1,.3,1)}
+.info.on{transform:none}.info .x{position:absolute;right:10px;top:8px;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.08);font-size:18px}
+.info h3{font-size:20px;padding-right:30px}.info p{color:#b8c0d4;font-size:13px;margin:2px 0 12px}
+.info .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.info .row span{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px}
+.info .bt{display:flex;gap:10px;align-items:center}.info .bt b{font-size:22px;color:#f6c94c;flex:1}
+.info .bt button{background:#f2b705;color:#1b1406;border-radius:12px;padding:11px 16px;font-weight:700}
+.tools{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;gap:8px;padding:6px}
+.tools button{padding:9px 13px;border-radius:13px;font-size:14px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.tools button[aria-pressed=true]{background:rgba(242,183,5,.25);border-color:#f2b705}
+.info.on~.tools{opacity:0;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:20;padding:13px 18px;border-radius:14px;font-weight:600;background:#16a34a;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,1.3,.3,1);max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;padding:18px 22px;text-align:center;max-width:340px;transition:opacity .5s}
+.hint b{display:block;font-size:18px;margin-bottom:4px}.hint span{color:#c0c6d4;font-size:14px}
+.hint.off{opacity:0;pointer-events:none}
+.maplibregl-ctrl-attrib{font-size:10px!important}
+.maplibregl-ctrl-group{background:rgba(14,18,28,.7)!important;border:1px solid rgba(255,255,255,.16)}.maplibregl-ctrl-group button+button{border-top-color:rgba(255,255,255,.12)!important}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
+.maplibregl-ctrl-top-right{top:150px}
+@media(max-width:760px){
+ .brand div{display:none}.brand{padding:8px}
+ .cta{padding:11px 13px;font-size:14px}.cta span{display:none}
+ .top{flex-wrap:wrap}.places{order:3;flex-basis:100%;max-width:100%}
+ .badge{top:126px}
+ .list{left:10px;right:10px;top:auto;bottom:10px;width:auto;height:44vh;transform:translateY(120%)}
+ .list.min{transform:translateY(calc(100% - 52px))}
+ .list h2{cursor:pointer}
+ .info{left:10px;right:10px;bottom:10px;width:auto}
+ .tools{bottom:auto;top:166px;left:10px}
+ .list.on~.tools{display:none}
+ .maplibregl-ctrl-top-right{top:166px}
+}
+</style></head><body>
+<div id="map" role="application" aria-label="3D satellite map"></div>
+<div class="top">
+ <a class="brand g" href="../#work"><img src="../assets/icon-192.png" alt=""><div><b>Live demo</b><small>by Mubexo Digital</small></div></a>
+ <div class="places g" id="places" role="group" aria-label="Fly to a place"></div>
+ <a class="cta" id="cta" href="https://wa.me/923350001465" target="_blank" rel="noopener">Get this <span>&nbsp;for your business</span></a>
+</div>
+<div class="badge g"><i></i>Live satellite view · 3D</div>
+<div class="hint g" id="hint"><b>Fly from space to the street</b><span>Pick a place above. Drag to move, scroll or pinch to zoom, right-drag or two fingers to tilt in 3D.</span></div>
+<div class="list g" id="list"><h2 id="lh">Sample listings <span>Demo data</span></h2><div id="cards"></div><p class="note">Listings, prices and the agency in this demo are samples. Imagery © Esri, Maxar, Earthstar Geographics.</p></div>
+<div class="info g" id="info"><button class="x" id="ix" aria-label="Close">×</button><h3 id="ih"></h3><p id="ip"></p><div class="row" id="ir"></div><div class="bt"><b id="ib"></b><button id="book">Book a viewing</button></div></div>
+<div class="tools g"><button id="orbit" aria-pressed="false">Orbit</button><button id="tilt">3D tilt</button><button id="globe">World view</button></div>
+<div class="toast" id="t"></div>
+<script src="lib/maplibre-gl.js"></script>
+<script>
+const SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const REF='https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const PLACES=[
+ {n:'Dubai Marina',c:[55.1402,25.0795],z:16.4,p:62,b:-28,L:[
+  {n:'Marina View Residences',a:'Tower 2, floor 34',c:[55.1392,25.0788],h:180,pr:'AED 3.4M',sp:['3 beds','2,150 sqft','Sea view']},
+  {n:'Palm Crest Villa',a:'Waterfront',c:[55.1431,25.0827],h:60,pr:'AED 6.9M',sp:['5 beds','4,800 sqft','Private pool']},
+  {n:'Harbour Lofts',a:'Promenade',c:[55.1412,25.0760],h:120,pr:'AED 1.8M',sp:['2 beds','1,240 sqft','Furnished']},
+  {n:'Skyline Penthouse',a:'Marina Gate',c:[55.1373,25.0812],h:240,pr:'AED 12.5M',sp:['4 beds','6,100 sqft','Rooftop']}]},
+ {n:'Lahore',c:[74.3587,31.5204],z:15.2,p:55,b:20,L:[
+  {n:'Gulberg Heights',a:'Central Lahore',c:[74.3567,31.5214],h:90,pr:'PKR 4.2 Cr',sp:['3 beds','1 kanal','Corner']},
+  {n:'Canal View Apartments',a:'Near the canal',c:[74.3612,31.5189],h:70,pr:'PKR 1.6 Cr',sp:['2 beds','1,350 sqft','Lift']},
+  {n:'City Centre Offices',a:'Commercial',c:[74.3549,31.5181],h:110,pr:'PKR 9.5 Cr',sp:['Office','6 floors','Parking']}]},
+ {n:'Karachi',c:[67.0300,24.8138],z:15.2,p:55,b:-15,L:[
+  {n:'Clifton Sea Breeze',a:'Clifton Block 5',c:[67.0281,24.8146],h:140,pr:'PKR 6.8 Cr',sp:['4 beds','2,600 sqft','Sea view']},
+  {n:'Boat Basin Suites',a:'Clifton',c:[67.0322,24.8122],h:95,pr:'PKR 2.9 Cr',sp:['3 beds','1,800 sqft','Gym']}]},
+ {n:'Islamabad',c:[73.0551,33.7215],z:15,p:55,b:10,L:[
+  {n:'Blue Area Tower',a:'Jinnah Avenue',c:[73.0551,33.7215],h:130,pr:'PKR 12 Cr',sp:['Offices','12 floors','Parking']},
+  {n:'F-7 Family Home',a:'Sector F-7',c:[73.0590,33.7240],h:40,pr:'PKR 18 Cr',sp:['6 beds','1 kanal','Garden']}]},
+ {n:'London',c:[-0.0235,51.5049],z:15.6,p:60,b:30,L:[
+  {n:'Canary Wharf Residence',a:'Isle of Dogs',c:[-0.0235,51.5049],h:200,pr:'£1.2M',sp:['2 beds','980 sqft','Concierge']},
+  {n:'Dockside Lofts',a:'West India Quay',c:[-0.0270,51.5068],h:80,pr:'£780K',sp:['1 bed','640 sqft','Balcony']}]},
+ {n:'New York',c:[-73.9857,40.7484],z:15.6,p:60,b:-20,L:[
+  {n:'Midtown Skyview',a:'5th Avenue',c:[-73.9857,40.7484],h:320,pr:'$3.9M',sp:['3 beds','2,100 sqft','Doorman']},
+  {n:'Chelsea Townhouse',a:'Chelsea',c:[-73.9950,40.7465],h:50,pr:'$5.4M',sp:['4 beds','3,200 sqft','Garden']}]}];
+const $=id=>document.getElementById(id);
+const tile=(lon,lat,z)=>{const n=2**z,x=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return SAT.replace('{z}',z).replace('{y}',y).replace('{x}',x)};
+const sq=(c,d=.00022)=>[[[c[0]-d,c[1]-d*.9],[c[0]+d,c[1]-d*.9],[c[0]+d,c[1]+d*.9],[c[0]-d,c[1]+d*.9],[c[0]-d,c[1]-d*.9]]];
+const mob=matchMedia('(max-width:760px)').matches;
+const map=new maplibregl.Map({container:'map',center:[60,25],zoom:mob?1.2:1.9,pitch:0,maxPitch:75,attributionControl:{compact:true},
+ style:{version:8,sources:{sat:{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},ref:{type:'raster',tiles:[REF],tileSize:256,maxzoom:12}},
+ layers:[{id:'bg',type:'background',paint:{'background-color':'#05070c'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-fade-duration':200}},{id:'ref',type:'raster',source:'ref',maxzoom:7.5,paint:{'raster-opacity':.85}}]}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+let cur=null,markers=[],sel=-1;
+const toast=(m,ms=3200)=>{const t=$('t');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)};
+$('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+$('places').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+function clear(){markers.forEach(m=>m.remove());markers=[];sel=-1;$('info').classList.remove('on');if(map.getSource('b'))map.getSource('b').setData({type:'FeatureCollection',features:[]})}
+async function go(i){
+ stopOrbit();$('hint').classList.add('off');clear();cur=PLACES[i];
+ document.querySelectorAll('#places button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ $('list').classList.remove('on','min');
+ const far=map.getZoom()<9||map.getCenter().distanceTo(new maplibregl.LngLat(...cur.c))>200000;
+ map.flyTo({center:cur.c,zoom:cur.z,pitch:cur.p,bearing:cur.b,duration:far?6500:2500,curve:1.6,essential:true});
+ await new Promise(r=>map.once('moveend',r));
+ if(cur!==PLACES[i])return;
+ map.getSource('b').setData({type:'FeatureCollection',features:cur.L.map((p,k)=>({type:'Feature',id:k,properties:{h:p.h},geometry:{type:'Polygon',coordinates:sq(p.c)}}))});
+ $('cards').innerHTML=cur.L.map((p,k)=>`<button class="card" data-k="${k}"><span class="ph" style="background-image:url(${tile(p.c[0],p.c[1],18)})"></span><span><b>${p.n}</b><small>${p.sp.slice(0,2).join(' · ')}</small><em>${p.pr}</em></span></button>`).join('');
+ $('lh').firstChild.textContent=cur.n+' · sample listings ';
+ cur.L.forEach((p,k)=>{const w=document.createElement('div'),e=document.createElement('div');e.className='pin';e.textContent=p.pr;w.append(e);e.addEventListener('click',ev=>{ev.stopPropagation();pick(k)});
+  markers.push(new maplibregl.Marker({element:w,anchor:'bottom',offset:[0,-6]}).setLngLat(p.c).addTo(map));grow(k);setTimeout(()=>e.classList.add('on'),120*k)});
+ $('list').classList.add('on');if(mob)$('list').classList.add('min');
+ startOrbit(.6);
+}
+function pick(k){
+ stopOrbit();sel=k;const p=cur.L[k];
+ document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('act',i===k));
+ markers.forEach((m,i)=>m.getElement().firstChild.classList.toggle('act',i===k));
+ cur.L.forEach((_,i)=>map.setFeatureState({source:'b',id:i},{act:i===k}));
+ $('ih').textContent=p.n;$('ip').textContent=cur.n+' · '+p.a;$('ir').innerHTML=p.sp.map(s=>'<span>'+s+'</span>').join('');$('ib').textContent=p.pr;
+ if(mob)$('list').classList.add('min');
+ map.flyTo({center:p.c,zoom:17.5,pitch:68,bearing:map.getBearing()+50,duration:2600,essential:true,padding:mob?{bottom:220}:{left:300,right:330}});
+ map.once('moveend',()=>{$('info').classList.add('on');startOrbit(.35)});
+}
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pick(+c.dataset.k)});
+$('lh').addEventListener('click',()=>mob&&$('list').classList.toggle('min'));
+$('ix').addEventListener('click',()=>{$('info').classList.remove('on');stopOrbit()});
+$('book').addEventListener('click',()=>toast('Demo only. On your website, this sends the viewing request straight to your WhatsApp.',4200));
+/* orbit */
+let orb=0,orbSpeed=.5;const spin=()=>{map.setBearing(map.getBearing()+orbSpeed*.25);orb=requestAnimationFrame(spin)};
+function startOrbit(s){orbSpeed=s||orbSpeed;if(!orb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){orb=requestAnimationFrame(spin);$('orbit').setAttribute('aria-pressed','true')}}
+function stopOrbit(){cancelAnimationFrame(orb);orb=0;$('orbit').setAttribute('aria-pressed','false')}
+['mousedown','touchstart','wheel'].forEach(ev=>map.getCanvas().addEventListener(ev,stopOrbit,{passive:true}));
+$('orbit').addEventListener('click',()=>orb?stopOrbit():startOrbit(.6));
+$('tilt').addEventListener('click',()=>map.easeTo({pitch:map.getPitch()>30?0:65,duration:1200}));
+$('globe').addEventListener('click',()=>{stopOrbit();clear();$('list').classList.remove('on');document.querySelectorAll('#places button').forEach(b=>b.classList.remove('on'));cur=null;map.flyTo({center:[60,25],zoom:mob?1.2:1.9,pitch:0,bearing:0,duration:3500})});
+map.on('load',()=>{
+ map.addSource('b',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addLayer({id:'b',type:'fill-extrusion',source:'b',paint:{'fill-extrusion-color':['case',['boolean',['feature-state','act'],false],'#f2b705','#e8f4ff'],'fill-extrusion-height':['*',['get','h'],['coalesce',['feature-state','g'],1]],'fill-extrusion-opacity':.88}});
+ map.on('click','b',e=>{const f=e.features&&e.features[0];if(f)pick(f.id)});
+ map.on('mouseenter','b',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','b',()=>map.getCanvas().style.cursor='');
+ const q=new URLSearchParams(location.search).get('place');const k=PLACES.findIndex(p=>p.n.toLowerCase()===String(q).toLowerCase());
+ setTimeout(()=>go(k>=0?k:0),1400);
+});
+function grow(i){const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/900);map.setFeatureState({source:'b',id:i},{g:1-Math.pow(1-q,3)});q<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+$('cta').href='https://wa.me/923350001465?text='+encodeURIComponent("Hi Mubashir! I tried your 3D satellite map demo and I'd like something like this for my business.");
+</script>
+</body></html>

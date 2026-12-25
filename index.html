@@ -550,6 +550,22 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 .dl{color:var(--gold2);font-weight:600;white-space:nowrap}
 .flinks button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:0;cursor:pointer}.flinks button:hover{color:var(--gold2)}
 .flinks{flex-wrap:wrap}
+
+/* ===== live demo links ===== */
+.go-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:6px}
+.go-row .go{margin-top:0}
+.go.demo{color:#fff;font-weight:700}
+.democ{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,32px);align-items:center;padding:clamp(22px,3vw,34px);border-radius:30px;text-decoration:none;color:inherit;background:radial-gradient(80% 140% at 0% 0%,rgba(242,183,5,.22),transparent 60%),radial-gradient(70% 140% at 100% 100%,rgba(58,108,255,.22),transparent 60%),var(--g-fill)}
+.democ h3{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em}.democ p{color:#c0c1c5;margin-top:6px;max-width:62ch}
+.dc-live{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);white-space:nowrap}
+.dc-live i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:redp 1.4s infinite}@keyframes redp{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}to{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+.democ .btn{white-space:nowrap}
+@media(max-width:860px){.democ{grid-template-columns:minmax(0,1fr)}.dc-live{justify-self:start}.democ .btn{justify-content:center}}
+/* ===== QR ===== */
+.qr{display:none;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:22px;margin-top:14px;max-width:420px}
+.qr img{width:112px;height:112px;border-radius:12px;background:#fff;padding:6px;flex:none}
+.qr b{display:block;font-size:17px}.qr span{color:#c0c1c5;font-size:14px}
+@media(min-width:900px) and (pointer:fine){.qr{display:flex}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div,.menu-open #menu:after,.hero-glass:after{animation:none}
  .hero h1 .w,.rv,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}#cur{display:none}.sound-on #snd .eq i{animation:none;height:10px}}
@@ -656,6 +672,16 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  <div class="wrap">
   <div class="rv work" id="works"></div>
   <p class="note">Screen recordings of sample apps we built to show each type of product. Client projects stay private; ask on WhatsApp for a full walkthrough.</p>
+ </div>
+</section>
+
+<section class="band" id="demo-cta" style="padding-top:0">
+ <div class="wrap">
+  <a class="democ glass liquid rv" href="demo/maps.html">
+   <span class="dc-live"><i></i>Live demo</span>
+   <div><h3>Try a 3D satellite property map yourself</h3><p>Fly from space to Dubai, Lahore, Karachi, Islamabad, London or New York, then tap a listing to see it in 3D. Built by Mubexo Digital.</p></div>
+   <span class="btn g">Open live demo ↗</span>
+  </a>
  </div>
 </section>
 
@@ -774,7 +800,9 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
    <a class="glass" href="https://www.instagram.com/mubexodigitalhub">Instagram <small>@mubexodigitalhub</small></a>
    <a class="glass s-fb" href="#contact">Facebook <small>Mubexo Digital</small></a>
    <a class="glass s-li" href="#contact">LinkedIn <small>Mubexo Digital</small></a>
+   <a class="glass" href="assets/mubexo-contact.vcf" download="Mubexo-Digital.vcf">Save my contact <small>Add to your phone</small></a>
   </div>
+  <div class="qr glass" aria-label="QR code for WhatsApp"><img src="assets/qr-whatsapp.svg" alt="QR code that opens a WhatsApp chat with Mubexo Digital" width="112" height="112"><div><b>On a computer?</b><span>Scan with your phone camera to chat on WhatsApp.</span></div></div>
   <div class="tools">
    <form class="tool glass" id="call" novalidate>
     <div class="tool-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><div><h3>Book a free 15-minute call</h3><p>Talk through your idea on a WhatsApp call. No cost, no obligation.</p></div></div>
@@ -798,7 +826,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
    <label>What do you need?<select id="f-svc" name="service"></select></label>
    <label>Tell me about it<textarea id="f-about" name="about" placeholder="What should it do, who is it for, any examples you like"></textarea></label>
    <div class="fr">
-    <label>Budget<select id="f-budget" name="budget"><option>Not sure yet</option><option>Under PKR 15,000 / $90</option><option>PKR 15,000–45,000 / $90–250</option><option>PKR 45,000–120,000 / $250–600</option><option>Above PKR 120,000 / $600</option></select></label>
+    <label>Budget<select id="f-budget" name="budget"><option>Not sure yet</option><option>Under PKR 18,000 / $108</option><option>PKR 18,000–54,000 / $108–300</option><option>PKR 54,000–144,000 / $300–720</option><option>Above PKR 144,000 / $720</option></select></label>
     <label>Deadline<select id="f-when" name="deadline"><option>Flexible</option><option>Within 1 week</option><option>Within 2–4 weeks</option><option>1–3 months</option></select></label>
    </div>
    <div class="fb">
@@ -846,7 +874,7 @@ const SERVICES = [
 
 /* Work: real screen recordings of sample apps we build. Videos live in assets/work/. */
 const WORK = [
- {k:"Real estate · 3D maps", t:"3D property explorer with live satellite", d:"Zoom from the whole planet down to a building on real satellite imagery, with 3D property blocks, price pins and viewing bookings.", tags:["Satellite map","3D","Real estate"], v:"estate"},
+ {k:"Real estate · 3D maps", t:"3D property explorer with live satellite", d:"Zoom from the whole planet down to a building on real satellite imagery, with 3D property blocks, price pins and viewing bookings.", tags:["Satellite map","3D","Real estate"], v:"estate", demo:"demo/maps.html"},
  {k:"Real estate · Digital twin", t:"3D city model for property sales", d:"A 3D digital twin of a city: filter units, fly the camera to any tower and book a 3D tour on WhatsApp.", tags:["3D city","Digital twin","Property sales"], v:"city3d"},
  {k:"Websites & landing pages", t:"Business website", d:"A fast, mobile-friendly site with a menu, reviews and a WhatsApp order button.", tags:["Landing page","Business website","SEO"], v:"website"},
  {k:"E-commerce", t:"Online store", d:"Product catalogue, sizes, cart and checkout, with order updates on WhatsApp.", tags:["Online store","Cart","Checkout"], v:"store"},
@@ -870,16 +898,16 @@ const STEPS = [
 ];
 
 const PRICES = [
- ["Landing page","One page with a WhatsApp button · 3–5 days",15000,90],
- ["Business website","Up to 5 pages · 7–14 days",36000,210],
- ["Online store","Products, cart and checkout · 2–4 weeks",72000,420],
- ["Web app / custom software","Booking, inventory, dashboards, CRM automations · quoted per project",90000,480],
- ["Excel / Google Sheets system","Formulas and dashboard · 2–5 days",4800,30],
- ["Notion dashboard","Business, study or life system · 2–5 days",4800,30],
- ["Custom digital planner","GoodNotes PDF or web app · 5–7 days",9000,48],
- ["E-commerce product creation","Ready-to-sell digital products for your store",6000,36],
- ["Personalised interactive gift","Love letter vault, birthday surprise, game show, hunt · 2–3 days",3000,18],
- ["Monthly care plan","Updates, fixes and small changes",4800,30,"/month"]
+ ["Landing page","One page with a WhatsApp button · 3–5 days",18000,108],
+ ["Business website","Up to 5 pages · 7–14 days",43200,252],
+ ["Online store","Products, cart and checkout · 2–4 weeks",86400,504],
+ ["Web app / custom software","Booking, inventory, dashboards, CRM automations · quoted per project",108000,576],
+ ["Excel / Google Sheets system","Formulas and dashboard · 2–5 days",5760,36],
+ ["Notion dashboard","Business, study or life system · 2–5 days",5760,36],
+ ["Custom digital planner","GoodNotes PDF or web app · 5–7 days",10800,58],
+ ["E-commerce product creation","Ready-to-sell digital products for your store",7200,43],
+ ["Personalised interactive gift","Love letter vault, birthday surprise, game show, hunt · 2–3 days",3600,22],
+ ["Monthly care plan","Updates, fixes and small changes",5760,36,"/month"]
 ];
 /* ====================== */
 
@@ -910,7 +938,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("men
 
 $("works").innerHTML = WORK.map(w => `<article class="wk glass">
  <div class="v"><video src="assets/work/${w.v}.mp4" poster="assets/work/${w.v}.jpg" muted loop playsinline preload="none" aria-label="Screen recording of a sample ${esc(w.t.toLowerCase())}"></video><span class="live"><i></i>Screen recording</span></div>
- <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><a class="go wa" href="#contact">Get one like this →</a></div></article>`).join("");
+ <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="go-row">${w.demo?`<a class="go demo" href="${w.demo}">Try the live demo ↗</a>`:""}<a class="go wa" href="#contact">Get one like this →</a></div></div></article>`).join("");
 /* play each recording only while it is on screen */
 {const vs=document.querySelectorAll(".wk video");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if("IntersectionObserver" in window&&!still){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>vo.observe(v))}}
@@ -918,7 +946,7 @@ $("works").innerHTML = WORK.map(w => `<article class="wk glass">
 $("steps").innerHTML = STEPS.map(s => `<div class="st glass"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
 
 let cur = "pkr";
-try { cur = localStorage.getItem("mubexo-cur") || "pkr"; } catch (e) {}
+try { const saved = localStorage.getItem("mubexo-cur"); if (saved === "pkr" || saved === "usd") cur = saved; else if (Intl.DateTimeFormat().resolvedOptions().timeZone !== "Asia/Karachi") cur = "usd"; } catch (e) {}
 const fmt = (p) => cur === "pkr" ? "PKR " + p[2].toLocaleString("en-US") : "$" + p[3].toLocaleString("en-US");
 function drawPrices() {
  $("prices").innerHTML = PRICES.map(p => `<div class="pr"><h3>${esc(p[0])}</h3><small>${esc(p[1])}</small><div class="amt"><span>from</span>${fmt(p)}${p[4] ? `<span>${esc(p[4])}</span>` : ""}</div></div>`).join("");
