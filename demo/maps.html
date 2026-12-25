@@ -1,171 +1,428 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Live demo: 3D satellite property map · Mubexo Digital</title>
-<meta name="description" content="Try a live 3D satellite property map built by Mubexo Digital: zoom from space to the street, explore sample listings in 3D and see how a real estate platform can work.">
+<title>Live demo: 3D maps & real estate · Mubexo Digital</title>
+<meta name="description" content="Try a live 3D map built by Mubexo Digital: search any place, switch between map, satellite and hybrid, see 3D buildings, find nearby places and explore sample property listings.">
 <link rel="canonical" href="https://wascomubex.github.io/Mubexo-Digital/demo/maps.html">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
-*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#05070c}
-body{font:15px/1.5 "Inter Tight",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-button{font:inherit;cursor:pointer;border:0;color:inherit}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{font:14px/1.45 "Inter Tight",system-ui,sans-serif;color:#1f2328;-webkit-font-smoothing:antialiased;background:#e9e6df}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 #map{position:fixed;inset:0}
-.g{background:rgba(14,18,28,.66);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px -18px rgba(0,0,0,.6);border-radius:20px}
-.top{position:fixed;left:16px;right:16px;top:16px;z-index:6;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
-.top>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;text-decoration:none;color:#fff}
-.brand img{width:34px;height:34px;border-radius:10px}.brand b{display:block;font-size:15px;line-height:1.1}.brand small{color:#b8c0d4;font-size:12px}
-.places{display:flex;gap:6px;padding:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;max-width:max-content}
-.places::-webkit-scrollbar{display:none}
-.places button{white-space:nowrap;padding:8px 13px;border-radius:13px;font-size:14px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
-.places button.on{background:#f2b705;color:#1b1406;border-color:#f2b705}
-.cta{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;padding:12px 16px;border-radius:16px;background:linear-gradient(170deg,#ffe07a,#f2b705 45%,#d99a00);color:#111;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -10px rgba(242,183,5,.8)}
-.badge{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:5;padding:7px 13px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap}
-.badge i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pl 1.4s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}to{box-shadow:0 0 0 10px rgba(239,68,68,0)}}
-.list{position:fixed;right:16px;top:84px;bottom:16px;z-index:5;width:330px;padding:16px;display:flex;flex-direction:column;gap:10px;transform:translateX(120%);transition:transform .8s cubic-bezier(.2,1.1,.3,1)}
-.list.on{transform:none}
-.list h2{font-size:15px;display:flex;justify-content:space-between;align-items:center}.list h2 span{font-size:12px;color:#fcd34d;font-weight:600}
-#cards{display:flex;flex-direction:column;gap:8px;overflow:auto}
-.card{display:flex;gap:12px;padding:9px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);transition:.3s;text-align:left;width:100%}
-.card:hover{background:rgba(255,255,255,.1)}.card.act{background:rgba(242,183,5,.18);border-color:rgba(242,183,5,.6)}
-.card .ph{width:78px;height:64px;border-radius:11px;flex:none;background:#1f2937 center/cover}
-.card b{display:block;font-size:14px}.card small{display:block;color:#b8c0d4;font-size:12px}.card em{font-style:normal;color:#f6c94c;font-weight:800;font-size:14px}
-.list .note{font-size:12px;color:#9aa3b8;margin-top:auto}
-.pin{background:#111827;color:#fff;font:700 13px "Inter Tight",sans-serif;padding:6px 10px;border-radius:999px;border:2px solid #f2b705;box-shadow:0 8px 20px -6px rgba(0,0,0,.6);white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,background .3s}
-.pin.on{opacity:1;transform:none}.pin.act{background:#f2b705;color:#1b1406}
-.info{position:fixed;left:16px;bottom:16px;z-index:6;width:380px;padding:18px;transform:translateY(140%);transition:transform .8s cubic-bezier(.2,1.1,.3,1)}
-.info.on{transform:none}.info .x{position:absolute;right:10px;top:8px;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.08);font-size:18px}
-.info h3{font-size:20px;padding-right:30px}.info p{color:#b8c0d4;font-size:13px;margin:2px 0 12px}
-.info .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.info .row span{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px}
-.info .bt{display:flex;gap:10px;align-items:center}.info .bt b{font-size:22px;color:#f6c94c;flex:1}
-.info .bt button{background:#f2b705;color:#1b1406;border-radius:12px;padding:11px 16px;font-weight:700}
-.tools{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;gap:8px;padding:6px}
-.tools button{padding:9px 13px;border-radius:13px;font-size:14px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
-.tools button[aria-pressed=true]{background:rgba(242,183,5,.25);border-color:#f2b705}
-.info.on~.tools{opacity:0;pointer-events:none}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:20;padding:13px 18px;border-radius:14px;font-weight:600;background:#16a34a;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,1.3,.3,1);max-width:calc(100% - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
-.hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;padding:18px 22px;text-align:center;max-width:340px;transition:opacity .5s}
-.hint b{display:block;font-size:18px;margin-bottom:4px}.hint span{color:#c0c6d4;font-size:14px}
-.hint.off{opacity:0;pointer-events:none}
-.maplibregl-ctrl-attrib{font-size:10px!important}
-.maplibregl-ctrl-group{background:rgba(14,18,28,.7)!important;border:1px solid rgba(255,255,255,.16)}.maplibregl-ctrl-group button+button{border-top-color:rgba(255,255,255,.12)!important}
-.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1)}
-.maplibregl-ctrl-top-right{top:150px}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 8px 2px rgba(60,64,67,.12)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* search */
+.search{position:fixed;left:12px;top:12px;z-index:10;width:400px;max-width:calc(100% - 24px)}
+.sbar{display:flex;align-items:center;gap:6px;height:50px;padding:0 6px 0 16px;border-radius:26px}
+.sbar input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none}
+.sbar input::-webkit-search-cancel-button{display:none}
+.sbar .b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#5f6368}.sbar .b:hover{background:#f1f3f4}
+.sbar .sep{width:1px;height:26px;background:#dadce0}
+.brandb{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1f2328;font-weight:700;padding-right:6px}.brandb img{width:26px;height:26px;border-radius:7px}
+.sug{margin-top:6px;padding:6px 0;max-height:60vh;overflow:auto;display:none}.sug.on{display:block}
+.sug h4{font-size:12px;color:#5f6368;font-weight:600;padding:8px 16px 4px;text-transform:uppercase;letter-spacing:.04em}
+.sug button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 16px}.sug button:hover,.sug button.hl{background:#f1f3f4}
+.sug .pi{width:32px;height:32px;border-radius:50%;background:#f1f3f4;display:grid;place-items:center;color:#5f6368;flex:none}
+.sug b{display:block;font-weight:600}.sug small{color:#5f6368;font-size:13px}
+/* chips */
+.chips{position:fixed;left:424px;right:180px;top:18px;z-index:9;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#fff;white-space:nowrap;font-weight:600;font-size:14px;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+.chip:hover{background:#f8f9fa}.chip.on{background:#e8f0fe;color:#1967d2}.chip .ic{width:18px;height:18px}
+.chip.gold.on{background:#fef3c7;color:#92400e}
+.cta{position:fixed;right:12px;top:12px;z-index:10;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:22px;background:#1f2328;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cta i{width:10px;height:10px;border-radius:50%;background:#f2b705;margin-right:8px}
+/* side panel */
+.panel{position:fixed;left:12px;top:74px;bottom:12px;z-index:8;width:400px;max-width:calc(100% - 24px);display:flex;flex-direction:column;overflow:hidden;transform:translateX(-110%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.panel.on{transform:none}
+.panel .ph{height:170px;flex:none;background:#dfe3e8 center/cover;position:relative}
+.panel .x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.panel .bd{padding:18px 20px;overflow:auto;flex:1}
+.panel h2{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.panel .sub{color:#5f6368;margin-top:4px}
+.panel .price{font-size:24px;font-weight:700;color:#b45309;margin-top:8px}
+.acts{display:flex;gap:6px;margin:16px 0;padding-bottom:16px;border-bottom:1px solid #e8eaed}
+.acts button,.acts a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#1967d2;text-decoration:none}
+.acts .cir{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #dadce0}
+.acts .pri .cir{background:#1967d2;border-color:#1967d2;color:#fff}
+.acts button.on .cir{background:#e8f0fe}
+.rows div{display:flex;gap:16px;align-items:flex-start;padding:10px 0;color:#3c4043}.rows .ic{color:#1967d2;margin-top:1px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.specs span{padding:5px 10px;border-radius:8px;background:#f1f3f4;font-size:13px;font-weight:600}
+.book{width:100%;height:44px;border-radius:22px;background:#f2b705;color:#1f1300;font-weight:700;margin-top:14px}
+.list h3{font-size:16px;margin-bottom:6px}.list .note{color:#5f6368;font-size:12px;margin:4px 0 10px}
+.li{display:flex;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid #f1f3f4}.li:hover b{color:#1967d2}
+.li .th{width:64px;height:64px;border-radius:10px;flex:none;background:#e8eaed center/cover;display:grid;place-items:center;color:#5f6368}
+.li b{display:block;font-weight:600}.li small{display:block;color:#5f6368;font-size:13px}.li em{font-style:normal;color:#b45309;font-weight:700}
+.empty{color:#5f6368;padding:12px 0}
+/* controls */
+.ctrl{position:fixed;right:12px;bottom:34px;z-index:7;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.cbtn{width:40px;height:40px;border-radius:8px;background:#fff;display:grid;place-items:center;color:#5f6368;box-shadow:0 1px 4px rgba(0,0,0,.3)}.cbtn:hover{color:#1f2328}
+.cbtn.on{color:#1967d2}
+.zoom{display:flex;flex-direction:column;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);overflow:hidden}.zoom button{width:40px;height:40px;display:grid;place-items:center;color:#5f6368;font-size:22px}.zoom button+button{border-top:1px solid #e8eaed}
+#compass svg{transition:transform .1s linear}
+.t3d{font-weight:800;font-size:13px}
+/* layer switcher */
+.layers{position:fixed;left:12px;bottom:28px;z-index:7;display:flex;gap:8px;align-items:flex-end}
+.lmain{width:82px;height:82px;border-radius:10px;border:2px solid #fff;background:#ccc center/cover;box-shadow:0 1px 4px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.lmain span,.lopt span{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));text-align:left}
+.lopts{display:none;gap:8px;padding:8px;border-radius:12px}.layers:hover .lopts,.layers.open .lopts{display:flex}
+.lopt{width:62px;height:62px;border-radius:8px;border:2px solid transparent;background:#ccc center/cover;position:relative;overflow:hidden}.lopt.on{border-color:#1967d2}
+.panel.on~.layers{left:424px}
+/* status bar */
+.status{position:fixed;right:0;bottom:0;z-index:6;display:flex;gap:12px;align-items:center;padding:3px 10px;font-size:11px;color:#3c4043;background:rgba(255,255,255,.85);border-top-left-radius:6px}
+.status a{color:inherit}
+.maplibregl-ctrl-bottom-right{bottom:20px}.maplibregl-ctrl-scale{border-color:#3c4043;color:#3c4043;background:rgba(255,255,255,.8);font-size:11px}
+.maplibregl-ctrl-attrib{display:none}
+/* pins & menus */
+.pin{width:28px;height:40px;transform-origin:50% 100%;animation:drop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{from{transform:translateY(-30px) scale(.6);opacity:0}}
+.ppin{background:#fff;color:#1f2328;font:700 12px "Inter Tight",sans-serif;padding:5px 9px;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;cursor:pointer;border:2px solid #f2b705}
+.ppin.on{background:#f2b705}
+.poi-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}.poi-dot .ic{width:14px;height:14px}
+.menu{position:fixed;z-index:20;min-width:220px;padding:6px 0;display:none}.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;padding:9px 16px}.menu button:hover{background:#f1f3f4}.menu .co{color:#5f6368;font-size:12px;padding:6px 16px 8px;border-bottom:1px solid #e8eaed;margin-bottom:4px}
+.measure{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:12;display:none;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:24px}.measure.on{display:flex}
+.measure b{font-size:16px}.measure button{padding:7px 12px;border-radius:16px;background:#f1f3f4;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:30;padding:12px 18px;border-radius:8px;background:#323232;color:#fff;transition:transform .35s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#fff;transition:opacity .5s}.loading.off{opacity:0;pointer-events:none}
+.loading div{display:flex;flex-direction:column;align-items:center;gap:12px;color:#5f6368}.loading img{width:56px;height:56px;border-radius:14px}
 @media(max-width:760px){
- .brand div{display:none}.brand{padding:8px}
- .cta{padding:11px 13px;font-size:14px}.cta span{display:none}
- .top{flex-wrap:wrap}.places{order:3;flex-basis:100%;max-width:100%}
- .badge{top:126px}
- .list{left:10px;right:10px;top:auto;bottom:10px;width:auto;height:44vh;transform:translateY(120%)}
- .list.min{transform:translateY(calc(100% - 52px))}
- .list h2{cursor:pointer}
- .info{left:10px;right:10px;bottom:10px;width:auto}
- .tools{bottom:auto;top:166px;left:10px}
- .list.on~.tools{display:none}
- .maplibregl-ctrl-top-right{top:166px}
+ .search{right:12px;width:auto}
+ .chips{left:0;right:0;top:70px;padding:2px 12px}
+ .cta{top:auto;bottom:28px;right:auto;left:50%;transform:translateX(-50%);height:40px;font-size:14px}
+ .panel{left:0;right:0;top:auto;bottom:-50vh;width:100%;max-width:none;height:46vh;max-height:46vh;border-radius:16px 16px 0 0;transform:none;transition:bottom .4s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+ .panel.on{bottom:0;visibility:visible}
+ .panel .ph{height:64px}
+ .panel .bd{padding:14px 16px}
+ .panel h2{font-size:19px}
+ .acts{margin:10px 0;padding-bottom:10px}
+ body.pop .cta{opacity:0;pointer-events:none}
+ .cta{white-space:nowrap}
+ .panel.on~.layers,.panel.on~.ctrl{opacity:0;pointer-events:none}
+ .layers{bottom:80px}.ctrl{bottom:80px}
+ .lmain{width:62px;height:62px}
+ .status .coords{display:none}
 }
 </style></head><body>
-<div id="map" role="application" aria-label="3D satellite map"></div>
-<div class="top">
- <a class="brand g" href="../#work"><img src="../assets/icon-192.png" alt=""><div><b>Live demo</b><small>by Mubexo Digital</small></div></a>
- <div class="places g" id="places" role="group" aria-label="Fly to a place"></div>
- <a class="cta" id="cta" href="https://wa.me/923350001465" target="_blank" rel="noopener">Get this <span>&nbsp;for your business</span></a>
+<div class="loading" id="loading"><div><img src="../assets/icon-192.png" alt=""><span>Loading live map…</span></div></div>
+<div id="map" role="application" aria-label="Interactive map"></div>
+
+<div class="search">
+ <div class="sbar card">
+  <a class="brandb" href="../#work" title="Back to Mubexo Digital"><img src="../assets/icon-192.png" alt="Mubexo Digital"></a>
+  <input id="q" type="search" placeholder="Search a place, city or address" autocomplete="off" aria-label="Search the map" role="combobox" aria-expanded="false" aria-controls="sug">
+  <button class="b" id="qclear" aria-label="Clear search" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <span class="sep"></span>
+  <button class="b" id="qgo" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ </div>
+ <div class="sug card" id="sug" role="listbox"></div>
 </div>
-<div class="badge g"><i></i>Live satellite view · 3D</div>
-<div class="hint g" id="hint"><b>Fly from space to the street</b><span>Pick a place above. Drag to move, scroll or pinch to zoom, right-drag or two fingers to tilt in 3D.</span></div>
-<div class="list g" id="list"><h2 id="lh">Sample listings <span>Demo data</span></h2><div id="cards"></div><p class="note">Listings, prices and the agency in this demo are samples. Imagery © Esri, Maxar, Earthstar Geographics.</p></div>
-<div class="info g" id="info"><button class="x" id="ix" aria-label="Close">×</button><h3 id="ih"></h3><p id="ip"></p><div class="row" id="ir"></div><div class="bt"><b id="ib"></b><button id="book">Book a viewing</button></div></div>
-<div class="tools g"><button id="orbit" aria-pressed="false">Orbit</button><button id="tilt">3D tilt</button><button id="globe">World view</button></div>
-<div class="toast" id="t"></div>
+<div class="chips" id="chips" role="toolbar" aria-label="Show on map"></div>
+<a class="cta" id="cta" href="https://wa.me/923350001465" target="_blank" rel="noopener"><i></i>Get this map for your business</a>
+
+<aside class="panel card" id="panel" aria-live="polite">
+ <div class="ph" id="pph"><button class="x" id="px" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+ <div class="bd" id="pbd"></div>
+</aside>
+
+<div class="layers" id="layers">
+ <button class="lmain" id="lmain" aria-label="Change map type"><span id="lname">Satellite</span></button>
+ <div class="lopts card" id="lopts"></div>
+</div>
+
+<div class="ctrl">
+ <button class="cbtn" id="compass" aria-label="Reset north and tilt"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3 8.5 12h7z" fill="#ea4335"/><path d="M12 21l3.5-9h-7z" fill="#9aa0a6"/></svg></button>
+ <button class="cbtn t3d" id="t3d" aria-label="Toggle 3D view">3D</button>
+ <button class="cbtn" id="loc" aria-label="Show my location"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg></button>
+ <button class="cbtn" id="fs" aria-label="Full screen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+</div>
+
+<div class="status"><span class="coords" id="coords"></span><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · Imagery © Esri, Maxar · Demo by Mubexo Digital</span></div>
+
+<div class="menu card" id="menu"></div>
+<div class="measure card" id="measure"><span>Distance</span><b id="mdist">Click the map</b><button id="mundo">Undo</button><button id="mclose">Done</button></div>
+<div class="toast" id="toast"></div>
+
 <script src="lib/maplibre-gl.js"></script>
 <script>
-const SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const REF='https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
-const PLACES=[
- {n:'Dubai Marina',c:[55.1402,25.0795],z:16.4,p:62,b:-28,L:[
-  {n:'Marina View Residences',a:'Tower 2, floor 34',c:[55.1392,25.0788],h:180,pr:'AED 3.4M',sp:['3 beds','2,150 sqft','Sea view']},
-  {n:'Palm Crest Villa',a:'Waterfront',c:[55.1431,25.0827],h:60,pr:'AED 6.9M',sp:['5 beds','4,800 sqft','Private pool']},
-  {n:'Harbour Lofts',a:'Promenade',c:[55.1412,25.0760],h:120,pr:'AED 1.8M',sp:['2 beds','1,240 sqft','Furnished']},
-  {n:'Skyline Penthouse',a:'Marina Gate',c:[55.1373,25.0812],h:240,pr:'AED 12.5M',sp:['4 beds','6,100 sqft','Rooftop']}]},
- {n:'Lahore',c:[74.3587,31.5204],z:15.2,p:55,b:20,L:[
-  {n:'Gulberg Heights',a:'Central Lahore',c:[74.3567,31.5214],h:90,pr:'PKR 4.2 Cr',sp:['3 beds','1 kanal','Corner']},
-  {n:'Canal View Apartments',a:'Near the canal',c:[74.3612,31.5189],h:70,pr:'PKR 1.6 Cr',sp:['2 beds','1,350 sqft','Lift']},
-  {n:'City Centre Offices',a:'Commercial',c:[74.3549,31.5181],h:110,pr:'PKR 9.5 Cr',sp:['Office','6 floors','Parking']}]},
- {n:'Karachi',c:[67.0300,24.8138],z:15.2,p:55,b:-15,L:[
-  {n:'Clifton Sea Breeze',a:'Clifton Block 5',c:[67.0281,24.8146],h:140,pr:'PKR 6.8 Cr',sp:['4 beds','2,600 sqft','Sea view']},
-  {n:'Boat Basin Suites',a:'Clifton',c:[67.0322,24.8122],h:95,pr:'PKR 2.9 Cr',sp:['3 beds','1,800 sqft','Gym']}]},
- {n:'Islamabad',c:[73.0551,33.7215],z:15,p:55,b:10,L:[
-  {n:'Blue Area Tower',a:'Jinnah Avenue',c:[73.0551,33.7215],h:130,pr:'PKR 12 Cr',sp:['Offices','12 floors','Parking']},
-  {n:'F-7 Family Home',a:'Sector F-7',c:[73.0590,33.7240],h:40,pr:'PKR 18 Cr',sp:['6 beds','1 kanal','Garden']}]},
- {n:'London',c:[-0.0235,51.5049],z:15.6,p:60,b:30,L:[
-  {n:'Canary Wharf Residence',a:'Isle of Dogs',c:[-0.0235,51.5049],h:200,pr:'£1.2M',sp:['2 beds','980 sqft','Concierge']},
-  {n:'Dockside Lofts',a:'West India Quay',c:[-0.0270,51.5068],h:80,pr:'£780K',sp:['1 bed','640 sqft','Balcony']}]},
- {n:'New York',c:[-73.9857,40.7484],z:15.6,p:60,b:-20,L:[
-  {n:'Midtown Skyview',a:'5th Avenue',c:[-73.9857,40.7484],h:320,pr:'$3.9M',sp:['3 beds','2,100 sqft','Doorman']},
-  {n:'Chelsea Townhouse',a:'Chelsea',c:[-73.9950,40.7465],h:50,pr:'$5.4M',sp:['4 beds','3,200 sqft','Garden']}]}];
 const $=id=>document.getElementById(id);
-const tile=(lon,lat,z)=>{const n=2**z,x=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return SAT.replace('{z}',z).replace('{y}',y).replace('{x}',x)};
-const sq=(c,d=.00022)=>[[[c[0]-d,c[1]-d*.9],[c[0]+d,c[1]-d*.9],[c[0]+d,c[1]+d*.9],[c[0]-d,c[1]+d*.9],[c[0]-d,c[1]-d*.9]]];
+const SAT='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const WA='923350001465';
 const mob=matchMedia('(max-width:760px)').matches;
-const map=new maplibregl.Map({container:'map',center:[60,25],zoom:mob?1.2:1.9,pitch:0,maxPitch:75,attributionControl:{compact:true},
- style:{version:8,sources:{sat:{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},ref:{type:'raster',tiles:[REF],tileSize:256,maxzoom:12}},
- layers:[{id:'bg',type:'background',paint:{'background-color':'#05070c'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-fade-duration':200}},{id:'ref',type:'raster',source:'ref',maxzoom:7.5,paint:{'raster-opacity':.85}}]}});
-map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
-let cur=null,markers=[],sel=-1;
-const toast=(m,ms=3200)=>{const t=$('t');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)};
-$('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
-$('places').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
-function clear(){markers.forEach(m=>m.remove());markers=[];sel=-1;$('info').classList.remove('on');if(map.getSource('b'))map.getSource('b').setData({type:'FeatureCollection',features:[]})}
-async function go(i){
- stopOrbit();$('hint').classList.add('off');clear();cur=PLACES[i];
- document.querySelectorAll('#places button').forEach((b,k)=>b.classList.toggle('on',k===i));
- $('list').classList.remove('on','min');
- const far=map.getZoom()<9||map.getCenter().distanceTo(new maplibregl.LngLat(...cur.c))>200000;
- map.flyTo({center:cur.c,zoom:cur.z,pitch:cur.p,bearing:cur.b,duration:far?6500:2500,curve:1.6,essential:true});
- await new Promise(r=>map.once('moveend',r));
- if(cur!==PLACES[i])return;
- map.getSource('b').setData({type:'FeatureCollection',features:cur.L.map((p,k)=>({type:'Feature',id:k,properties:{h:p.h},geometry:{type:'Polygon',coordinates:sq(p.c)}}))});
- $('cards').innerHTML=cur.L.map((p,k)=>`<button class="card" data-k="${k}"><span class="ph" style="background-image:url(${tile(p.c[0],p.c[1],18)})"></span><span><b>${p.n}</b><small>${p.sp.slice(0,2).join(' · ')}</small><em>${p.pr}</em></span></button>`).join('');
- $('lh').firstChild.textContent=cur.n+' · sample listings ';
- cur.L.forEach((p,k)=>{const w=document.createElement('div'),e=document.createElement('div');e.className='pin';e.textContent=p.pr;w.append(e);e.addEventListener('click',ev=>{ev.stopPropagation();pick(k)});
-  markers.push(new maplibregl.Marker({element:w,anchor:'bottom',offset:[0,-6]}).setLngLat(p.c).addTo(map));grow(k);setTimeout(()=>e.classList.add('on'),120*k)});
- $('list').classList.add('on');if(mob)$('list').classList.add('min');
- startOrbit(.6);
+const ICON={
+ pin:'<path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ home:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+ food:'<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 4-3 7h3v11"/>',
+ hotel:'<path d="M3 20V6M3 14h18v6M21 14v-3a3 3 0 0 0-3-3h-7v6M7 11a1.5 1.5 0 1 0 0-.01"/>',
+ school:'<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>',
+ health:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11zM12 9v5M9.5 11.5h5"/>',
+ shop:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+ park:'<path d="M12 3 6 13h3l-3 5h12l-3-5h3zM12 18v3"/>',
+ fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+ clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+ dir:'<path d="M12 2 22 12 12 22 2 12zM9 14v-3h5M12 8.5l2.5 2.5L12 13.5"/>',
+ save:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ near:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
+const svg=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24">${ICON[k]}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+new MutationObserver(()=>document.body.classList.toggle('pop',$('panel').classList.contains('on'))).observe($('panel'),{attributes:true,attributeFilter:['class']});
+$('panel').addEventListener('transitionend',()=>{if(window.map)map.triggerRepaint()});
+const toast=(m,ms=2600)=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms)};
+const satTile=(lon,lat,z)=>{const n=2**z,x=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return SAT.replace('{z}',z).replace('{y}',y).replace('{x}',x)};
+
+/* ---------- data: popular places + sample property listings ---------- */
+const POPULAR=[
+ {n:'Dubai Marina',d:'Dubai, United Arab Emirates',c:[55.1402,25.0795],z:16.2},
+ {n:'Lahore',d:'Punjab, Pakistan',c:[74.3436,31.5497],z:12.5},
+ {n:'Karachi',d:'Sindh, Pakistan',c:[67.0300,24.8138],z:13},
+ {n:'Islamabad',d:'Islamabad Capital Territory, Pakistan',c:[73.0551,33.7215],z:13},
+ {n:'Badshahi Mosque',d:'Lahore, Pakistan',c:[74.3101,31.5880],z:17},
+ {n:'Faisal Mosque',d:'Islamabad, Pakistan',c:[73.0377,33.7295],z:17},
+ {n:'Burj Khalifa',d:'Dubai, United Arab Emirates',c:[55.2744,25.1972],z:16.5},
+ {n:'Canary Wharf',d:'London, United Kingdom',c:[-0.0235,51.5049],z:16},
+ {n:'Times Square',d:'New York, United States',c:[-73.9855,40.7580],z:16.5}];
+const LISTINGS=[
+ {n:'Marina View Residences',a:'Dubai Marina, Dubai',c:[55.1392,25.0788],pr:'AED 3.4M',sp:['3 beds','2,150 sqft','Sea view']},
+ {n:'Palm Crest Villa',a:'Dubai Marina waterfront',c:[55.1431,25.0827],pr:'AED 6.9M',sp:['5 beds','4,800 sqft','Private pool']},
+ {n:'Harbour Lofts',a:'Marina Promenade, Dubai',c:[55.1412,25.0760],pr:'AED 1.8M',sp:['2 beds','1,240 sqft','Furnished']},
+ {n:'Skyline Penthouse',a:'Marina Gate, Dubai',c:[55.1373,25.0812],pr:'AED 12.5M',sp:['4 beds','6,100 sqft','Rooftop']},
+ {n:'Gulberg Family Home',a:'Gulberg, Lahore',c:[74.3436,31.5100],pr:'PKR 4.2 Cr',sp:['5 beds','1 kanal','Garden']},
+ {n:'Canal View Apartment',a:'Canal Road, Lahore',c:[74.3290,31.5290],pr:'PKR 1.6 Cr',sp:['2 beds','1,350 sqft','Lift']},
+ {n:'Clifton Sea Breeze',a:'Clifton, Karachi',c:[67.0281,24.8146],pr:'PKR 6.8 Cr',sp:['4 beds','2,600 sqft','Sea view']},
+ {n:'Blue Area Offices',a:'Jinnah Avenue, Islamabad',c:[73.0551,33.7215],pr:'PKR 12 Cr',sp:['Office floors','Parking','Lift']},
+ {n:'F-7 Garden House',a:'Sector F-7, Islamabad',c:[73.0590,33.7240],pr:'PKR 18 Cr',sp:['6 beds','1 kanal','Garden']},
+ {n:'Canary Wharf Residence',a:'Isle of Dogs, London',c:[-0.0235,51.5049],pr:'£1.2M',sp:['2 beds','980 sqft','Concierge']}];
+const CATS=[
+ {k:'listings',n:'Properties',i:'home',gold:1},
+ {k:'food',n:'Restaurants',i:'food',col:'#e8710a',cls:['restaurant','fast_food','cafe','food_court','ice_cream','bar','pub']},
+ {k:'hotel',n:'Hotels',i:'hotel',col:'#c5221f',cls:['lodging','hotel','motel','hostel','guest_house']},
+ {k:'school',n:'Schools',i:'school',col:'#7b1fa2',cls:['school','college','university','kindergarten']},
+ {k:'health',n:'Hospitals',i:'health',col:'#d93025',cls:['hospital','doctors','clinic','pharmacy','dentist']},
+ {k:'shop',n:'Shopping',i:'shop',col:'#1a73e8',cls:['shop','grocery','supermarket','clothing_store','mall','department_store','convenience']},
+ {k:'park',n:'Parks',i:'park',col:'#188038',cls:['park','garden','playground']},
+ {k:'fuel',n:'Petrol',i:'fuel',col:'#5f6368',cls:['fuel']}];
+
+/* ---------- map setup ---------- */
+const params=new URLSearchParams(location.search);
+let mode=params.get('mode')||'hybrid';
+const ll=(params.get('ll')||'').split(',').map(Number);
+const hasLL=ll.length===2&&ll.every(isFinite);
+const map=new maplibregl.Map({container:'map',style:{version:8,sources:{},layers:[]},center:hasLL?[ll[1],ll[0]]:[60,26],zoom:hasLL?(+params.get('z')||15):(mob?1.3:2.1),pitch:0,maxPitch:78,attributionControl:false,dragRotate:true});
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right');
+let STYLE=null,orig={};
+const MODES={map:'Map',satellite:'Satellite',hybrid:'Hybrid'};
+const thumbs={map:'https://tiles.openfreemap.org/natural_earth/ne2sr/3/5/3.png',satellite:satTile(55.14,25.08,15),hybrid:satTile(74.31,31.588,16)};
+
+fetch('https://tiles.openfreemap.org/styles/liberty').then(r=>r.json()).then(st=>{
+ st.sources.sat={type:'raster',tiles:[SAT],tileSize:256,maxzoom:19};
+ const bgI=st.layers.findIndex(l=>l.id==='background');
+ st.layers.splice(bgI+1,0,{id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-fade-duration':150}});
+ const b3=st.layers.find(l=>l.id==='building-3d');if(b3){b3.minzoom=14;b3.layout={...(b3.layout||{}),visibility:'none'}}
+ STYLE=st;
+ st.layers.forEach(l=>{if(l.type==='symbol')orig[l.id]={tc:l.paint&&l.paint['text-color'],th:l.paint&&l.paint['text-halo-color']}});
+ map.setStyle(st);
+ map.once('styledata',()=>map.once('idle',boot));
+}).catch(()=>{$('loading').querySelector('span').textContent='The map could not load. Check your connection and try again.'});
+
+function isRoad(l){return l.type==='line'&&/^(road|bridge|tunnel)_/.test(l.id)&&!/rail|hatching|path|service/.test(l.id)}
+function setMode(m){
+ mode=m;if(!map.getLayer('sat'))return;
+ const sat=m!=='map';
+ map.setLayoutProperty('sat','visibility',sat?'visible':'none');map.setPaintProperty('background','background-color',sat?'#0b0e14':'#f8f4f0');
+ STYLE.layers.forEach(l=>{if(l.id==='sat'||l.id==='background'||l.id==='building-3d'||!map.getLayer(l.id))return;
+  let v=true;
+  if(m==='satellite')v=false;
+  else if(m==='hybrid')v=l.type==='symbol'||isRoad(l)||/^boundary/.test(l.id);
+  map.setLayoutProperty(l.id,'visibility',v?'visible':'none');
+  if(l.type==='symbol'&&map.getLayer(l.id)){try{
+   map.setPaintProperty(l.id,'text-color',m==='hybrid'?'#ffffff':orig[l.id].tc);
+   map.setPaintProperty(l.id,'text-halo-color',m==='hybrid'?'rgba(0,0,0,.75)':orig[l.id].th)}catch(e){}}
+  if(m==='hybrid'&&isRoad(l)&&!/casing/.test(l.id)){try{map.setPaintProperty(l.id,'line-opacity',.55)}catch(e){}}
+  else if(isRoad(l)){try{map.setPaintProperty(l.id,'line-opacity',1)}catch(e){}}
+ });
+ if(map.getLayer('building-3d')){map.setPaintProperty('building-3d','fill-extrusion-opacity',sat?.55:.9);if(sat)map.setPaintProperty('building-3d','fill-extrusion-color','#f1f3f4')}
+ document.documentElement.style.background=sat?'#0b0e14':'#e9e6df';
+ drawLayers();saveURL();
 }
-function pick(k){
- stopOrbit();sel=k;const p=cur.L[k];
- document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('act',i===k));
- markers.forEach((m,i)=>m.getElement().firstChild.classList.toggle('act',i===k));
- cur.L.forEach((_,i)=>map.setFeatureState({source:'b',id:i},{act:i===k}));
- $('ih').textContent=p.n;$('ip').textContent=cur.n+' · '+p.a;$('ir').innerHTML=p.sp.map(s=>'<span>'+s+'</span>').join('');$('ib').textContent=p.pr;
- if(mob)$('list').classList.add('min');
- map.flyTo({center:p.c,zoom:17.5,pitch:68,bearing:map.getBearing()+50,duration:2600,essential:true,padding:mob?{bottom:220}:{left:300,right:330}});
- map.once('moveend',()=>{$('info').classList.add('on');startOrbit(.35)});
+function drawLayers(){
+ const others=Object.keys(MODES).filter(k=>k!==mode);
+ const next=mode==='map'?'hybrid':'map';
+ $('lmain').style.backgroundImage=`url(${thumbs[next]})`;$('lname').textContent=MODES[next];$('lmain').dataset.m=next;
+ $('lopts').innerHTML=Object.keys(MODES).map(k=>`<button class="lopt${k===mode?' on':''}" data-m="${k}" style="background-image:url(${thumbs[k]})" aria-label="${MODES[k]} view"><span>${MODES[k]}</span></button>`).join('');
 }
-$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pick(+c.dataset.k)});
-$('lh').addEventListener('click',()=>mob&&$('list').classList.toggle('min'));
-$('ix').addEventListener('click',()=>{$('info').classList.remove('on');stopOrbit()});
-$('book').addEventListener('click',()=>toast('Demo only. On your website, this sends the viewing request straight to your WhatsApp.',4200));
-/* orbit */
-let orb=0,orbSpeed=.5;const spin=()=>{map.setBearing(map.getBearing()+orbSpeed*.25);orb=requestAnimationFrame(spin)};
-function startOrbit(s){orbSpeed=s||orbSpeed;if(!orb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){orb=requestAnimationFrame(spin);$('orbit').setAttribute('aria-pressed','true')}}
-function stopOrbit(){cancelAnimationFrame(orb);orb=0;$('orbit').setAttribute('aria-pressed','false')}
-['mousedown','touchstart','wheel'].forEach(ev=>map.getCanvas().addEventListener(ev,stopOrbit,{passive:true}));
-$('orbit').addEventListener('click',()=>orb?stopOrbit():startOrbit(.6));
-$('tilt').addEventListener('click',()=>map.easeTo({pitch:map.getPitch()>30?0:65,duration:1200}));
-$('globe').addEventListener('click',()=>{stopOrbit();clear();$('list').classList.remove('on');document.querySelectorAll('#places button').forEach(b=>b.classList.remove('on'));cur=null;map.flyTo({center:[60,25],zoom:mob?1.2:1.9,pitch:0,bearing:0,duration:3500})});
-map.on('load',()=>{
- map.addSource('b',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'b',type:'fill-extrusion',source:'b',paint:{'fill-extrusion-color':['case',['boolean',['feature-state','act'],false],'#f2b705','#e8f4ff'],'fill-extrusion-height':['*',['get','h'],['coalesce',['feature-state','g'],1]],'fill-extrusion-opacity':.88}});
- map.on('click','b',e=>{const f=e.features&&e.features[0];if(f)pick(f.id)});
- map.on('mouseenter','b',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','b',()=>map.getCanvas().style.cursor='');
- const q=new URLSearchParams(location.search).get('place');const k=PLACES.findIndex(p=>p.n.toLowerCase()===String(q).toLowerCase());
- setTimeout(()=>go(k>=0?k:0),1400);
-});
-function grow(i){const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/900);map.setFeatureState({source:'b',id:i},{g:1-Math.pow(1-q,3)});q<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
-$('cta').href='https://wa.me/923350001465?text='+encodeURIComponent("Hi Mubashir! I tried your 3D satellite map demo and I'd like something like this for my business.");
+$('lmain').addEventListener('click',()=>setMode($('lmain').dataset.m));
+$('lopts').addEventListener('click',e=>{const b=e.target.closest('.lopt');if(b)setMode(b.dataset.m)});
+
+/* ---------- 3D ---------- */
+let is3d=false;
+function set3d(on,anim=true){is3d=on;$('t3d').classList.toggle('on',on);$('t3d').textContent=on?'2D':'3D';
+ if(map.getLayer('building-3d'))map.setLayoutProperty('building-3d','visibility',on?'visible':'none');
+ if(anim)map.easeTo({pitch:on?60:0,duration:900})}
+$('t3d').addEventListener('click',()=>{set3d(!is3d);if(is3d&&map.getZoom()<15)map.easeTo({zoom:16,pitch:60,duration:1400})});
+$('zin').addEventListener('click',()=>map.zoomIn());$('zout').addEventListener('click',()=>map.zoomOut());
+$('compass').addEventListener('click',()=>map.easeTo({bearing:0,pitch:is3d?60:0,duration:700}));
+map.on('rotate',()=>$('compass').firstChild.style.transform=`rotate(${-map.getBearing()}deg)`);
+$('fs').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+let meMarker=null;
+$('loc').addEventListener('click',()=>{if(!navigator.geolocation)return toast('Location is not available in this browser');
+ $('loc').classList.add('on');navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.longitude,p.coords.latitude];
+  if(!meMarker){const e=document.createElement('div');e.style.cssText='width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 8px rgba(26,115,232,.2),0 1px 4px rgba(0,0,0,.4)';meMarker=new maplibregl.Marker({element:e})}
+  meMarker.setLngLat(c).addTo(map);map.flyTo({center:c,zoom:16,duration:2200})},()=>{$('loc').classList.remove('on');toast('Allow location access to see where you are')},{enableHighAccuracy:true,timeout:9000})});
+
+/* ---------- coordinates + URL ---------- */
+map.on('mousemove',e=>$('coords').textContent=e.lngLat.lat.toFixed(5)+', '+e.lngLat.lng.toFixed(5));
+function saveURL(){const c=map.getCenter();history.replaceState(null,'',`?ll=${c.lat.toFixed(5)},${c.lng.toFixed(5)}&z=${map.getZoom().toFixed(1)}&mode=${mode}`)}
+map.on('moveend',()=>{if(booted)saveURL()});
+
+/* ---------- search ---------- */
+const q=$('q'),sug=$('sug');let sres=[],shl=-1,stimer=0,sctl=null;
+function showSug(items,title){sres=items;shl=-1;
+ sug.innerHTML=(title?`<h4>${title}</h4>`:'')+(items.length?items.map((r,i)=>`<button role="option" data-i="${i}"><span class="pi">${svg(r.icon||'pin')}</span><span><b>${esc(r.n)}</b><small>${esc(r.d)}</small></span></button>`).join(''):'<div class="empty" style="padding:10px 16px">No places found. Try a city or landmark name.</div>');
+ sug.classList.add('on');q.setAttribute('aria-expanded','true')}
+const hideSug=()=>{sug.classList.remove('on');q.setAttribute('aria-expanded','false')};
+const popularList=()=>[...POPULAR.map(p=>({...p,icon:'pin'})),...saved().map(s=>({...s,icon:'save'}))];
+q.addEventListener('focus',()=>{if(!q.value.trim())showSug(popularList(),'Popular places & saved')});
+q.addEventListener('input',()=>{const v=q.value.trim();$('qclear').hidden=!v;clearTimeout(stimer);
+ if(!v){showSug(popularList(),'Popular places & saved');return}
+ const local=[...POPULAR,...LISTINGS.map(l=>({n:l.n,d:l.a+' · sample listing',c:l.c,z:17.5,icon:'home',listing:l}))].filter(p=>(p.n+' '+p.d).toLowerCase().includes(v.toLowerCase()));
+ showSug(local.slice(0,4),local.length?'Suggestions':'Searching…');
+ stimer=setTimeout(()=>remote(v,local),260)});
+async function remote(v,local){try{sctl&&sctl.abort();sctl=new AbortController();const c=map.getCenter();
+ const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=6&lang=en&lat=${c.lat}&lon=${c.lng}`,{signal:sctl.signal});const j=await r.json();
+ if(q.value.trim()!==v)return;
+ const seen=new Set(local.map(x=>x.n));
+ const rem=j.features.map(f=>{const p=f.properties,parts=[p.street&&(p.housenumber?p.housenumber+' ':'')+p.street,p.district,p.city!==p.name&&p.city,p.state,p.country].filter(Boolean);
+  return {n:p.name||parts[0]||'Place',d:[...new Set(parts)].join(', '),c:f.geometry.coordinates,z:p.type==='country'?5:p.type==='state'?7:p.type==='city'?12:p.extent?15:17,cat:(p.osm_value||'').replace(/_/g,' '),icon:'pin'}}).filter(x=>!seen.has(x.n));
+ showSug([...local.slice(0,3),...rem].slice(0,8),'Suggestions')}catch(e){if(e.name!=='AbortError'&&!local.length)showSug([],'')}}
+q.addEventListener('keydown',e=>{const b=sug.querySelectorAll('button');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();shl=(shl+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle('hl',i===shl))}
+ else if(e.key==='Enter'){e.preventDefault();pickSug(shl>=0?shl:0)}else if(e.key==='Escape'){hideSug();q.blur()}});
+$('qgo').addEventListener('click',()=>{if(sres.length)pickSug(0);else q.focus()});
+$('qclear').addEventListener('click',()=>{q.value='';$('qclear').hidden=true;clearPick();q.focus();showSug(popularList(),'Popular places & saved')});
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickSug(+b.dataset.i)});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))hideSug();if(!e.target.closest('#menu'))$('menu').classList.remove('on')});
+function pickSug(i){const r=sres[i];if(!r)return;hideSug();q.value=r.n;$('qclear').hidden=false;q.blur();
+ if(r.listing)return openListing(r.listing);
+ flyTo(r.c,r.z);showPlace({n:r.n,d:r.d,c:r.c,cat:r.cat})}
+
+/* ---------- place panel ---------- */
+let pickMarker=null;
+function flyTo(c,z){const far=map.getCenter().distanceTo(new maplibregl.LngLat(...c))>300000;
+ map.flyTo({center:c,zoom:z,pitch:z>=15.5?(is3d||z>=16?60:0):0,bearing:z>=16?-20:0,duration:far?5200:2200,curve:1.5,essential:true,offset:mob?[0,-110]:[200,0]});
+ if(z>=16&&!is3d)set3d(true,false)}
+function dropPin(c){pickMarker&&pickMarker.remove();const e=document.createElement('div');e.innerHTML='<svg class="pin" viewBox="0 0 28 40"><path d="M14 39s12-12.4 12-23A12 12 0 0 0 2 16c0 10.6 12 23 12 23z" fill="#ea4335" stroke="#b31412" stroke-width="1.2"/><circle cx="14" cy="15" r="4.6" fill="#7a0b05"/></svg>';pickMarker=new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(c).addTo(map)}
+function clearPick(){pickMarker&&pickMarker.remove();pickMarker=null;$('panel').classList.remove('on');document.querySelectorAll('.ppin.on').forEach(p=>p.classList.remove('on'))}
+$('px').addEventListener('click',clearPick);
+const saved=()=>{try{return JSON.parse(localStorage.getItem('mbx-saved')||'[]')}catch(e){return[]}};
+const isSaved=c=>saved().some(s=>Math.abs(s.c[0]-c[0])<1e-5&&Math.abs(s.c[1]-c[1])<1e-5);
+function toggleSave(p,btn){let s=saved();if(isSaved(p.c)){s=s.filter(x=>!(Math.abs(x.c[0]-p.c[0])<1e-5&&Math.abs(x.c[1]-p.c[1])<1e-5));toast('Removed from saved places')}else{s.unshift({n:p.n,d:p.d||'',c:p.c,z:Math.max(15,map.getZoom())});toast('Saved. Find it any time in the search box')}
+ try{localStorage.setItem('mbx-saved',JSON.stringify(s.slice(0,20)))}catch(e){}btn.classList.toggle('on',isSaved(p.c))}
+function shareLink(c,z){return location.origin+location.pathname+`?ll=${c[1].toFixed(5)},${c[0].toFixed(5)}&z=${(z||16).toFixed(1)}&mode=${mode}`}
+async function share(p){const url=shareLink(p.c,Math.max(16,map.getZoom()));try{if(navigator.share&&mob)await navigator.share({title:p.n,url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}catch(e){}}
+function actions(p){return `<div class="acts">
+ <a class="pri" href="https://www.google.com/maps/dir/?api=1&destination=${p.c[1]},${p.c[0]}" target="_blank" rel="noopener"><span class="cir">${svg('dir')}</span>Directions</a>
+ <button id="asave" class="${isSaved(p.c)?'on':''}"><span class="cir">${svg('save')}</span>Save</button>
+ <button id="anear"><span class="cir">${svg('near')}</span>Nearby</button>
+ <button id="ashare"><span class="cir">${svg('share')}</span>Share</button></div>`}
+function bindActs(p){$('asave').onclick=e=>toggleSave(p,e.currentTarget);$('ashare').onclick=()=>share(p);$('anear').onclick=()=>{setCat('food');if(mob)clearPick()}}
+function showPlace(p){dropPin(p.c);
+ $('pph').style.backgroundImage=`url(${satTile(p.c[0],p.c[1],17)})`;
+ $('pbd').innerHTML=`<h2>${esc(p.n)}</h2><p class="sub">${esc(p.cat?p.cat[0].toUpperCase()+p.cat.slice(1):'Place')}</p>${actions(p)}
+  <div class="rows">${p.d?`<div>${svg('pin')}<span>${esc(p.d)}</span></div>`:''}<div>${svg('globe')}<span>${p.c[1].toFixed(5)}, ${p.c[0].toFixed(5)}</span></div></div>`;
+ bindActs(p);$('panel').classList.add('on')}
+async function whatsHere(c){showPlace({n:'Dropped pin',d:'Finding the address…',c});
+ try{const r=await fetch(`https://photon.komoot.io/reverse?lat=${c[1]}&lon=${c[0]}&lang=en`);const j=await r.json();const f=j.features&&j.features[0];if(!f)throw 0;const p=f.properties;
+  const d=[p.housenumber&&p.street?p.housenumber+' '+p.street:p.street,p.district,p.city,p.state,p.country].filter(Boolean);showPlace({n:p.name||d[0]||'Dropped pin',d:[...new Set(d)].join(', '),c,cat:(p.osm_value||'').replace(/_/g,' ')})}
+ catch(e){showPlace({n:'Dropped pin',d:'',c})}}
+
+/* ---------- property listings ---------- */
+let lmarkers=[];
+function drawListings(on){lmarkers.forEach(m=>m.remove());lmarkers=[];if(!on)return;
+ LISTINGS.forEach(l=>{const e=document.createElement('div');e.className='ppin';e.textContent=l.pr;e.addEventListener('click',ev=>{ev.stopPropagation();openListing(l)});lmarkers.push(new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat(l.c).addTo(map));l._el=e})}
+function openListing(l){if(!activeCats.has('listings'))setCat('listings',true);
+ pickMarker&&pickMarker.remove();document.querySelectorAll('.ppin').forEach(p=>p.classList.toggle('on',p===l._el));
+ flyTo(l.c,17.4);
+ $('pph').style.backgroundImage=`url(${satTile(l.c[0],l.c[1],18)})`;
+ $('pbd').innerHTML=`<h2>${esc(l.n)}</h2><p class="sub">${esc(l.a)} · Sample listing</p><div class="price">${esc(l.pr)}</div><div class="specs">${l.sp.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${actions({n:l.n,c:l.c,d:l.a})}
+  <div class="rows"><div>${svg('clock')}<span>Viewings available Mon–Sat</span></div><div>${svg('globe')}<span>${l.c[1].toFixed(5)}, ${l.c[0].toFixed(5)}</span></div></div>
+  <button class="book" id="book">Book a viewing</button><p class="note" style="color:#5f6368;font-size:12px;margin-top:10px">Listings in this demo are samples. On your website, bookings go straight to your WhatsApp.</p>`;
+ bindActs({n:l.n,c:l.c,d:l.a});$('book').onclick=()=>toast('Demo only. On your website this sends the booking to your WhatsApp.',3600);
+ $('panel').classList.add('on')}
+
+/* ---------- category chips (real places from OpenStreetMap) ---------- */
+const activeCats=new Set();let poiMarkers=[];
+$('chips').innerHTML=CATS.map(c=>`<button class="chip${c.gold?' gold':''}" data-k="${c.k}" aria-pressed="false">${svg(c.i)}${c.n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.k)});
+function setCat(k,force){
+ if(k==='listings'){const on=force||!activeCats.has(k);on?activeCats.add(k):activeCats.delete(k);drawListings(on);
+  document.querySelector('.chip[data-k=listings]').classList.toggle('on',on);
+  if(on&&!force){const b=new maplibregl.LngLatBounds();const near=LISTINGS.filter(l=>map.getCenter().distanceTo(new maplibregl.LngLat(...l.c))<60000);(near.length?near:LISTINGS.slice(0,4)).forEach(l=>b.extend(l.c));map.fitBounds(b,{padding:mob?{top:140,bottom:340,left:40,right:40}:{top:120,bottom:80,left:440,right:80},maxZoom:16,duration:2400});map.once('moveend',()=>map.setPadding({top:0,bottom:0,left:0,right:0}));listPanel('listings')}
+  return}
+ const was=activeCats.has(k);CATS.forEach(c=>{if(c.k!=='listings')activeCats.delete(c.k)});if(!was)activeCats.add(k);
+ document.querySelectorAll('.chip').forEach(b=>{if(b.dataset.k!=='listings')b.classList.toggle('on',activeCats.has(b.dataset.k))});
+ if(!was){if(map.getZoom()<14.5)map.easeTo({zoom:15,duration:1200});map.once('idle',()=>{drawPOI();listPanel(k)})}else{drawPOI();clearPick()}}
+function poiFeatures(cat){if(!map.getSource('openmaptiles'))return[];
+ const fs=map.querySourceFeatures('openmaptiles',{sourceLayer:'poi'});const seen=new Set(),out=[];
+ for(const f of fs){const p=f.properties;if(!p.name||!(cat.cls.includes(p.class)||cat.cls.includes(p.subclass)))continue;const c=f.geometry.coordinates;const key=p.name+c[0].toFixed(4)+c[1].toFixed(4);if(seen.has(key))continue;seen.add(key);out.push({n:p['name:en']||p.name,cat:(p.subclass||p.class||'').replace(/_/g,' '),c})}
+ const ctr=map.getCenter();return out.sort((a,b)=>ctr.distanceTo(new maplibregl.LngLat(...a.c))-ctr.distanceTo(new maplibregl.LngLat(...b.c))).slice(0,40)}
+function drawPOI(){poiMarkers.forEach(m=>m.remove());poiMarkers=[];const k=[...activeCats].find(x=>x!=='listings');if(!k)return;const cat=CATS.find(c=>c.k===k);
+ poiFeatures(cat).forEach(p=>{const e=document.createElement('div');e.className='poi-dot';e.style.background=cat.col;e.innerHTML=svg(cat.i);e.title=p.n;e.addEventListener('click',ev=>{ev.stopPropagation();flyTo(p.c,Math.max(17,map.getZoom()));showPlace({n:p.n,c:p.c,cat:p.cat,d:''})});poiMarkers.push(new maplibregl.Marker({element:e}).setLngLat(p.c).addTo(map))})}
+map.on('moveend',()=>{if([...activeCats].some(x=>x!=='listings'))drawPOI()});
+function listPanel(k){pickMarker&&pickMarker.remove();
+ if(k==='listings'){const ctr=map.getCenter();const L=[...LISTINGS].sort((a,b)=>ctr.distanceTo(new maplibregl.LngLat(...a.c))-ctr.distanceTo(new maplibregl.LngLat(...b.c)));
+  $('pph').style.backgroundImage=`url(${satTile(L[0].c[0],L[0].c[1],16)})`;
+  $('pbd').innerHTML=`<div class="list"><h3>Properties</h3><p class="note">Sample listings to show how a real estate map works.</p>${L.map((l,i)=>`<button class="li" data-i="${LISTINGS.indexOf(l)}"><span class="th" style="background-image:url(${satTile(l.c[0],l.c[1],18)})"></span><span><b>${esc(l.n)}</b><small>${esc(l.a)}</small><em>${esc(l.pr)}</em></span></button>`).join('')}</div>`;
+  $('pbd').querySelectorAll('.li').forEach(b=>b.onclick=()=>openListing(LISTINGS[+b.dataset.i]))}
+ else{const cat=CATS.find(c=>c.k===k);const P=poiFeatures(cat);
+  $('pph').style.backgroundImage=`url(${satTile(map.getCenter().lng,map.getCenter().lat,16)})`;
+  $('pbd').innerHTML=`<div class="list"><h3>${cat.n} in this area</h3><p class="note">Real places from OpenStreetMap. Move the map to see more.</p>${P.length?P.map((p,i)=>`<button class="li" data-i="${i}"><span class="th" style="background:${cat.col}22;color:${cat.col}">${svg(cat.i)}</span><span><b>${esc(p.n)}</b><small>${esc(p.cat)} · ${(map.getCenter().distanceTo(new maplibregl.LngLat(...p.c))/1000).toFixed(1)} km</small></span></button>`).join(''):'<p class="empty">Nothing found here yet. Zoom in or move the map.</p>'}</div>`;
+  $('pbd').querySelectorAll('.li').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.i];flyTo(p.c,17.5);showPlace({n:p.n,c:p.c,cat:p.cat,d:''})})}
+ $('panel').classList.add('on')}
+
+/* ---------- right-click / long-press menu ---------- */
+let menuLL=null;
+function openMenu(pt,lnglat){menuLL=[lnglat.lng,lnglat.lat];const m=$('menu');
+ m.innerHTML=`<div class="co">${lnglat.lat.toFixed(5)}, ${lnglat.lng.toFixed(5)}</div><button data-a="here">What's here?</button><button data-a="dir">Directions to here</button><button data-a="measure">Measure distance</button><button data-a="copy">Copy coordinates</button><button data-a="share">Share this location</button>`;
+ m.style.left=Math.min(pt.x,innerWidth-230)+'px';m.style.top=Math.min(pt.y,innerHeight-230)+'px';m.classList.add('on')}
+map.on('contextmenu',e=>{e.originalEvent.preventDefault();openMenu(e.point,e.lngLat)});
+let lp=0;map.on('touchstart',e=>{if(e.points.length!==1)return;lp=setTimeout(()=>openMenu(e.point,e.lngLat),600)});['touchend','touchmove','dragstart'].forEach(ev=>map.on(ev,()=>clearTimeout(lp)));
+$('menu').addEventListener('click',async e=>{const a=e.target.dataset.a;if(!a)return;$('menu').classList.remove('on');const c=menuLL;
+ if(a==='here')whatsHere(c);
+ else if(a==='dir')window.open(`https://www.google.com/maps/dir/?api=1&destination=${c[1]},${c[0]}`,'_blank','noopener');
+ else if(a==='copy'){try{await navigator.clipboard.writeText(c[1].toFixed(6)+', '+c[0].toFixed(6));toast('Coordinates copied')}catch(x){}}
+ else if(a==='share')share({n:'Location',c});
+ else if(a==='measure')startMeasure(c)});
+
+/* ---------- measure ---------- */
+let mpts=[],measuring=false;
+const fmtD=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(m<10000?2:1)+' km';
+function drawMeasure(){const src=map.getSource('measure');if(!src)return;let tot=0;for(let i=1;i<mpts.length;i++)tot+=new maplibregl.LngLat(...mpts[i-1]).distanceTo(new maplibregl.LngLat(...mpts[i]));
+ src.setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'LineString',coordinates:mpts}},...mpts.map(p=>({type:'Feature',geometry:{type:'Point',coordinates:p}}))]});
+ $('mdist').textContent=mpts.length<2?'Click the map':fmtD(tot)}
+function startMeasure(c){measuring=true;mpts=c?[c]:[];$('measure').classList.add('on');map.getCanvas().style.cursor='crosshair';drawMeasure()}
+function stopMeasure(){measuring=false;mpts=[];drawMeasure();$('measure').classList.remove('on');map.getCanvas().style.cursor=''}
+$('mundo').onclick=()=>{mpts.pop();drawMeasure()};$('mclose').onclick=stopMeasure;
+map.on('click',e=>{if(measuring){mpts.push([e.lngLat.lng,e.lngLat.lat]);drawMeasure();return}
+ const f=map.queryRenderedFeatures(e.point).find(f=>f.layer.type==='symbol'&&f.properties.name&&/poi|label|airport/.test(f.layer.id));
+ if(f){const c=f.geometry.type==='Point'?f.geometry.coordinates:[e.lngLat.lng,e.lngLat.lat];showPlace({n:f.properties['name:en']||f.properties.name,c,cat:(f.properties.subclass||f.properties.class||'').replace(/_/g,' '),d:''})}});
+
+/* ---------- boot ---------- */
+let booted=false;
+function boot(){
+ map.addSource('measure',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addLayer({id:'measure-line',type:'line',source:'measure',filter:['==','$type','LineString'],paint:{'line-color':'#1a73e8','line-width':3,'line-dasharray':[2,1.5]}});
+ map.addLayer({id:'measure-pt',type:'circle',source:'measure',filter:['==','$type','Point'],paint:{'circle-radius':5,'circle-color':'#fff','circle-stroke-color':'#1a73e8','circle-stroke-width':2.5}});
+ setMode(MODES[mode]?mode:'hybrid');
+ $('loading').classList.add('off');booted=true;
+ if(!hasLL){setTimeout(()=>{flyTo(POPULAR[0].c,16.2);setCat('listings',true);map.once('moveend',()=>listPanel('listings'))},700)}
+ else if(map.getZoom()>=15.5)set3d(true,false),map.setPitch(55);
+}
+$('cta').href='https://wa.me/'+WA+'?text='+encodeURIComponent("Hi Mubashir! I tried your live map demo and I'd like a map like this for my business.");
 </script>
 </body></html>
