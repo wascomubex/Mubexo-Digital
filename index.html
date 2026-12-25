@@ -120,7 +120,7 @@ a{color:inherit}
 
 /* ===== hero ===== */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px max(4vw,16px) 70px;overflow:hidden;isolation:isolate}
-#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.85}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.4}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,5,10,.1),rgba(4,5,10,0) 45%,rgba(4,5,10,.55))}
 .hero h1{font-size:clamp(46px,9.4vw,140px);font-weight:600;letter-spacing:-.055em;line-height:.95;max-width:14ch;text-shadow:0 10px 40px rgba(0,0,0,.35)}
 .pill{display:inline-grid;place-items:center;vertical-align:middle;width:.86em;height:.74em;margin:0 .06em .1em;border:1px solid rgba(255,255,255,.45);border-radius:.24em;background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.06));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(255,255,255,.08),0 14px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%)}
@@ -429,11 +429,8 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 }
 @keyframes sideSheen{from{background-position:120% 0,0 0}to{background-position:-60% 0,0 0}}
 
-/* ===== thunderstorm across the whole site ===== */
-#storm{position:fixed;inset:0;width:100%;height:100%;z-index:-4;pointer-events:none}
-#zap{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at var(--zx,50%) 0%,rgba(200,215,255,.32),rgba(150,170,255,.08) 55%,transparent 80%)}
-.zap .glass,.zap .btn.o,.zap .hero-glass{border-color:rgba(220,230,255,.6)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 0 30px rgba(190,210,255,.18),0 0 40px -6px rgba(170,195,255,.45)!important;transition:box-shadow .05s,border-color .05s}
-.glass,.btn.o,.hero-glass{transition:box-shadow .9s ease-out,border-color .9s ease-out}
+/* ===== tornado behind the whole site ===== */
+#tornado{position:fixed;inset:0;width:100%;height:100%;z-index:-4;pointer-events:none}
 /* ===== hero glass on phones ===== */
 .hero-glass{display:none}
 @media (max-width:820px),(pointer:coarse){
@@ -453,7 +450,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 </style>
 </head>
 <body>
-<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><canvas id="storm" aria-hidden="true"></canvas><div id="zap" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div><canvas id="tornado" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="loader" aria-hidden="true"><div class="lbox"><svg class="lmark"><use href="#mark"/></svg><b>mubexo</b></div><span class="mono"><em style="font-style:normal">Mubexo Digital</em><em style="font-style:normal" id="ld">000</em></span><i id="ldb"></i></div>
 <div id="bar" aria-hidden="true"></div>
@@ -898,7 +895,6 @@ $("yr").textContent = new Date().getFullYear();
  const unsched=()=>clearInterval(timer);
  // one-shot effects for the interface
  const fx=(fn)=>{if(ctx&&on)fn(ctx.currentTime)};
- window.mbThunder=(d=.6)=>fx(t=>{t+=d;const s=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),e=ctx.createGain();s.buffer=noiseBuf;s.loop=true;lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(120,t+2.6);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.07,t+.05);e.gain.exponentialRampToValueAtTime(.025,t+.5);e.gain.linearRampToValueAtTime(.045,t+.9);e.gain.exponentialRampToValueAtTime(.0008,t+3.4);s.connect(lp);lp.connect(e);out(e,(Math.random()-.5)*.6,.9);s.start(t);s.stop(t+3.5)});
  const tap=()=>fx(t=>{pluck(86,.035,t,.5,0,.4);pluck(93,.02,t+.045,.6,0,.4)});
  const hoverNote=i=>fx(t=>pluck(SCALE[i%SCALE.length],.012,t,.7,(Math.random()-.5)*.4,.6));
  let lastKey=0;const key=()=>{const n=performance.now();if(n-lastKey<45)return;lastKey=n;fx(t=>pluck(SCALE[Math.floor(Math.random()*SCALE.length)]+12,.006,t,.25,(Math.random()-.5)*.5,.3))};
@@ -977,29 +973,42 @@ $("yr").textContent = new Date().getFullYear();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
-/* thunderstorm: branching lightning behind the whole page, with a flash that lights up the glass */
-(()=>{const cv=document.getElementById("storm"),zp=document.getElementById("zap"),root=document.documentElement;
- if(!cv||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const x=cv.getContext("2d");let W,H,dpr;const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
- const bolt=(x0,y0,ang,len,w,depth,segs)=>{let px=x0,py=y0;const pts=[[px,py]];const n=Math.max(6,len/18|0);
-  for(let i=0;i<n;i++){ang+=(Math.random()-.5)*.9;const l=len/n;px+=Math.sin(ang)*l;py+=Math.cos(ang)*l;pts.push([px,py]);
-   if(depth<3&&Math.random()<.13)bolt(px,py,ang+(Math.random()<.5?-1:1)*(.4+Math.random()*.6),len*(.25+Math.random()*.3),w*.55,depth+1,segs)}
-  segs.push({pts,w})};
- const draw=(segs,a)=>{x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";x.lineCap="round";x.lineJoin="round";
-  for(const s of segs){x.beginPath();s.pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
-   x.strokeStyle=`rgba(140,165,255,${.35*a})`;x.lineWidth=s.w*7;x.shadowColor="rgba(150,175,255,.9)";x.shadowBlur=30;x.stroke();
-   x.strokeStyle=`rgba(235,240,255,${a})`;x.lineWidth=s.w;x.shadowBlur=8;x.stroke()}
-  x.globalCompositeOperation="source-over";x.shadowBlur=0};
- const strike=()=>{if(document.hidden)return;const sx=W*(.12+Math.random()*.76),segs=[];bolt(sx,-10,(Math.random()-.5)*.5,H*(.55+Math.random()*.4),W<700?1.6:2.2,0,segs);
-  zp.style.setProperty("--zx",(sx/W*100)+"%");const t0=performance.now(),pulses=[[0,1],[90,.35],[160,.9],[420,0]];
-  root.classList.add("zap");setTimeout(()=>root.classList.remove("zap"),260);
-  const f=t=>{const e=t-t0;let a=0;for(let i=0;i<pulses.length-1;i++)if(e>=pulses[i][0]&&e<pulses[i+1][0]){const p=(e-pulses[i][0])/(pulses[i+1][0]-pulses[i][0]);a=pulses[i][1]+(pulses[i+1][1]-pulses[i][1])*p}
-   const fade=e<420?a:Math.max(0,1-(e-420)/380)*.0;draw(segs,e<420?a:0);zp.style.opacity=(e<420?a*.9:0).toFixed(3);
-   if(e<820)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);zp.style.opacity=0}};requestAnimationFrame(f);
-  window.mbThunder&&window.mbThunder(.35+Math.random()*.8)};
- window.mbStrike=strike;
- const loop=()=>{setTimeout(()=>{strike();if(Math.random()<.25)setTimeout(strike,500+Math.random()*500);loop()},6500+Math.random()*7500)};
- setTimeout(()=>{strike();loop()},3200);
+/* tornado: a swirling funnel of wind and dust behind the page that travels, spins and leans as you scroll */
+(()=>{const cv=document.getElementById("tornado");if(!cv)return;const x=cv.getContext("2d");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W,H,dpr,N;const size=()=>{dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);N=W<700?380:760};size();
+ const P=[];const make=()=>{const h=Math.pow(Math.random(),.8);return{h,a:Math.random()*Math.PI*2,s:.6+Math.random()*.8,k:Math.random(),j:(Math.random()-.5)}};
+ const fill=()=>{while(P.length<N)P.push(make());P.length=N};fill();addEventListener("resize",()=>{size();fill()});
+ const deb=[];for(let i=0;i<26;i++)deb.push({a:Math.random()*6.3,r:.6+Math.random()*1.6,h:.82+Math.random()*.18,sp:.5+Math.random(),z:2+Math.random()*3});
+ let cx=.5,lean=0,spin=1,lastY=scrollY,t=0,vel=0;
+ const target=()=>{const m=Math.max(1,document.documentElement.scrollHeight-H),p=scrollY/m;return .5+.32*Math.sin(p*Math.PI*3.2)};
+ addEventListener("scroll",()=>{vel+=(scrollY-lastY);lastY=scrollY},{passive:true});
+ const frame=dt=>{t+=dt;vel*=.9;spin+=((1+Math.min(4,Math.abs(vel)/40))-spin)*.08;lean+=((Math.max(-1,Math.min(1,vel/120)))-lean)*.06;cx+=(target()-cx)*.04;
+  x.clearRect(0,0,W,H);const top=-H*.04,len=H*1.02,rt=Math.min(W*.34,420),rb=Math.max(14,W*.022),X=cx*W;
+  const centre=h=>X+Math.sin(h*3.1+t*.7)*W*.035*(1-h*.3)+lean*W*.08*h*h;
+  const rad=h=>rb+(rt-rb)*Math.pow(1-h,1.9);
+  /* storm cloud at the top */
+  for(let i=0;i<7;i++){const a=t*.12*spin+i*.9,r=rt*(.55+.35*((i*37)%5)/5),gx=centre(0)+Math.cos(a)*r*.6,gy=top+H*.05+Math.sin(a)*r*.12;
+   const g=x.createRadialGradient(gx,gy,0,gx,gy,r*.9);g.addColorStop(0,"rgba(120,110,95,.10)");g.addColorStop(1,"rgba(120,110,95,0)");x.fillStyle=g;x.beginPath();x.arc(gx,gy,r*.9,0,7);x.fill()}
+  /* soft glowing core */
+  const cg=x.createLinearGradient(0,top,0,top+len);cg.addColorStop(0,"rgba(242,183,5,0)");cg.addColorStop(.5,"rgba(242,183,5,.05)");cg.addColorStop(1,"rgba(255,200,120,.09)");
+  x.fillStyle=cg;x.beginPath();for(let h=0;h<=1.001;h+=.05)x.lineTo(centre(h)-rad(h)*.55,top+h*len);for(let h=1;h>=-.001;h-=.05)x.lineTo(centre(h)+rad(h)*.55,top+h*len);x.fill();
+  /* funnel body: stacked rings */
+  x.globalCompositeOperation="lighter";x.lineCap="round";
+  for(let h=0;h<1;h+=.035){const r=rad(h),c=centre(h),y=top+h*len;x.strokeStyle=`rgba(200,195,185,${.035+.05*h})`;x.lineWidth=2+6*(1-h);x.beginPath();x.ellipse(c,y,r,r*.16,0,0,7);x.stroke()}
+  /* swirling wind arcs */
+  for(const q of P){const r=rad(q.h)*(.8+q.k*.4),w=(2.4*q.s*spin)/(.22+r/rt*1.3);q.a+=w*dt;
+   const y=top+q.h*len,c=centre(q.h),tr=Math.min(1.6,.35+w*.12),a=q.a%6.2832,front=Math.sin(a)>0;
+   const al=(front?.6:.18)*(.35+q.k*.65)*(.45+.55*q.h);
+   x.strokeStyle=q.k>.8?`rgba(255,200,100,${al})`:`rgba(225,222,214,${al*.85})`;x.lineWidth=(front?1.8:1)*q.s*(.6+q.h*.7);
+   x.beginPath();x.ellipse(c,y,r,r*.16,0,a-tr,a);x.stroke();
+   q.h-=dt*.04*q.s*spin;if(q.h<0){q.h=1;q.a=Math.random()*6.3}}
+  /* debris and dust at the ground */
+  for(const b of deb){b.a+=dt*b.sp*spin*1.6;const r=rb*b.r*3,c=centre(b.h);const bx=c+Math.cos(b.a)*r,by=top+b.h*len+Math.sin(b.a)*r*.18,front=Math.sin(b.a)>0;
+   x.fillStyle=front?"rgba(230,220,200,.55)":"rgba(160,150,135,.25)";x.fillRect(bx,by,b.z,b.z*.6)}
+  const gx=centre(1),gy=top+len,gr=x.createRadialGradient(gx,gy,0,gx,gy,rb*9);gr.addColorStop(0,"rgba(220,190,140,.16)");gr.addColorStop(1,"rgba(220,190,140,0)");x.fillStyle=gr;x.fillRect(gx-rb*9,gy-rb*9,rb*18,rb*18);
+  x.globalCompositeOperation="source-over"};
+ if(still){for(let i=0;i<40;i++)frame(.05);return}
+ let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden)frame(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
 </script>
 </body>
