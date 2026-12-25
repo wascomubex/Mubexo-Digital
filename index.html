@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mubexo Digital · Innovation without limits</title>
-<meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, CRM systems, custom software, automations and digital products. Slogan: Innovation without limits. Liquid glass design with frosted panels over drifting gold, amber and blue glows, an animated star-trail hero, a glass sidebar menu and a glass section rail. Client work section with looping preview animations of projects: Al Kamal Shop online store, Admani CRM, Mubexo Seller Studio and Kapital Kitchen. Pricing, FAQ, WhatsApp quote form and links to Instagram, Facebook and LinkedIn.">
+<meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, CRM systems, custom software, automations and digital products. Slogan: Innovation without limits. Liquid glass design with frosted panels over drifting gold, amber and blue glows, an animated star-trail hero, a glass sidebar menu and a glass section rail. Work section with real screen recordings of sample apps: business website, online store, booking system, CRM, inventory dashboard, spreadsheet system, planner app and party game. Pricing, FAQ, WhatsApp quote form and links to Instagram, Facebook and LinkedIn.">
 <meta name="description" content="Mubexo Digital builds websites, web apps, custom software, automations and digital products for businesses and creators.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
@@ -264,6 +264,9 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b07d00,var(--gold),#fff1b8);box-shadow:0 0 12px rgba(242,183,5,.7);z-index:30}
 #loader{position:fixed;inset:0;z-index:50;background:rgba(4,5,10,.6);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);display:grid;place-items:center;transition:opacity .7s,visibility .7s,backdrop-filter .7s}
 #loader.done{opacity:0;visibility:hidden}
+.lbox{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
+.lmark{width:clamp(64px,11vw,132px);height:clamp(64px,11vw,132px);border-radius:24%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 20px 60px -10px rgba(242,183,5,.75);animation:lpop 1s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes lpop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
 #loader b{font:600 clamp(60px,12vw,150px)/1 "Inter Tight",sans-serif;letter-spacing:-.06em;background:linear-gradient(180deg,#fff,rgba(255,255,255,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
 #loader span{position:absolute;bottom:30px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;color:var(--mute)}
 #loader i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);box-shadow:0 0 14px var(--gold);width:0;transition:width .15s}
@@ -300,7 +303,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 .wk{cursor:default}
 #works{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .wk .v{aspect-ratio:16/10;display:block;position:relative;background:#0c0d12}
-.wk .v video{width:100%;height:100%;object-fit:cover;display:block}
+.wk .v video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .wk .live{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font:600 12px "Inter Tight",sans-serif;color:#fff;background:rgba(10,10,14,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .wk .live i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -405,7 +408,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div id="loader" aria-hidden="true"><b>mubexo</b><span class="mono"><em style="font-style:normal">Mubexo Digital</em><em style="font-style:normal" id="ld">000</em></span><i id="ldb"></i></div>
+<div id="loader" aria-hidden="true"><div class="lbox"><svg class="lmark"><use href="#mark"/></svg><b>mubexo</b></div><span class="mono"><em style="font-style:normal">Mubexo Digital</em><em style="font-style:normal" id="ld">000</em></span><i id="ldb"></i></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div>
 
@@ -497,11 +500,11 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  <div class="reel">
   <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h2>Selected<br>work</h2>
-  <span class="tagl mono glass">Built for our clients</span>
+  <span class="tagl mono glass">Real builds · Screen recordings</span>
  </div>
  <div class="wrap">
   <div class="rv work" id="works"></div>
-  <p class="note">Live previews of projects we've built. Want a full walkthrough or something like it for your business? Ask on WhatsApp.</p>
+  <p class="note">Screen recordings of sample apps we built to show each type of product. Client projects stay private; ask on WhatsApp for a full walkthrough.</p>
  </div>
 </section>
 
@@ -615,14 +618,18 @@ const SERVICES = [
  {t:"Support", c:"#f0d9a8", d:"Keep your site or app running smoothly after launch.", i:["Monthly care plan","Bug fix / update"], icon:'<path d="M28 6a8 8 0 0 0-9 11L6 30a3.5 3.5 0 0 0 5 5l13-13a8 8 0 0 0 11-9l-5 5-5-1-1-5z"/>'}
 ];
 
-/* Client projects. To show a real screen recording, put the MP4 in assets/work/ and set video:"assets/work/name.mp4".
-   Set url to the live site to add a "Visit live site" link. */
+/* Work: real screen recordings of sample apps we build. Videos live in assets/work/. */
 const WORK = [
- {k:"Online store", t:"Al Kamal Shop", d:"An online shop where customers browse products, add them to the cart and place orders from their phone.", tags:["E-commerce","Cart","Mobile-first"], demo:"shop", url:"", video:""},
- {k:"CRM system", t:"Admani CRM", d:"A CRM that tracks leads through every stage, with follow-ups and a live sales dashboard.", tags:["Leads pipeline","Dashboard","Automations"], demo:"crm", url:"", video:""},
- {k:"Web app · our own product", t:"Mubexo Seller Studio", d:"A studio for online sellers to write listings, tag products and prepare images in one place.", tags:["Web app","Product listings","Sellers"], demo:"std", url:"", video:""},
- {k:"Restaurant website", t:"Kapital Kitchen", d:"A restaurant website with a menu customers can order from in a few taps.", tags:["Menu","Online orders","Restaurant"], demo:"kit", url:"", video:""}
+ {k:"Websites & landing pages", t:"Business website", d:"A fast, mobile-friendly site with a menu, reviews and a WhatsApp order button.", tags:["Landing page","Business website","SEO"], v:"website"},
+ {k:"E-commerce", t:"Online store", d:"Product catalogue, sizes, cart and checkout, with order updates on WhatsApp.", tags:["Online store","Cart","Checkout"], v:"store"},
+ {k:"Apps & software", t:"Booking system", d:"Clients pick a service, date and time, and get a reminder on WhatsApp.", tags:["Booking","Calendar","Reminders"], v:"booking"},
+ {k:"Apps & software", t:"CRM & automations", d:"Website leads land in a pipeline, with automatic follow-ups and a sales dashboard.", tags:["CRM","Pipeline","Automations"], v:"crm"},
+ {k:"Apps & software", t:"Inventory & order dashboard", d:"Live stock levels, sales charts and low-stock alerts with one-click reorders.", tags:["Inventory","Orders","Dashboard"], v:"inventory"},
+ {k:"Business tools", t:"Excel, Sheets & Notion systems", d:"Sales and profit trackers where totals and charts update on their own.", tags:["Excel","Google Sheets","Notion"], v:"sheet"},
+ {k:"Digital products", t:"Planner apps & printables", d:"Calendars, tasks, habits and goal tracking, as an app or a printable.", tags:["Digital planner","Printables","Product creation"], v:"planner"},
+ {k:"Gifts & games", t:"Interactive gifts & games", d:"Party game shows, love letter vaults, birthday surprises and scavenger hunts.", tags:["Game show","Love letter vault","Scavenger hunt"], v:"game"}
 ];
+
 
 
 const STEPS = [
@@ -671,17 +678,14 @@ $("scrim").addEventListener("click",()=>setMenu(false));
 side.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("menu-open"))setMenu(false)});
 
-const BAR = u => `<div class="wb"><i></i><i></i><i></i><u>${u}</u></div>`;
-const DEMO = {
- shop:()=>`<div class="demo d-shop">${BAR("alkamalshop.com")}<div class="bd"><div class="hd">Al Kamal Shop<em>🛒<b>1</b></em></div><div class="grid">${["#c7a27c","#7fb3a0","#e3b5a4","#9fb4d8","#e8d28a","#b9a6d6","#a8c98f","#e0a3b8"].map((c,i)=>`<div class="it${i==1?" hot":""}"><i style="background:${c}"></i><s></s><u></u></div>`).join("")}</div><div class="toast">✓ Added to cart</div><span class="ptr"></span></div></div>`,
- crm:()=>`<div class="demo d-crm">${BAR("admani-crm.app/pipeline")}<div class="bd"><div class="sb"><i></i><i></i><i></i><i></i></div><div class="mn"><div class="kp"><div><small>Leads</small>128</div><div><small>Follow-ups</small>24</div><div><small>Won</small><span class="up">+18%</span></div></div><div class="kb">${["New","Talking","Won"].map((t,i)=>`<div class="col"><b>${t}</b>${'<div class="cd"></div>'.repeat(6-i*2)}</div>`).join("")}<div class="cd mv"></div></div><div class="bars">${[30,45,38,60,52,74,68,90].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*.08}s"></i>`).join("")}</div></div></div></div>`,
- std:()=>`<div class="demo d-std">${BAR("studio.mubexo.app")}<div class="bd"><div class="ed"><span class="lb">Listing title</span><span class="ln" style="--w:92%"></span><span class="lb">Description</span><span class="ln w2" style="--w:100%"></span><span class="ln w3" style="--w:84%"></span><span class="ln w4" style="--w:60%"></span><span class="lb">Tags</span><span class="chips"><i></i><i></i><i></i><i></i></span><span class="pub">Publish</span></div><div class="pv"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>`,
- kit:()=>`<div class="demo d-kit">${BAR("kapitalkitchen.com/menu")}<div class="bd"><div class="hero2"><b>Kapital<br><em>Kitchen</em></b><s></s><div class="plate"></div></div><div class="menu">${["#e8552a","#7ec850","#ffcf7a","#c0392b","#f59e0b","#a3e635"].map((c,i)=>`<div class="mi${i==0?" hot":""}"><i style="background:${c}"></i><s></s><u>+</u></div>`).join("")}</div><div class="toast">✓ Order placed</div><span class="ptr"></span></div></div>`
-};
+
 
 $("works").innerHTML = WORK.map(w => `<article class="wk glass">
- <div class="v">${w.video?`<video src="${esc(w.video)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(w.t)} screen recording"></video>`:DEMO[w.demo]()}<span class="live"><i></i>${w.video?"Recording":"Live preview"}</span></div>
- <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${w.url?`<a class="go" href="${esc(w.url)}">Visit live site →</a>`:`<a class="go wa" href="#contact">Get one like this →</a>`}</div></article>`).join("");
+ <div class="v"><video src="assets/work/${w.v}.mp4" poster="assets/work/${w.v}.jpg" muted loop playsinline preload="none" aria-label="Screen recording of a sample ${esc(w.t.toLowerCase())}"></video><span class="live"><i></i>Screen recording</span></div>
+ <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><a class="go wa" href="#contact">Get one like this →</a></div></article>`).join("");
+/* play each recording only while it is on screen */
+{const vs=document.querySelectorAll(".wk video");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if("IntersectionObserver" in window&&!still){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>vo.observe(v))}}
 
 $("steps").innerHTML = STEPS.map(s => `<div class="st glass"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
 
