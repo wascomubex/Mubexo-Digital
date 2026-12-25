@@ -539,10 +539,9 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 .flinks button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:0;cursor:pointer}.flinks button:hover{color:var(--gold2)}
 .flinks{flex-wrap:wrap}
 
-/* ===== live demo links ===== */
+/* ===== work card links ===== */
 .go-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:6px}
 .go-row .go{margin-top:0}
-.go.trylive{color:#fff;font-weight:700}
 .dc-live{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);white-space:nowrap}
 .dc-live i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:redp 1.4s infinite}@keyframes redp{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}to{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
 /* ===== QR ===== */
@@ -846,7 +845,7 @@ const SERVICES = [
 
 /* Work: real screen recordings of sample apps we build. Videos live in assets/work/. */
 const WORK = [
- {k:"Real estate · 3D maps", t:"3D property explorer with live satellite", d:"Zoom from the whole planet down to a building on real satellite imagery, with 3D property blocks, price pins and viewing bookings.", tags:["Satellite map","3D","Real estate"], v:"estate", demo:"demo/maps.html"},
+ {k:"Real estate · 3D maps", t:"3D property explorer with live satellite", d:"Zoom from the whole planet down to a building on real satellite imagery, with 3D property blocks, price pins and viewing bookings.", tags:["Satellite map","3D","Real estate"], v:"estate"},
  {k:"Real estate · Digital twin", t:"3D city model for property sales", d:"A 3D digital twin of a city: filter units, fly the camera to any tower and book a 3D tour on WhatsApp.", tags:["3D city","Digital twin","Property sales"], v:"city3d"},
  {k:"Websites & landing pages", t:"Business website", d:"A fast, mobile-friendly site with a menu, reviews and a WhatsApp order button.", tags:["Landing page","Business website","SEO"], v:"website"},
  {k:"E-commerce", t:"Online store", d:"Product catalogue, sizes, cart and checkout, with order updates on WhatsApp.", tags:["Online store","Cart","Checkout"], v:"store"},
@@ -910,7 +909,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("men
 
 $("works").innerHTML = WORK.map(w => `<article class="wk glass">
  <div class="v"><video src="assets/work/${w.v}.mp4" poster="assets/work/${w.v}.jpg" muted loop playsinline preload="none" aria-label="Screen recording of a sample ${esc(w.t.toLowerCase())}"></video><span class="live"><i></i>Screen recording</span></div>
- <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="go-row">${w.demo?`<a class="go trylive" href="${w.demo}">Try the live demo ↗</a>`:""}<a class="go wa" href="#contact">Get one like this →</a></div></div></article>`).join("");
+ <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="go-row"><a class="go wa" href="#contact">Get one like this →</a></div></div></article>`).join("");
 /* play each recording only while it is on screen */
 {const vs=document.querySelectorAll(".wk video");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if("IntersectionObserver" in window&&!still){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>vo.observe(v))}}
