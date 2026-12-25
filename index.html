@@ -476,6 +476,54 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 .wa-fab svg{width:22px;height:22px}
 .flinks{display:flex;gap:16px}.flinks a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.flinks a:hover{color:var(--gold2)}
 
+
+/* ===== about extras ===== */
+.me-ig{justify-self:center;font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}.me-ig:hover{color:var(--gold2)}
+.journey{margin-top:30px}.journey h3,.skills h3{color:var(--mute);margin-bottom:14px;font-weight:500}
+.journey ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.journey li{position:relative;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line)}
+.journey li span{font:500 12px "JetBrains Mono",monospace;color:var(--gold2);letter-spacing:.08em}
+.journey li b{display:block;margin:8px 0 4px;font-size:16px;letter-spacing:-.02em;line-height:1.2}
+.journey li p{font-size:14px;color:#b8b9bd;line-height:1.45}
+.journey li.now{border-color:rgba(242,183,5,.55);background:linear-gradient(150deg,rgba(242,183,5,.16),rgba(255,255,255,.03))}
+.journey li em{font-style:normal;color:var(--gold2);font-weight:600}
+@media(max-width:1100px){.journey ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.journey ol{grid-template-columns:minmax(0,1fr)}}
+.sign{margin-top:30px;display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:2px solid var(--gold)}
+.sign b{font:italic 900 24px/1.1 Archivo,"Inter Tight",sans-serif;letter-spacing:-.02em;background:linear-gradient(175deg,#fff3c4,var(--gold2) 40%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.sign span{color:var(--mute);font-size:14px}
+/* ===== industries ===== */
+.inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.inds{grid-template-columns:minmax(0,1fr)}}
+.ind{padding:24px;border-radius:24px;display:grid;gap:6px;transition:transform .45s var(--spring)}
+.ind:hover{transform:translateY(-4px)}
+.ind svg{width:42px;height:42px;padding:9px;border-radius:13px;color:#111;background:linear-gradient(170deg,#ffe07a,var(--gold));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 22px -10px rgba(242,183,5,.8);margin-bottom:8px}
+.ind b{font-size:20px;letter-spacing:-.02em}.ind span{color:#c0c1c5;font-size:15px}
+/* ===== includes + estimator ===== */
+.incl{margin-top:28px;padding:26px;border-radius:26px}
+.incl h3{font-size:20px;letter-spacing:-.02em;margin-bottom:14px}
+.incl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
+@media(max-width:900px){.incl ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.incl li{display:flex;gap:9px;align-items:flex-start;font-size:15px;color:#dcdcd8}
+.incl li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.est{margin-top:16px;padding:clamp(22px,3vw,34px);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.est{grid-template-columns:minmax(0,1fr)}}
+.est h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
+.est-l>p{color:#c0c1c5;margin:8px 0 20px}
+.est label{display:block;margin-bottom:8px}.est select{width:100%}
+.est fieldset{border:0;padding:0;margin:20px 0 0}.est legend{font-size:14px;color:#b8b9bd;margin-bottom:10px;padding:0}
+#e-adds{display:flex;flex-wrap:wrap;gap:8px}
+#e-adds label{font:500 14px/1.3 "Inter Tight",sans-serif;text-transform:none;letter-spacing:0;margin:0;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background .3s,border-color .3s}
+#e-adds input{position:absolute;opacity:0;width:1px;height:1px}
+#e-adds label:has(input:checked){background:rgba(242,183,5,.18);border-color:var(--gold)}
+#e-adds label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+#e-adds small{color:var(--gold2);font-weight:600}
+.est-r{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(20px,3vw,28px);border-radius:22px;background:linear-gradient(160deg,rgba(242,183,5,.14),rgba(255,255,255,.03));border:1px solid rgba(242,183,5,.35)}
+.est-r .mono{color:var(--mute)}
+#e-total{font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff}
+.est-r small{color:#b8b9bd;font-size:13px}
+.est-r .btn{justify-content:center;margin-top:6px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div,.menu-open #menu:after,.hero-glass:after{animation:none}
  .hero h1 .w,.rv,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}#cur{display:none}.sound-on #snd .eq i{animation:none;height:10px}}
@@ -592,6 +640,13 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  </div>
 </section>
 
+<section class="band" id="industries" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv head"><h2>Who I build for</h2><p class="mono">Built around your business</p></div>
+  <div class="rv inds"><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 4-3 7h3v11"/></svg><b>Restaurants &amp; food</b><span>Menu website, WhatsApp ordering, table booking</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 5 8 3z"/></svg><b>Clothing &amp; fashion</b><span>Online store, lookbook, catalog for WhatsApp</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg><b>Real estate</b><span>Satellite property maps, 3D city, listing sites</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><b>Clinics &amp; salons</b><span>Booking system, reminders, client records</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg><b>Shops &amp; wholesale</b><span>Inventory, orders and sales dashboards</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1 6L12 16.7 6.8 19.5l1-6L3.4 9.3l6-.8z"/></svg><b>Creators &amp; sellers</b><span>Digital products, planners, Notion systems</span></div></div>
+ </div>
+</section>
+
 <section class="band" id="pricing">
  <div class="wrap">
   <div class="head">
@@ -603,6 +658,23 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
   </div>
   <div class="rv prices glass" id="prices"></div>
   <p class="note">Every project gets a fixed quote after a short chat. These are typical starting points.</p>
+  <div class="rv incl glass"><h3>Every website includes</h3><ul>
+   <li>Mobile-first design</li><li>WhatsApp button</li><li>Contact form</li><li>Basic SEO</li><li>Fast loading</li><li>2 revision rounds</li><li>14 days free support</li><li>Full handover of files &amp; logins</li></ul></div>
+  <div class="rv est glass" id="estimator">
+   <div class="est-l">
+    <h3>Estimate your project</h3>
+    <p>Pick what you need to see a starting price, then send it to me on WhatsApp for a fixed quote.</p>
+    <label for="e-base">Main project</label><select id="e-base"></select>
+    <fieldset><legend>Add-ons</legend><div id="e-adds"></div></fieldset>
+   </div>
+   <div class="est-r">
+    <span class="mono">Estimated starting price</span>
+    <output id="e-total" aria-live="polite">-</output>
+    <small id="e-note"></small>
+    <a class="btn g" id="e-send" href="#" target="_blank" rel="noopener">Send estimate on WhatsApp</a>
+    <small>Final price depends on your content and features. You get a fixed written quote before any payment.</small>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -620,16 +692,23 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
      <div><dt>Languages</dt><dd>English</dd></div>
     </dl>
     <a class="btn g wa" href="#contact">Talk to me on WhatsApp</a>
+    <a class="me-ig" href="https://www.instagram.com/mubexodigitalhub">Instagram · @mubexodigitalhub</a>
    </aside>
    <div class="bio">
-    <p class="rv big">I'm Mubashir, founder of Mubexo Digital. I build websites, apps and business tools that are <em>fast, simple and made to sell.</em></p>
+    <p class="rv big">I help businesses look professional online and <em>turn visitors into customers</em>, with websites, apps and tools built to sell.</p>
     <div class="rv txt">
-     <p>I started out designing digital products: planners, printables and templates bought by customers around the world. Building products that people pay for taught me what makes something easy to use, and what makes people buy.</p>
-     <p>Today I bring that same focus to businesses: websites that bring in WhatsApp orders, online stores, booking and CRM systems, inventory dashboards and 3D property platforms on live maps. You work with me directly, from the first message to launch, with no agency layers in between.</p>
-     <p>My promise is simple: a clear fixed quote, honest timelines and work that is fully yours.</p>
+     <p>I'm Muhammad Mubashir Imran, founder of Mubexo Digital. I began by designing digital products sold to customers around the world, which taught me what makes something easy to use, and what makes people buy.</p>
+     <p>Today I build for businesses of every size: websites that bring in WhatsApp orders, online stores, booking and CRM systems, inventory dashboards and 3D property platforms on live maps. You work with me directly, from the first message to launch.</p>
     </div>
+    <div class="rv journey"><h3 class="mono">My journey</h3><ol>
+     <li><span>01</span><div><b>Digital products</b><p>Planners, printables and templates designed for customers worldwide.</p></div></li>
+     <li><span>02</span><div><b>Websites &amp; online stores</b><p>Landing pages, business sites and stores with WhatsApp ordering.</p></div></li>
+     <li><span>03</span><div><b>Apps &amp; automation</b><p>Booking, CRM and inventory systems, plus Google Sheets automations.</p></div></li>
+     <li class="now"><span>04</span><div><b>3D maps &amp; real estate</b><p>Satellite property maps and 3D city platforms. <em>Now</em></p></div></li>
+    </ol></div>
     <div class="rv skills"><h3 class="mono">What I work with</h3><ul>
      <li>HTML, CSS &amp; JavaScript</li><li>Installable web apps</li><li>3D maps &amp; satellite</li><li>WhatsApp ordering &amp; follow-ups</li><li>Google Sheets &amp; Apps Script</li><li>Excel dashboards</li><li>Notion systems</li><li>UI / UX design</li><li>SEO basics</li><li>Digital product design</li></ul></div>
+    <div class="rv sign"><b>Muhammad Mubashir Imran</b><span>Founder, Mubexo Digital</span></div>
    </div>
   </div>
   <div class="rv perks p4">
@@ -814,6 +893,37 @@ document.querySelectorAll("a.wa").forEach(a => {
  a.href = waBase + "?text=" + encodeURIComponent("Hi Mubashir! I found your website and I'd like a quote for a project.");
 });
 if (WA_NUMBER) $("wa-label").textContent = WA_LABEL;
+/* project estimator: uses the PRICES list above */
+{
+ const BASE = [0,1,2,3,4,5,6], ADD = [4,5,7,9];
+ const eb = $("e-base"), ea = $("e-adds");
+ eb.innerHTML = BASE.map(i => `<option value="${i}">${esc(PRICES[i][0])}</option>`).join("");
+ const est = () => {
+  const b = +eb.value;
+  ea.innerHTML = ADD.filter(i => i !== b).map(i => { const was = ea.querySelector(`input[value="${i}"]`); return `<label><input type="checkbox" value="${i}"${was && was.checked ? " checked" : ""}>${esc(PRICES[i][0])} <small>+${fmt(PRICES[i])}${PRICES[i][4] ? esc(PRICES[i][4]) : ""}</small></label>`; }).join("");
+  bind();
+  calc();
+ };
+ const calc = () => {
+  const b = +eb.value, picks = [...ea.querySelectorAll("input:checked")].map(x => +x.value);
+  const once = [b, ...picks.filter(i => !PRICES[i][4])], monthly = picks.filter(i => PRICES[i][4]);
+  const sum = list => list.reduce((t, i) => t + PRICES[i][cur === "pkr" ? 2 : 3], 0);
+  const money = n => cur === "pkr" ? "PKR " + n.toLocaleString("en-US") : "$" + n.toLocaleString("en-US");
+  $("e-total").textContent = money(sum(once));
+  const m = sum(monthly);
+  $("e-note").textContent = (m ? "+ " + money(m) + "/month care plan · " : "") + PRICES[b][1];
+  const lines = ["Hi Mubashir! I used the estimator on your website.", "", "Main project: " + PRICES[b][0]];
+  picks.forEach(i => lines.push("Add-on: " + PRICES[i][0]));
+  lines.push("Estimated starting price: " + money(sum(once)) + (m ? " + " + money(m) + "/month" : ""), "", "Can you send me a fixed quote?");
+  $("e-send").href = waBase + "?text=" + encodeURIComponent(lines.join("\n"));
+ };
+ const bind = () => ea.querySelectorAll("input").forEach(x => x.addEventListener("change", calc));
+ eb.addEventListener("change", est);
+ ["pkr","usd"].forEach(c => $("cur-" + c).addEventListener("click", est));
+ window.__est = est;
+}
+__est();
+
 [[".s-fb",FACEBOOK_URL],[".s-li",LINKEDIN_URL]].forEach(([q,u])=>document.querySelectorAll(q).forEach(a=>{if(u)a.href=u;else a.remove()}));
 
 function message() {
