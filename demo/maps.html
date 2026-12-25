@@ -85,8 +85,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .menu button{display:block;width:100%;text-align:left;padding:9px 16px}.menu button:hover{background:#f1f3f4}.menu .co{color:#5f6368;font-size:12px;padding:6px 16px 8px;border-bottom:1px solid #e8eaed;margin-bottom:4px}
 .measure{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:12;display:none;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:24px}.measure.on{display:flex}
 .measure b{font-size:16px}.measure button{padding:7px 12px;border-radius:16px;background:#f1f3f4;font-weight:600}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:30;padding:12px 18px;border-radius:8px;background:#323232;color:#fff;transition:transform .35s;max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:30;padding:12px 18px;border-radius:8px;background:#323232;color:#fff;transition:transform .35s,visibility .35s;max-width:calc(100% - 32px)}
+.toast{visibility:hidden}.toast.on{visibility:visible;transform:translate(-50%,0)}
 .loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#fff;transition:opacity .5s}.loading.off{opacity:0;pointer-events:none}
 .loading div{display:flex;flex-direction:column;align-items:center;gap:12px;color:#5f6368}.loading img{width:56px;height:56px;border-radius:14px}
 @media(max-width:760px){
@@ -95,6 +95,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
  .cta{top:auto;bottom:28px;right:auto;left:50%;transform:translateX(-50%);height:40px;font-size:14px}
  .panel{left:0;right:0;top:auto;bottom:-50vh;width:100%;max-width:none;height:46vh;max-height:46vh;border-radius:16px 16px 0 0;transform:none;transition:bottom .4s cubic-bezier(.2,.9,.3,1);visibility:hidden}
  .panel.on{bottom:0;visibility:visible}
+ .panel{opacity:.999} /* keeps the map drawn behind the sheet; without it Chromium can leave a blank strip */
  .panel .ph{height:64px}
  .panel .bd{padding:14px 16px}
  .panel h2{font-size:19px}
