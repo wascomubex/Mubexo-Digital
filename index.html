@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#050505">
-<script>try{const t=localStorage.getItem("mbx-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;if(t==="light")document.querySelector('meta[name=theme-color]').content="#f4f2ee"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mubexo Digital">
 <meta property="og:title" content="Mubexo Digital · Innovation without limits">
@@ -34,7 +33,7 @@
  --g-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 60px -20px rgba(0,0,0,.55);
  --g-blur:blur(22px) saturate(185%) brightness(1.06);
  --spring:cubic-bezier(.2,1.25,.32,1);--ease:cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
 body{margin:0;background:transparent;color:var(--ink);font:17px/1.6 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -477,53 +476,6 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 .wa-fab svg{width:22px;height:22px}
 .flinks{display:flex;gap:16px}.flinks a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.flinks a:hover{color:var(--gold2)}
 
-/* ===== theme switch ===== */
-#theme svg{transition:transform .6s var(--spring),opacity .3s}
-#theme .moon{position:absolute;opacity:0;transform:rotate(-90deg) scale(.5)}
-#theme{position:relative}
-[data-theme=light] #theme .sun{opacity:0;transform:rotate(90deg) scale(.5)}
-[data-theme=light] #theme .moon{opacity:1;transform:none}
-html.theming *,html.theming *:before,html.theming *:after{transition:background-color .5s,color .5s,border-color .5s,box-shadow .5s,fill .5s,stroke .5s!important}
-@media(max-width:380px){.nav .logo{font-size:19px;gap:6px}.nav button,.nav a.ic{width:40px}}
-
-/* ===== light theme ===== */
-:root[data-theme=light]{--bg:#f4f2ee;--ink:#15161b;--mute:#5d5f68;--line:rgba(20,22,30,.12);--gold2:#a86f00;
- --g-fill:linear-gradient(140deg,rgba(255,255,255,.72),rgba(255,255,255,.38) 45%,rgba(255,255,255,.55));
- --g-edge:rgba(255,255,255,.95);
- --g-shadow:inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.5),0 0 0 1px rgba(20,22,40,.06),0 24px 50px -22px rgba(40,40,80,.28);
- --g-blur:blur(24px) saturate(190%) brightness(1.04)}
-[data-theme=light] .aura{background:radial-gradient(120% 80% at 50% 0%,#fbfaf7,#f1efea 60%)}
-[data-theme=light] .aura i:nth-child(1){opacity:.55}[data-theme=light] .aura i:nth-child(2){opacity:.38}[data-theme=light] .aura i:nth-child(3){opacity:.3}[data-theme=light] .aura i:nth-child(4){opacity:.28}
-[data-theme=light] .aura:after{background:radial-gradient(rgba(20,22,40,.07) 1px,transparent 1.2px) 0 0/26px 26px}
-[data-theme=light] .glass:before{background:radial-gradient(520px circle at var(--mx,30%) var(--my,-20%),rgba(255,255,255,.7),transparent 42%)}
-[data-theme=light] .glass:after{background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 30%,transparent 72%,rgba(255,255,255,.2))}
-[data-theme=light] #sky{filter:invert(1);opacity:.35}
-[data-theme=light] .hero:after{background:linear-gradient(180deg,rgba(244,242,238,0),rgba(244,242,238,0) 50%,rgba(244,242,238,.6))}
-[data-theme=light] .hero h1{text-shadow:0 10px 40px rgba(255,255,255,.6)}
-[data-theme=light] .nav button,[data-theme=light] .nav a.ic,[data-theme=light] .side-x,[data-theme=light] .side-links a,[data-theme=light] .rail a:hover,[data-theme=light] .btn.o,[data-theme=light] .fab:not(.wa-fab),[data-theme=light] input,[data-theme=light] select,[data-theme=light] textarea,[data-theme=light] select option{color:var(--ink)}
-[data-theme=light] .nav a.ic svg,[data-theme=light] .pill svg{stroke:var(--ink)}
-[data-theme=light] .burger i,[data-theme=light] #snd .eq i{background:var(--ink)}
-[data-theme=light].sound-on #snd .eq i,[data-theme=light] .sound-on #snd .eq i{background:var(--gold)}
-[data-theme=light] .rail a{color:#3d3f47}
-[data-theme=light] .rail a span{color:var(--ink);background:rgba(255,255,255,.8)}
-[data-theme=light] .hero .mono{color:#3d3f47}[data-theme=light] .hero .sub{color:#25262c}[data-theme=light] .snd-hint{color:#3d3f47}
-[data-theme=light] .ticker span,[data-theme=light] .wk .tags span,[data-theme=light] .row li{color:#2c2d33}
-[data-theme=light] .row p,[data-theme=light] .wk p,[data-theme=light] .st span,[data-theme=light] .perks span,[data-theme=light] .stats span,[data-theme=light] .faq details p,[data-theme=light] .bio .txt{color:#4a4c55}
-[data-theme=light] .pr small,[data-theme=light] label{color:#5d5f68}
-[data-theme=light] input::placeholder,[data-theme=light] textarea::placeholder{color:#8a8c94}
-[data-theme=light] input,[data-theme=light] select,[data-theme=light] textarea{background:rgba(255,255,255,.6);border-color:rgba(20,22,40,.14);box-shadow:inset 0 1px 0 #fff,inset 0 2px 6px rgba(20,22,40,.06)}
-[data-theme=light] .pill,[data-theme=light] .btn.o,[data-theme=light] .snd-hint,[data-theme=light] .skills li,[data-theme=light] .side-links a .ico,[data-theme=light] .side-foot .chips a,[data-theme=light] .blob{background:linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.45));border-color:rgba(255,255,255,1);box-shadow:inset 0 1.5px 0 #fff,0 0 0 1px rgba(20,22,40,.07),0 10px 24px -12px rgba(40,40,80,.3)}
-[data-theme=light] .side-links a:hover .ico,[data-theme=light] .side-links a.on .ico{background:var(--gold);color:#111}
-[data-theme=light] .nav button:hover,[data-theme=light] .nav a.ic:hover{background:rgba(20,22,40,.07)}
-[data-theme=light] #scrim{background:rgba(240,238,234,.35)}
-[data-theme=light] #loader{background:rgba(244,242,238,.7)}
-[data-theme=light] #loader b,[data-theme=light] .wordmark{background-image:linear-gradient(180deg,#15161b,rgba(21,22,27,.35))}
-[data-theme=light] .wordmark{background-image:linear-gradient(180deg,#15161b,rgba(21,22,27,.06))}
-[data-theme=light] .avail{color:#0f6b34;background:rgba(34,197,94,.14)}
-[data-theme=light] #cur{border-color:rgba(20,22,40,.4);background:rgba(255,255,255,.3)}
-@media (max-width:820px),(pointer:coarse){
- [data-theme=light] #menu,[data-theme=light] .hero-glass{background:radial-gradient(120% 60% at 0% 0%,rgba(242,183,5,.2),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(58,108,255,.14),transparent 60%),linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.42) 50%,rgba(255,255,255,.6));border-color:#fff;box-shadow:inset 0 2px 0 #fff,0 0 0 1px rgba(20,22,40,.06),0 30px 60px -24px rgba(40,40,80,.35)}
-}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div,.menu-open #menu:after,.hero-glass:after{animation:none}
  .hero h1 .w,.rv,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}#cur{display:none}.sound-on #snd .eq i{animation:none;height:10px}}
@@ -552,7 +504,6 @@ html.theming *,html.theming *:before,html.theming *:after{transition:background-
  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button>
  <a class="logo" href="#top"><svg><use href="#mark"/></svg>mubexo</a>
  <a class="ic wa" href="#contact" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 2 .8-.6 2c-3.8.5-8.5-4.2-8-8l2-.6.8 2z" stroke-width="1.4"/></svg></a>
- <button class="ic" id="theme" type="button" aria-label="Switch to light theme"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
  <button id="snd" type="button" aria-label="Turn sound on" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
  <a class="ic" href="#contact" aria-label="Contact form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
 </nav>
@@ -1084,13 +1035,6 @@ $("yr").textContent = new Date().getFullYear();
 (()=>{const f=document.getElementById("fabs"),hero=document.getElementById("top");if(!f||!hero)return;
  new IntersectionObserver(e=>f.classList.toggle("show",!e[0].isIntersecting),{threshold:.15}).observe(hero);
  document.getElementById("totop").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));})();
-</script>
-<script>
-/* light / dark theme switch, remembered on this device */
-(()=>{const b=document.getElementById("theme"),r=document.documentElement,m=document.querySelector("meta[name=theme-color]");if(!b)return;
- const set=t=>{r.dataset.theme=t;m&&(m.content=t==="light"?"#f4f2ee":"#050505");b.setAttribute("aria-label",t==="light"?"Switch to dark theme":"Switch to light theme");b.setAttribute("aria-pressed",t==="light")};
- set(r.dataset.theme||"dark");
- b.addEventListener("click",()=>{r.classList.add("theming");set(r.dataset.theme==="light"?"dark":"light");try{localStorage.setItem("mbx-theme",r.dataset.theme)}catch(e){}setTimeout(()=>r.classList.remove("theming"),600)});})();
 </script>
 </body>
 </html>
