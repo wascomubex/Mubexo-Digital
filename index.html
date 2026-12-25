@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mubexo Digital · Innovation without limits</title>
 <meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, CRM systems, custom software, automations and digital products. Slogan: Innovation without limits. Liquid glass design with frosted panels over drifting gold, amber and blue glows, an animated star-trail hero, a glass sidebar menu and a glass section rail. Work section with real screen recordings of sample apps: 3D real estate explorer with live satellite zoom, 3D city digital twin, business website, online store, booking system, CRM, inventory dashboard, spreadsheet system, planner app and party game. Pricing, FAQ, WhatsApp quote form and links to Instagram, Facebook and LinkedIn.">
-<meta name="description" content="Mubexo Digital builds websites, web apps, custom software, automations and digital products for businesses and creators.">
+<meta name="description" content="Mubexo Digital, founded by Muhammad Mubashir Imran, builds websites, online stores, web apps, CRM automations, 3D property maps and digital products for businesses in Pakistan and worldwide.">
+<link rel="canonical" href="https://wascomubex.github.io/Mubexo-Digital/">
+<meta name="author" content="Muhammad Mubashir Imran">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://wascomubex.github.io/Mubexo-Digital/#business", "name": "Mubexo Digital", "slogan": "Innovation without limits", "url": "https://wascomubex.github.io/Mubexo-Digital/", "logo": "https://wascomubex.github.io/Mubexo-Digital/assets/icon-512.png", "image": "https://wascomubex.github.io/Mubexo-Digital/assets/og-cover.png", "description": "Websites, web apps, CRM automations, 3D real estate maps and digital products for small businesses and creators, in Pakistan and worldwide.", "telephone": "+92 335 0001465", "areaServed": ["Pakistan", "Worldwide"], "address": {"@type": "PostalAddress", "addressCountry": "PK"}, "founder": {"@id": "https://wascomubex.github.io/Mubexo-Digital/#founder"}, "sameAs": ["https://www.instagram.com/mubexodigitalhub/"], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "23:00"}, "knowsAbout": ["Website design", "Web apps", "Online stores", "Booking systems", "CRM automation", "Inventory dashboards", "3D maps", "Google Sheets", "Notion", "Digital products"]}, {"@type": "Person", "@id": "https://wascomubex.github.io/Mubexo-Digital/#founder", "name": "Muhammad Mubashir Imran", "jobTitle": "Founder, developer and designer", "worksFor": {"@id": "https://wascomubex.github.io/Mubexo-Digital/#business"}, "nationality": "Pakistan"}]}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -442,6 +446,35 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  .hero .btn.o{background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border-color:rgba(255,255,255,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 12px 28px -12px rgba(0,0,0,.6)}
 }
 @keyframes heroSheen{0%,55%{background-position:130% 0}100%{background-position:-70% 0}}
+
+/* ===== about ===== */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:10px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.me{padding:26px;border-radius:30px;display:grid;gap:18px;position:sticky;top:100px}
+@media(max-width:900px){.me{position:relative;top:0}}
+.me-top{display:flex;gap:14px;align-items:center}
+.me-mark{width:64px;height:64px;flex:none;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 14px 30px -10px rgba(242,183,5,.7)}
+.me-top b{display:block;font-size:21px;letter-spacing:-.03em;line-height:1.15}.me-top span{color:var(--mute);font-size:14px}
+.avail{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;color:#bff5cf;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.8s infinite}@keyframes ping{to{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+.facts{margin:0;display:grid;gap:2px}.facts div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:14px}.facts dd{margin:0;font-size:14px;font-weight:600;text-align:right}
+.me .btn{justify-content:center}
+.bio .txt{display:grid;gap:14px;margin-top:22px;color:#cfd0d4;font-size:17px;max-width:62ch}
+.skills{margin-top:28px}.skills h3{color:var(--mute);margin-bottom:12px;font-weight:500}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.perks.p4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(30px,4vw,48px)}
+@media(max-width:900px){.perks.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.perks.p4{grid-template-columns:minmax(0,1fr)}}
+/* ===== floating buttons ===== */
+.fabs{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:19;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .5s var(--spring)}
+.fabs.show{opacity:1;transform:none;pointer-events:auto}
+.fab{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:#fff;cursor:pointer;border:1px solid var(--g-edge);text-decoration:none;transition:transform .35s var(--spring)}
+.fab svg{width:20px;height:20px}.fab:hover{transform:translateY(-3px)}
+.wa-fab{width:auto;display:flex;gap:8px;padding:0 18px 0 15px;border:0;border-radius:999px;background:linear-gradient(170deg,#3ee07a,#1faa55);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -10px rgba(31,170,85,.8)}
+.wa-fab svg{width:22px;height:22px}
+.flinks{display:flex;gap:16px}.flinks a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.flinks a:hover{color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div,.menu-open #menu:after,.hero-glass:after{animation:none}
  .hero h1 .w,.rv,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}#cur{display:none}.sound-on #snd .eq i{animation:none;height:10px}}
@@ -573,12 +606,32 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 </section>
 
 <section class="band" id="about">
- <div class="wrap two">
-  <div>
-   <p class="mono" style="color:var(--mute);margin-bottom:22px">About · Muhammad Mubashir Imran</p>
-   <p class="rv big">I run Mubexo Digital from Pakistan. I started with planner apps and printables people <em>enjoy using</em>, and now build the same kind of simple, fast tools for businesses.</p>
+ <div class="wrap">
+  <div class="head rv"><h2>About</h2><p class="mono">The person behind Mubexo</p></div>
+  <div class="about">
+   <aside class="me glass liquid rv" aria-label="Profile">
+    <div class="me-top"><svg class="me-mark" aria-hidden="true"><use href="#mark"/></svg><div><b>Muhammad Mubashir Imran</b><span>Founder · Developer · Designer</span></div></div>
+    <span class="avail"><i></i>Taking new projects</span>
+    <dl class="facts">
+     <div><dt>Based in</dt><dd>Pakistan · clients worldwide</dd></div>
+     <div><dt>Working hours</dt><dd>Mon–Sat, 11 AM–11 PM PKT</dd></div>
+     <div><dt>Replies</dt><dd>Usually within a few hours</dd></div>
+     <div><dt>Languages</dt><dd>English · Urdu</dd></div>
+    </dl>
+    <a class="btn g wa" href="#contact">Talk to me on WhatsApp</a>
+   </aside>
+   <div class="bio">
+    <p class="rv big">I'm Mubashir, founder of Mubexo Digital. I build websites, apps and business tools that are <em>fast, simple and made to sell.</em></p>
+    <div class="rv txt">
+     <p>I started out designing digital products: planners, printables and templates bought by customers around the world. Building products that people pay for taught me what makes something easy to use, and what makes people buy.</p>
+     <p>Today I bring that same focus to businesses: websites that bring in WhatsApp orders, online stores, booking and CRM systems, inventory dashboards and 3D property platforms on live maps. You work with me directly, from the first message to launch, with no agency layers in between.</p>
+     <p>My promise is simple: a clear fixed quote, honest timelines and work that is fully yours.</p>
+    </div>
+    <div class="rv skills"><h3 class="mono">What I work with</h3><ul>
+     <li>HTML, CSS &amp; JavaScript</li><li>Installable web apps</li><li>3D maps &amp; satellite</li><li>WhatsApp ordering &amp; follow-ups</li><li>Google Sheets &amp; Apps Script</li><li>Excel dashboards</li><li>Notion systems</li><li>UI / UX design</li><li>SEO basics</li><li>Digital product design</li></ul></div>
+   </div>
   </div>
-  <div class="rv perks">
+  <div class="rv perks p4">
    <div class="glass"><b>Direct contact</b><span>You talk to the person building your project.</span></div>
    <div class="glass"><b>2 revision rounds</b><span>Included with every project.</span></div>
    <div class="glass"><b>14 days support</b><span>Free fixes and small changes after delivery.</span></div>
@@ -595,6 +648,10 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
    <details class="glass"><summary>How long does a project take?</summary><p>A landing page takes 3–5 days, a business website 7–14 days and an online store 2–4 weeks. Custom software is planned with you, with a timeline in your quote.</p></details>
    <details class="glass"><summary>Do I own the website or app?</summary><p>Yes. At handover you get all files, logins and source code. Nothing is locked to me.</p></details>
    <details class="glass"><summary>Can you work with clients outside Pakistan?</summary><p>Yes. I work with clients worldwide over WhatsApp, and prices are shown in both PKR and USD.</p></details>
+   <details class="glass"><summary>What do you need from me to start?</summary><p>Your business name, logo if you have one, the pages or features you want, and any photos or text. If you don't have everything ready, I help you plan and write it.</p></details>
+   <details class="glass"><summary>Will it work well on phones?</summary><p>Yes. Everything is designed for phones first, then tested on tablets and computers, so it loads fast on mobile data.</p></details>
+   <details class="glass"><summary>Can you update or redesign my existing website?</summary><p>Yes. Send me the link on WhatsApp and I'll suggest what to improve, with a fixed quote for the changes or a full redesign.</p></details>
+   <details class="glass"><summary>Will people find my website on Google?</summary><p>Every site includes basic SEO: page titles, descriptions, fast loading and a Google-ready structure. I can also set up your Google Business Profile so customers find you on Maps.</p></details>
    <details class="glass"><summary>What happens after launch?</summary><p>You get 14 days of free fixes and small changes. After that you can choose the monthly care plan or ask for updates whenever you need them.</p></details>
   </div>
  </div>
@@ -630,6 +687,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  </div>
 </section>
 
+<div class="fabs" id="fabs"><button class="fab glass" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><a class="fab wa-fab wa" href="#contact" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Chat</span></a></div>
 <footer>
  <div class="footbox glass">
  <div class="wordmark" aria-hidden="true">mubexo</div>
@@ -638,6 +696,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  <div class="foot mono">
   <span>© <span id="yr"></span> Mubexo Digital</span>
   <span>Websites · Apps · Software · Digital products</span>
+  <span class="flinks"><a href="privacy.html">Privacy &amp; terms</a><a href="#contact">Contact</a></span>
  </div>
  </div>
 </footer>
@@ -970,5 +1029,11 @@ $("yr").textContent = new Date().getFullYear();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* floating WhatsApp and back-to-top buttons appear after the hero */
+(()=>{const f=document.getElementById("fabs"),hero=document.getElementById("top");if(!f||!hero)return;
+ new IntersectionObserver(e=>f.classList.toggle("show",!e[0].isIntersecting),{threshold:.15}).observe(hero);
+ document.getElementById("totop").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));})();
+</script>
 </body>
 </html>

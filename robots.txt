@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wascomubex.github.io/Mubexo-Digital/sitemap.xml
