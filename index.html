@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mubexo Digital · Innovation without limits</title>
-<meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, CRM systems, custom software, automations and digital products. Slogan: Innovation without limits. Liquid glass design with frosted panels over drifting gold, amber and blue glows, an animated star-trail hero, a glass sidebar menu and a glass section rail. Work section with real screen recordings of sample apps: business website, online store, booking system, CRM, inventory dashboard, spreadsheet system, planner app and party game. Pricing, FAQ, WhatsApp quote form and links to Instagram, Facebook and LinkedIn.">
+<meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, CRM systems, custom software, automations and digital products. Slogan: Innovation without limits. Liquid glass design with frosted panels over drifting gold, amber and blue glows, an animated star-trail hero, a glass sidebar menu and a glass section rail. Work section with real screen recordings of sample apps: 3D real estate explorer with live satellite zoom, 3D city digital twin, business website, online store, booking system, CRM, inventory dashboard, spreadsheet system, planner app and party game. Pricing, FAQ, WhatsApp quote form and links to Instagram, Facebook and LinkedIn.">
 <meta name="description" content="Mubexo Digital builds websites, web apps, custom software, automations and digital products for businesses and creators.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
@@ -612,6 +612,7 @@ const LINKEDIN_URL = "";
 const SERVICES = [
  {t:"Websites", c:"#e8c170", d:"Fast, mobile-friendly sites with a WhatsApp button, contact form and basic SEO.", i:["Landing page","Business website","Online store"], icon:'<rect x="4" y="8" width="36" height="28" rx="4"/><path d="M4 15h36"/><circle cx="9" cy="11.5" r="1"/>'},
  {t:"Apps & software", c:"#f0d9a8", d:"Web apps that install on phone, tablet and PC, plus systems that run your business.", i:["Web app","Booking system","Inventory / order system","Custom dashboard","CRM automations"], icon:'<rect x="13" y="4" width="18" height="36" rx="4"/><path d="M19 34h6"/>'},
+ {t:"3D maps & real estate", c:"#e8c170", d:"Property platforms on live satellite maps, 3D buildings and city models with camera fly-throughs.", i:["Satellite property map","3D city / digital twin","Real estate listing site"], icon:'<path d="M22 4 6 12v20l16 8 16-8V12z"/><path d="M6 12l16 8 16-8M22 20v20"/>'},
  {t:"Business tools", c:"#f5deb3", d:"Spreadsheets and workspaces with formulas and dashboards that update themselves.", i:["Excel / Google Sheets system","Notion dashboard"], icon:'<rect x="6" y="6" width="32" height="32" rx="4"/><path d="M6 17h32M6 28h32M17 6v32"/>'},
  {t:"Digital products", c:"#f59e0b", d:"Products made ready to sell, or custom versions for your own brand.", i:["Custom planner","Printables","E-commerce product creation"], icon:'<path d="M10 6h18l8 8v24H10z"/><path d="M28 6v8h8M16 22h14M16 29h10"/>'},
  {t:"Gifts & games", c:"#e8a87c", d:"Personalised interactive experiences for partners, parties, classrooms and events.", i:["Love letter vault","Birthday surprise","Party game show","Scavenger hunt"], icon:'<rect x="6" y="16" width="32" height="22" rx="3"/><path d="M4 16h36v-6H4zM22 10v28"/><path d="M22 10c-3-6-10-6-8 0m8 0c3-6 10-6 8 0"/>'},
@@ -620,6 +621,8 @@ const SERVICES = [
 
 /* Work: real screen recordings of sample apps we build. Videos live in assets/work/. */
 const WORK = [
+ {k:"Real estate · 3D maps", t:"3D property explorer with live satellite", d:"Zoom from the whole planet down to a building on real satellite imagery, with 3D property blocks, price pins and viewing bookings.", tags:["Satellite map","3D","Real estate"], v:"estate"},
+ {k:"Real estate · Digital twin", t:"3D city model for property sales", d:"A 3D digital twin of a city: filter units, fly the camera to any tower and book a 3D tour on WhatsApp.", tags:["3D city","Digital twin","Property sales"], v:"city3d"},
  {k:"Websites & landing pages", t:"Business website", d:"A fast, mobile-friendly site with a menu, reviews and a WhatsApp order button.", tags:["Landing page","Business website","SEO"], v:"website"},
  {k:"E-commerce", t:"Online store", d:"Product catalogue, sizes, cart and checkout, with order updates on WhatsApp.", tags:["Online store","Cart","Checkout"], v:"store"},
  {k:"Apps & software", t:"Booking system", d:"Clients pick a service, date and time, and get a reminder on WhatsApp.", tags:["Booking","Calendar","Reminders"], v:"booking"},
