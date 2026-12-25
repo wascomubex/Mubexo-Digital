@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mubexo Digital</title>
-<meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, custom software, CRM automations, spreadsheets, Notion dashboards, digital products and interactive gifts. Liquid glass design: frosted translucent panels with light highlights over slowly drifting gold, amber and blue colour glows, an animated star-trail hero, a glass sidebar menu that slides in with a liquid highlight, a glass section rail on desktop, glass service cards, product cards, pricing, FAQ and a WhatsApp quote form.">
+<title>Mubexo Digital · Innovation without limits</title>
+<meta name="claude:search" content="Portfolio website for Mubexo Digital, a studio that builds websites, web apps, CRM systems, custom software, automations and digital products. Slogan: Innovation without limits. Liquid glass design with frosted panels over drifting gold, amber and blue glows, an animated star-trail hero, a glass sidebar menu and a glass section rail. Client work section with looping preview animations of projects: Al Kamal Shop online store, Admani CRM, Mubexo Seller Studio and Kapital Kitchen. Pricing, FAQ, WhatsApp quote form and links to Instagram, Facebook and LinkedIn.">
 <meta name="description" content="Mubexo Digital builds websites, web apps, custom software, automations and digital products for businesses and creators.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mubexo Digital">
-<meta property="og:title" content="Mubexo Digital: websites, apps & software that sell">
+<meta property="og:title" content="Mubexo Digital · Innovation without limits">
 <meta property="og:description" content="Websites, web apps, CRM automations and digital products for small businesses and creators, in Pakistan and worldwide.">
 <meta property="og:url" content="https://wascomubex.github.io/Mubexo-Digital/">
 <meta property="og:image" content="https://wascomubex.github.io/Mubexo-Digital/assets/og-cover.png">
@@ -291,6 +291,112 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 #cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(242,183,5,.12);border-color:rgba(242,183,5,.6)}
 @media(pointer:fine){#cur.live{opacity:1}}
 
+
+/* ===== slogan ===== */
+.hero .sub{margin-top:26px;font-size:clamp(20px,2.6vw,32px);font-weight:500;letter-spacing:-.03em;color:#e8e8e4;max-width:42ch}
+.hero .sub b{font-weight:600;color:var(--gold2)}
+.slogan{text-align:center;font:600 clamp(16px,1.8vw,20px) "Inter Tight",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin-top:6px}
+/* ===== client project previews ===== */
+.wk{cursor:default}
+#works{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.wk .v{aspect-ratio:16/10;display:block;position:relative;background:#0c0d12}
+.wk .v video{width:100%;height:100%;object-fit:cover;display:block}
+.wk .live{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font:600 12px "Inter Tight",sans-serif;color:#fff;background:rgba(10,10,14,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wk .live i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.wk .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wk .tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e2e2de}
+.wk .go{text-decoration:none;color:var(--gold2)}
+.wk .go:hover{text-decoration:underline}
+.demo{position:absolute;inset:0;display:flex;flex-direction:column;font-family:"Inter Tight",sans-serif;overflow:hidden}
+.demo .wb{flex:none;height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(0,0,0,.08)}
+.demo .wb i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.demo .wb i+i{background:#febc2e}.demo .wb i+i+i{background:#28c840}
+.demo .wb u{text-decoration:none;margin-left:8px;flex:1;height:15px;border-radius:6px;background:#eceef2;font:500 9px/15px "Inter Tight",sans-serif;color:#666;padding-left:8px;overflow:hidden;white-space:nowrap}
+.demo .bd{flex:1;position:relative;overflow:hidden}
+.demo .ptr{position:absolute;z-index:5;width:16px;height:16px;left:0;top:0;pointer-events:none}
+.demo .ptr:before{content:"";position:absolute;inset:0;background:#111;clip-path:polygon(0 0,0 85%,25% 65%,45% 100%,60% 93%,42% 58%,75% 58%);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.demo .ptr:after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:rgba(242,183,5,.6);opacity:0}
+/* shop */
+.d-shop .bd{background:#f6f3ec;padding:12px}
+.d-shop .hd{display:flex;justify-content:space-between;align-items:center;font:800 13px "Inter Tight";color:#0f5132}
+.d-shop .hd em{font-style:normal;position:relative;width:24px;height:20px;border-radius:6px;background:#0f5132;display:grid;place-items:center;color:#fff;font-size:10px}
+.d-shop .hd em b{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#f2b705;color:#111;font-size:8px;display:grid;place-items:center;animation:badge 8s infinite}
+.d-shop .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.d-shop .it{background:#fff;border-radius:9px;padding:6px;box-shadow:0 4px 10px -6px rgba(0,0,0,.25);animation:rise 8s infinite both}
+.d-shop .it:nth-child(2){animation-delay:.15s}.d-shop .it:nth-child(3){animation-delay:.3s}.d-shop .it:nth-child(4){animation-delay:.45s}.d-shop .it:nth-child(5){animation-delay:.6s}.d-shop .it:nth-child(6){animation-delay:.75s}.d-shop .it:nth-child(7){animation-delay:.9s}.d-shop .it:nth-child(8){animation-delay:1.05s}
+.d-shop .it i{display:block;aspect-ratio:1.2;border-radius:6px}
+.d-shop .it s{display:block;height:5px;width:70%;margin-top:5px;border-radius:3px;background:#d8dcd5;text-decoration:none}
+.d-shop .it u{display:block;margin-top:4px;height:12px;border-radius:4px;background:#0f5132;text-decoration:none}
+.d-shop .it.hot u{animation:press 8s infinite}
+.d-shop .ptr{animation:shopPtr 8s infinite}
+.d-shop .ptr:after{animation:tap 8s infinite}
+.d-shop .toast,.d-kit .toast{position:absolute;left:50%;bottom:10px;transform:translate(-50%,30px);opacity:0;padding:6px 12px;border-radius:999px;font:700 10px "Inter Tight";white-space:nowrap}
+.d-shop .toast{background:#0f5132;color:#fff;animation:toast 8s infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}8%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes shopPtr{0%,20%{left:86%;top:96%}40%,55%{left:37%;top:46%}75%,100%{left:86%;top:96%}}
+@keyframes tap{0%,44%{opacity:0;transform:scale(.3)}47%{opacity:1;transform:scale(1)}55%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes press{0%,44%{filter:none}47%{filter:brightness(1.5)}52%,100%{filter:none}}
+@keyframes badge{0%,46%{transform:scale(0)}50%{transform:scale(1.4)}54%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes toast{0%,48%{opacity:0;transform:translate(-50%,30px)}53%,80%{opacity:1;transform:translate(-50%,0)}86%,100%{opacity:0;transform:translate(-50%,30px)}}
+/* crm */
+.d-crm .bd{background:#f3f4fb;display:grid;grid-template-columns:44px 1fr}
+.d-crm .sb{background:#1e1b4b;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px}
+.d-crm .sb i{width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.18)}.d-crm .sb i:first-child{background:#818cf8}
+.d-crm .mn{padding:10px;display:flex;flex-direction:column;gap:8px}
+.d-crm .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.d-crm .kp div{background:#fff;border-radius:8px;padding:6px 8px;font:800 13px "Inter Tight";color:#1e1b4b;box-shadow:0 3px 8px -6px rgba(0,0,0,.3)}
+.d-crm .kp div small{display:block;font:600 7px "Inter Tight";color:#8b8fa8;text-transform:uppercase;letter-spacing:.05em}
+.d-crm .kp .up{color:#16a34a}
+.d-crm .kb{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative}
+.d-crm .col{background:#e6e8f5;border-radius:8px;padding:5px;display:flex;flex-direction:column;gap:5px}
+.d-crm .col b{font:700 7px "Inter Tight";color:#6b6f8a;text-transform:uppercase;letter-spacing:.06em}
+.d-crm .cd{height:18px;border-radius:5px;background:#fff;box-shadow:0 2px 5px -3px rgba(0,0,0,.3);position:relative}
+.d-crm .cd:before{content:"";position:absolute;left:5px;top:6px;width:45%;height:5px;border-radius:3px;background:#c7cae0}
+.d-crm .mv{position:absolute;width:calc(33.33% - 14px);left:5px;top:44px;background:#fff;border:1px solid #818cf8;animation:crmMv 7s infinite}
+.d-crm .mv:before{background:#818cf8}
+.d-crm .bars{display:flex;align-items:end;gap:3px;height:26px}
+.d-crm .bars i{flex:1;background:#818cf8;border-radius:2px 2px 0 0;animation:grow 7s infinite both;transform-origin:bottom}
+@keyframes crmMv{0%,15%{transform:none}40%,60%{transform:translateX(calc(100% + 11px))}80%,100%{transform:translateX(calc(200% + 22px));border-color:#16a34a}}
+@keyframes grow{0%{transform:scaleY(.1)}20%,90%{transform:none}100%{transform:scaleY(.1)}}
+/* seller studio */
+.d-std .bd{background:#0d0d10;display:grid;grid-template-columns:1.1fr 1fr;gap:10px;padding:12px}
+.d-std .ed{display:flex;flex-direction:column;gap:7px}
+.d-std .lb{font:700 7px "Inter Tight";letter-spacing:.08em;text-transform:uppercase;color:#8a8a86}
+.d-std .ln{height:9px;border-radius:4px;background:linear-gradient(90deg,#f2b705,#ffd34d);width:0;animation:type 8s infinite}
+.d-std .ln.w2{background:#3a3a40;animation-delay:.6s}.d-std .ln.w3{background:#3a3a40;animation-delay:1.1s}.d-std .ln.w4{background:#3a3a40;animation-delay:1.5s}
+.d-std .chips{display:flex;flex-wrap:wrap;gap:4px}
+.d-std .chips i{height:12px;width:34px;border-radius:999px;border:1px solid #f2b705;opacity:0;animation:pop 8s infinite}
+.d-std .chips i:nth-child(2){animation-delay:.25s;width:26px}.d-std .chips i:nth-child(3){animation-delay:.5s;width:40px}.d-std .chips i:nth-child(4){animation-delay:.75s;width:22px}
+.d-std .pub{margin-top:auto;height:20px;border-radius:7px;background:#f2b705;font:800 9px/20px "Inter Tight";color:#111;text-align:center;animation:pulse 8s infinite}
+.d-std .pv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-content:start}
+.d-std .pv i{aspect-ratio:1;border-radius:8px;opacity:0;animation:gen 8s infinite}
+.d-std .pv i:nth-child(1){background:linear-gradient(135deg,#f472b6,#fb923c);animation-delay:1.2s}.d-std .pv i:nth-child(2){background:linear-gradient(135deg,#60a5fa,#a78bfa);animation-delay:1.6s}
+.d-std .pv i:nth-child(3){background:linear-gradient(135deg,#34d399,#22d3ee);animation-delay:2s}.d-std .pv i:nth-child(5){background:linear-gradient(135deg,#f9a8d4,#c084fc);animation-delay:2.8s}.d-std .pv i:nth-child(6){background:linear-gradient(135deg,#93c5fd,#5eead4);animation-delay:3.2s}.d-std .pv i:nth-child(4){background:linear-gradient(135deg,#facc15,#f97316);animation-delay:2.4s}
+@keyframes type{0%{width:0}15%,85%{width:var(--w,90%)}100%{width:0}}
+@keyframes pop{0%,20%{opacity:0;transform:scale(.4)}28%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes gen{0%{opacity:0;transform:scale(.7);filter:blur(6px)}12%,85%{opacity:1;transform:none;filter:none}100%{opacity:0}}
+@keyframes pulse{0%,60%{box-shadow:0 0 0 0 rgba(242,183,5,.7)}70%{box-shadow:0 0 0 8px rgba(242,183,5,0)}100%{box-shadow:none}}
+/* kitchen */
+.d-kit .bd{background:#1a0f0a;display:grid;grid-template-columns:1fr 1.15fr;gap:10px;padding:12px;color:#fff}
+.d-kit .hero2{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.d-kit .hero2 b{font:900 15px/1 "Inter Tight";letter-spacing:-.02em}.d-kit .hero2 b em{font-style:normal;color:#ff7a1a}
+.d-kit .hero2 s{height:5px;width:80%;border-radius:3px;background:rgba(255,255,255,.25);text-decoration:none}
+.d-kit .plate{width:62%;aspect-ratio:1;border-radius:50%;margin-top:4px;background:radial-gradient(circle at 50% 50%,#ffcf7a 0 18%,#e8552a 19% 34%,#7ec850 35% 42%,#f5efe6 43% 62%,#e7ded2 63%);box-shadow:0 10px 20px -8px #000;animation:spin 12s linear infinite}
+.d-kit .menu{display:flex;flex-direction:column;gap:6px}
+.d-kit .mi{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:5px;animation:slideL 8s infinite both}
+.d-kit .mi:nth-child(2){animation-delay:.2s}.d-kit .mi:nth-child(3){animation-delay:.4s}.d-kit .mi:nth-child(4){animation-delay:.6s}.d-kit .mi:nth-child(5){animation-delay:.8s}.d-kit .mi:nth-child(6){animation-delay:1s}
+.d-kit .mi i{width:20px;height:20px;border-radius:50%;flex:none}
+.d-kit .mi s{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.3);text-decoration:none}
+.d-kit .mi u{width:16px;height:16px;border-radius:5px;background:#ff7a1a;text-decoration:none;font:800 11px/16px "Inter Tight";text-align:center}
+.d-kit .mi.hot u{animation:press 8s infinite}
+.d-kit .ptr{animation:kitPtr 8s infinite}
+.d-kit .ptr:after{animation:tap 8s infinite}
+.d-kit .toast{background:#ff7a1a;color:#1a0f0a;animation:toast 8s infinite;left:62%}
+@keyframes slideL{0%{opacity:0;transform:translateX(16px)}8%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes kitPtr{0%,20%{left:30%;top:96%}40%,55%{left:93%;top:9%}75%,100%{left:30%;top:96%}}
+@media(prefers-reduced-motion:reduce){.demo *,.demo *:before,.demo *:after{animation:none!important}.d-std .ln{width:80%}.d-std .chips i,.d-std .pv i,.d-shop .it,.d-kit .mi{opacity:1}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div{animation:none}
  .hero h1 .w,.rv,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}#cur{display:none}.sound-on #snd .eq i{animation:none;height:10px}}
@@ -341,7 +447,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  </nav>
  <div class="side-foot">
   <a class="btn g wa" href="#contact">Message me on WhatsApp</a>
-  <div class="chips"><a href="https://www.instagram.com/mubexodigitalhub">Instagram</a><a href="https://www.etsy.com/shop/MubexoDigitalHub">Etsy shop</a></div>
+  <div class="chips"><a href="https://www.instagram.com/mubexodigitalhub">Instagram</a><a class="s-fb" href="#contact">Facebook</a><a class="s-li" href="#contact">LinkedIn</a></div>
   <p class="mono">Websites · Apps · Software</p>
  </div>
 </aside>
@@ -358,7 +464,8 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 
 <header class="hero" id="top">
  <canvas id="sky" aria-hidden="true"></canvas>
- <h1>We build <span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span> websites, apps <span class="pill r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span> &amp; software that sell.</h1>
+ <h1>Innovation <span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span> without <span class="pill r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span> limits.</h1>
+ <p class="sub">We build <b>websites, apps &amp; software</b> that sell.</p>
  <p class="mono">Websites, web apps, CRM automations and digital tools <br>for small businesses, creators and online sellers, <br>in Pakistan and worldwide.</p>
  <div class="cta">
   <a class="btn g wa" href="#contact">Message me on WhatsApp</a>
@@ -372,7 +479,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 
 <section class="band" style="padding-bottom:0">
  <div class="wrap stats rv">
-  <div class="glass"><b data-n="30">0<em>+</em></b><span>Digital products live on Etsy</span></div>
+  <div class="glass"><b data-n="30">0<em>+</em></b><span>Digital products built and sold</span></div>
   <div class="glass"><b data-n="18">0</b><span>Services, from landing pages to CRMs</span></div>
   <div class="glass"><b data-n="2">0</b><span>Revision rounds in every project</span></div>
   <div class="glass"><b data-n="14">0</b><span>Days of free support after launch</span></div>
@@ -390,11 +497,11 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  <div class="reel">
   <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h2>Selected<br>work</h2>
-  <span class="tagl mono glass">Live on Etsy · MubexoDigitalHub</span>
+  <span class="tagl mono glass">Built for our clients</span>
  </div>
  <div class="wrap">
   <div class="rv work" id="works"></div>
-  <p class="note">Each card opens the live product on Etsy.</p>
+  <p class="note">Live previews of projects we've built. Want a full walkthrough or something like it for your business? Ask on WhatsApp.</p>
  </div>
 </section>
 
@@ -454,7 +561,8 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
   <div class="links">
    <a class="wa glass" href="#contact">WhatsApp <small id="wa-label">Chat directly</small></a>
    <a class="glass" href="https://www.instagram.com/mubexodigitalhub">Instagram <small>@mubexodigitalhub</small></a>
-   <a class="glass" href="https://www.etsy.com/shop/MubexoDigitalHub">Etsy <small>MubexoDigitalHub</small></a>
+   <a class="glass s-fb" href="#contact">Facebook <small>Mubexo Digital</small></a>
+   <a class="glass s-li" href="#contact">LinkedIn <small>Mubexo Digital</small></a>
   </div>
   <form id="qf" class="glass liquid" novalidate>
    <div class="fr">
@@ -479,6 +587,8 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 <footer>
  <div class="footbox glass">
  <div class="wordmark" aria-hidden="true">mubexo</div>
+ <p class="slogan">Innovation without limits</p>
+ <br>
  <div class="foot mono">
   <span>© <span id="yr"></span> Mubexo Digital</span>
   <span>Websites · Apps · Software · Digital products</span>
@@ -492,6 +602,9 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 /* Your WhatsApp number in international format, digits only, e.g. 923001234567 */
 const WA_NUMBER = "923350001465";
 const WA_LABEL = "+92 335 0001465";
+/* Paste your page links here. A link left empty is hidden on the site. */
+const FACEBOOK_URL = "";
+const LINKEDIN_URL = "";
 
 const SERVICES = [
  {t:"Websites", c:"#e8c170", d:"Fast, mobile-friendly sites with a WhatsApp button, contact form and basic SEO.", i:["Landing page","Business website","Online store"], icon:'<rect x="4" y="8" width="36" height="28" rx="4"/><path d="M4 15h36"/><circle cx="9" cy="11.5" r="1"/>'},
@@ -502,17 +615,15 @@ const SERVICES = [
  {t:"Support", c:"#f0d9a8", d:"Keep your site or app running smoothly after launch.", i:["Monthly care plan","Bug fix / update"], icon:'<path d="M28 6a8 8 0 0 0-9 11L6 30a3.5 3.5 0 0 0 5 5l13-13a8 8 0 0 0 11-9l-5 5-5-1-1-5z"/>'}
 ];
 
+/* Client projects. To show a real screen recording, put the MP4 in assets/work/ and set video:"assets/work/name.mp4".
+   Set url to the live site to add a "Visit live site" link. */
 const WORK = [
- {k:"Web app + GoodNotes PDF", t:"2027 Digital Planner App", d:"All-in-one planner that installs on iPad, Android, phone and computer, with dark mode.", u:"4634635214", v:"planner"},
- {k:"Web app", t:"90-Day Habit Tracker", d:"New-year goal and habit tracker with streaks, in a galaxy theme.", u:"4641927201", v:"habit"},
- {k:"Interactive game", t:"Galentine's TV Game Show", d:"Party game show with a timer and scoreboard, played on any screen.", u:"4641927223", v:"game"},
- {k:"Personalised gift", t:"Unlockable Love Letter Vault", d:"A digital letter that opens only after the riddles are solved.", u:"4641927163", v:"vault"},
- {k:"Spreadsheet system", t:"Inventory & Profit Tracker", d:"Stock, sales and profit dashboard for Excel and Google Sheets.", u:"4641927149", v:"sheet"},
- {k:"Interactive game", t:"Phone-Guided Easter Egg Hunt", d:"Riddles on a phone guide kids to printable clue tags around the house.", u:"4640158394", v:"hunt"},
- {k:"Audio keepsake", t:"Talking Flower Bouquet", d:"A digital bouquet where each flower plays a family voice message.", u:"4640175925", v:"bouquet"},
- {k:"Web app + PDF", t:"Small Business Planner App", d:"Sales, expenses, orders and a content calendar for small sellers.", u:"4635557715", v:"biz"},
- {k:"Web app + GoodNotes PDF", t:"Teacher Planner 2027", d:"Gradebook, attendance tracker and lesson plans in one app.", u:"4634686026", v:"teacher"}
+ {k:"Online store", t:"Al Kamal Shop", d:"An online shop where customers browse products, add them to the cart and place orders from their phone.", tags:["E-commerce","Cart","Mobile-first"], demo:"shop", url:"", video:""},
+ {k:"CRM system", t:"Admani CRM", d:"A CRM that tracks leads through every stage, with follow-ups and a live sales dashboard.", tags:["Leads pipeline","Dashboard","Automations"], demo:"crm", url:"", video:""},
+ {k:"Web app · our own product", t:"Mubexo Seller Studio", d:"A studio for online sellers to write listings, tag products and prepare images in one place.", tags:["Web app","Product listings","Sellers"], demo:"std", url:"", video:""},
+ {k:"Restaurant website", t:"Kapital Kitchen", d:"A restaurant website with a menu customers can order from in a few taps.", tags:["Menu","Online orders","Restaurant"], demo:"kit", url:"", video:""}
 ];
+
 
 const STEPS = [
  ["Chat","Tell me your idea on WhatsApp."],
@@ -545,7 +656,7 @@ $("svcs").innerHTML = SERVICES.map((s,n) => `<a class="row glass" href="#contact
  <div><p>${esc(s.d)}</p><ul>${s.i.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
  <span class="ar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join("");
 
-const tk = ["Websites","Web apps","Booking systems","CRM automations","Dashboards","Online stores","Notion","Google Sheets","Digital planners","Interactive gifts"].map(x=>`<span>${esc(x)}</span>`).join("");
+const tk = ["Innovation without limits","Websites","Web apps","Booking systems","CRM automations","Dashboards","Online stores","Notion","Google Sheets","Digital planners","Interactive gifts"].map(x=>`<span>${esc(x)}</span>`).join("");
 $("tk").innerHTML = tk; $("tk2").innerHTML = tk;
 
 const burger=$("burger"), root=document.documentElement;
@@ -560,21 +671,17 @@ $("scrim").addEventListener("click",()=>setMenu(false));
 side.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("menu-open"))setMenu(false)});
 
-const VIS = {
- planner:`<div style="background:#fbe3ee;width:100%;height:100%;display:grid;place-items:center"><div style="width:62%;aspect-ratio:1.35;background:#fff;border-radius:12px;box-shadow:0 14px 30px -12px #c0507f;display:grid;grid-template-columns:22% 1fr;overflow:hidden"><div style="background:#f472b6"></div><div style="padding:10%;display:grid;grid-template-columns:repeat(7,1fr);gap:4px">${Array.from({length:28},(_,i)=>`<i style="aspect-ratio:1;border-radius:3px;background:${i==9?'#f472b6':'#fde7f1'}"></i>`).join("")}</div></div></div>`,
- habit:`<div style="background:radial-gradient(circle at 30% 30%,#3b2a8f,#0c0a2b);width:100%;height:100%;display:grid;place-items:center"><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:64%">${Array.from({length:30},(_,i)=>`<i style="aspect-ratio:1;border-radius:50%;background:${i<19?'#a78bfa':'rgba(255,255,255,.15)'}"></i>`).join("")}</div></div>`,
- game:`<div style="background:#ff4d8d;width:100%;height:100%;display:grid;place-items:center"><div style="background:#2a0b3d;color:#fff;border-radius:14px;padding:12px 18px;text-align:center;font:800 15px Sora,sans-serif;box-shadow:0 0 0 5px #ffd23f">GAME SHOW<div style="display:flex;gap:10px;justify-content:center;margin-top:8px;font-size:22px"><span style="color:#ffd23f">120</span><span style="opacity:.5">:</span><span style="color:#7cf3ff">95</span></div></div></div>`,
- vault:`<div style="background:#7a1236;width:100%;height:100%;display:grid;place-items:center"><div style="width:46%;aspect-ratio:1.4;background:#fff3e6;border-radius:8px;position:relative;box-shadow:0 14px 30px -10px #000"><div style="position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 58%);background:#f6d9c0"></div><div style="position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-30%);background:#d61f4f;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px Sora">♥</div></div></div>`,
- sheet:`<div style="background:#e7f8ee;width:100%;height:100%;display:grid;place-items:center"><div style="width:70%;background:#fff;border-radius:10px;padding:10px;box-shadow:0 12px 28px -14px #0b6b3a;display:grid;gap:4px">${Array.from({length:5},(_,r)=>`<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px">${[0,1,2].map(c=>`<i style="height:10px;border-radius:2px;background:${r==0?'#16a34a':c==2?'#bbf7d0':'#eef2ef'}"></i>`).join("")}</div>`).join("")}</div></div>`,
- hunt:`<div style="background:#bfe9ff;width:100%;height:100%;display:flex;align-items:end;justify-content:center;gap:8%;padding-bottom:14%">${['#f472b6','#facc15','#60a5fa','#a78bfa'].map((c,i)=>`<i style="width:13%;aspect-ratio:.78;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:${c};transform:translateY(${i%2?-12:0}px)"></i>`).join("")}</div>`,
- bouquet:`<div style="background:#fff1e6;width:100%;height:100%;display:grid;place-items:center"><svg viewBox="0 0 120 90" width="62%"><path d="M60 88 52 50M60 88 60 46M60 88 68 50" stroke="#3f8a4f" stroke-width="3"/>${[[45,38,'#f472b6'],[60,30,'#fb7185'],[75,38,'#f9a8d4'],[52,22,'#fda4af'],[68,22,'#f472b6']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse rx="6" ry="9" fill="${c}" transform="rotate(${a}) translate(0 -7)"/>`).join("")}<circle r="4" fill="#fde68a"/></g>`).join("")}</svg></div>`,
- biz:`<div style="background:#f6efe1;width:100%;height:100%;display:grid;place-items:center"><div style="width:66%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${['#c9973a','#f0d9a8','#8a6a3a'].map(c=>`<div style="background:#fff;border-radius:10px;padding:10px"><i style="display:block;height:8px;width:60%;border-radius:4px;background:${c}"></i><i style="display:block;height:18px;margin-top:8px;border-radius:4px;background:#eef0fb"></i></div>`).join("")}<div style="grid-column:1/4;background:#fff;border-radius:10px;height:44px;display:flex;align-items:end;gap:5px;padding:8px">${[40,65,50,85,70,95].map(h=>`<i style="flex:1;height:${h}%;background:#c9973a;border-radius:3px"></i>`).join("")}</div></div></div>`,
- teacher:`<div style="background:#fef3c7;width:100%;height:100%;display:grid;place-items:center"><div style="width:66%;background:#fff;border-radius:10px;padding:10px;box-shadow:0 12px 28px -14px #92400e;display:grid;gap:5px">${Array.from({length:5},(_,r)=>`<div style="display:grid;grid-template-columns:2.4fr repeat(5,1fr);gap:4px">${Array.from({length:6},(_,c)=>`<i style="height:10px;border-radius:2px;background:${c==0?'#fde68a':(r+c)%4?'#d1fae5':'#fecaca'}"></i>`).join("")}</div>`).join("")}</div></div>`
+const BAR = u => `<div class="wb"><i></i><i></i><i></i><u>${u}</u></div>`;
+const DEMO = {
+ shop:()=>`<div class="demo d-shop">${BAR("alkamalshop.com")}<div class="bd"><div class="hd">Al Kamal Shop<em>🛒<b>1</b></em></div><div class="grid">${["#c7a27c","#7fb3a0","#e3b5a4","#9fb4d8","#e8d28a","#b9a6d6","#a8c98f","#e0a3b8"].map((c,i)=>`<div class="it${i==1?" hot":""}"><i style="background:${c}"></i><s></s><u></u></div>`).join("")}</div><div class="toast">✓ Added to cart</div><span class="ptr"></span></div></div>`,
+ crm:()=>`<div class="demo d-crm">${BAR("admani-crm.app/pipeline")}<div class="bd"><div class="sb"><i></i><i></i><i></i><i></i></div><div class="mn"><div class="kp"><div><small>Leads</small>128</div><div><small>Follow-ups</small>24</div><div><small>Won</small><span class="up">+18%</span></div></div><div class="kb">${["New","Talking","Won"].map((t,i)=>`<div class="col"><b>${t}</b>${'<div class="cd"></div>'.repeat(6-i*2)}</div>`).join("")}<div class="cd mv"></div></div><div class="bars">${[30,45,38,60,52,74,68,90].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*.08}s"></i>`).join("")}</div></div></div></div>`,
+ std:()=>`<div class="demo d-std">${BAR("studio.mubexo.app")}<div class="bd"><div class="ed"><span class="lb">Listing title</span><span class="ln" style="--w:92%"></span><span class="lb">Description</span><span class="ln w2" style="--w:100%"></span><span class="ln w3" style="--w:84%"></span><span class="ln w4" style="--w:60%"></span><span class="lb">Tags</span><span class="chips"><i></i><i></i><i></i><i></i></span><span class="pub">Publish</span></div><div class="pv"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>`,
+ kit:()=>`<div class="demo d-kit">${BAR("kapitalkitchen.com/menu")}<div class="bd"><div class="hero2"><b>Kapital<br><em>Kitchen</em></b><s></s><div class="plate"></div></div><div class="menu">${["#e8552a","#7ec850","#ffcf7a","#c0392b","#f59e0b","#a3e635"].map((c,i)=>`<div class="mi${i==0?" hot":""}"><i style="background:${c}"></i><s></s><u>+</u></div>`).join("")}</div><div class="toast">✓ Order placed</div><span class="ptr"></span></div></div>`
 };
 
-$("works").innerHTML = WORK.map(w => `<a class="wk glass" href="https://www.etsy.com/listing/${esc(w.u)}">
- <div class="v">${VIS[w.v]}</div>
- <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><span class="go">View on Etsy →</span></div></a>`).join("");
+$("works").innerHTML = WORK.map(w => `<article class="wk glass">
+ <div class="v">${w.video?`<video src="${esc(w.video)}" muted autoplay loop playsinline preload="metadata" aria-label="${esc(w.t)} screen recording"></video>`:DEMO[w.demo]()}<span class="live"><i></i>${w.video?"Recording":"Live preview"}</span></div>
+ <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${w.url?`<a class="go" href="${esc(w.url)}">Visit live site →</a>`:`<a class="go wa" href="#contact">Get one like this →</a>`}</div></article>`).join("");
 
 $("steps").innerHTML = STEPS.map(s => `<div class="st glass"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
 
@@ -597,6 +704,7 @@ document.querySelectorAll("a.wa").forEach(a => {
  a.href = waBase + "?text=" + encodeURIComponent("Hi Mubashir! I found your website and I'd like a quote for a project.");
 });
 if (WA_NUMBER) $("wa-label").textContent = WA_LABEL;
+[[".s-fb",FACEBOOK_URL],[".s-li",LINKEDIN_URL]].forEach(([q,u])=>document.querySelectorAll(q).forEach(a=>{if(u)a.href=u;else a.remove()}));
 
 function message() {
  const v = id => $(id).value.trim();
