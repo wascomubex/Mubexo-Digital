@@ -413,7 +413,22 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
  .glass:after{background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 28%,transparent 70%,rgba(255,255,255,.07))}
  .btn.o,.pill,.snd-hint{border-color:rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(220%) brightness(1.1);-webkit-backdrop-filter:blur(18px) saturate(220%) brightness(1.1)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div{animation:none}
+
+/* ===== stronger sidebar glass on phones and touch screens ===== */
+@media (max-width:820px),(pointer:coarse){
+ #scrim{background:rgba(3,4,8,.22);backdrop-filter:blur(6px) saturate(140%);-webkit-backdrop-filter:blur(6px) saturate(140%)}
+ #menu{background:radial-gradient(120% 60% at 0% 0%,rgba(242,183,5,.22),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(58,108,255,.2),transparent 60%),linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 50%,rgba(255,255,255,.12));
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.22),inset 0 0 40px rgba(255,255,255,.06),0 30px 80px -20px rgba(0,0,0,.75);
+  backdrop-filter:blur(30px) saturate(200%) brightness(1.12);-webkit-backdrop-filter:blur(30px) saturate(200%) brightness(1.12)}
+ #menu:after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%) no-repeat,linear-gradient(180deg,rgba(255,255,255,.2),transparent 26%,transparent 74%,rgba(255,255,255,.08));background-size:250% 100%,100% 100%;background-position:120% 0,0 0}
+ .menu-open #menu:after{animation:sideSheen 1.3s .25s cubic-bezier(.3,.6,.2,1) both}
+ .side-links a .ico{background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border-color:rgba(255,255,255,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 6px 16px -8px rgba(0,0,0,.5)}
+ .blob{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(242,183,5,.14));border-color:rgba(255,255,255,.4);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),0 12px 30px -10px rgba(242,183,5,.6)}
+ .side-foot .chips a{background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+}
+@keyframes sideSheen{from{background-position:120% 0,0 0}to{background-position:-60% 0,0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aura i,.cols i,.ticker div,.menu-open #menu:after{animation:none}
  .hero h1 .w,.rv,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}#cur{display:none}.sound-on #snd .eq i{animation:none;height:10px}}
 </style>
