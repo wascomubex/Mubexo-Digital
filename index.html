@@ -554,6 +554,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cols i,.ticker div,.menu-open #menu:after,.hero-glass:after{animation:none}
  .hero h1 .w,.side-links a,.side-foot{opacity:1;transform:none;filter:none;transition:none}
  #menu,.rail,.btn,.wk,.row,.row .ar{transition:none}}
+#f-mail-l[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -764,7 +765,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 <section class="band contact" id="contact">
  <div class="wrap">
   <h2 class="rv">Let's build<br><em>something.</em></h2>
-  <p class="lead">Fill this in and your email opens with the message ready to send, or use WhatsApp if you prefer. I usually reply within a few hours, Mon–Sat, 11 AM to 11 PM Pakistan time.</p>
+  <p class="lead" id="f-lead">Fill this in and your email opens with the message ready to send, or use WhatsApp if you prefer. I usually reply within a few hours, Mon–Sat, 11 AM to 11 PM Pakistan time.</p>
   <p class="status-line"><span class="live-now" data-live>Mon–Sat, 11 AM–11 PM PKT</span></p>
   <div class="links">
    <a class="wa glass" href="#contact">WhatsApp <small id="wa-label">Chat directly</small></a>
@@ -795,6 +796,8 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
     <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
     <label>Business (optional)<input id="f-biz" name="business" autocomplete="organization"></label>
    </div>
+   <label id="f-mail-l" hidden>Your email<input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+   <input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
    <label>What do you need?<select id="f-svc" name="service"></select></label>
    <label>Tell me about it<textarea id="f-about" name="about" placeholder="What should it do, who is it for, any examples you like"></textarea></label>
    <div class="fr">
@@ -802,7 +805,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
     <label>Deadline<select id="f-when" name="deadline"><option>Flexible</option><option>Within 1 week</option><option>Within 2–4 weeks</option><option>1–3 months</option></select></label>
    </div>
    <div class="fb">
-    <button class="btn g" type="submit">Send by email</button>
+    <button class="btn g" type="submit" id="f-send">Send by email</button>
     <button class="btn o" type="button" id="f-wa">Send on WhatsApp</button>
     <button class="btn o" type="button" id="copy">Copy message</button>
    </div>
@@ -988,18 +991,42 @@ function message() {
 }
 
 const EMAIL = "create@mubexodigital.com";
+/* Web3Forms access key (public by design). Empty = the visitor's own email app is used. */
+const FORM_KEY = "";
+if (FORM_KEY) {
+ $("f-mail-l").hidden = false; $("f-send").textContent = "Send enquiry";
+ $("f-lead").textContent = "Fill this in and it comes straight to my inbox. I usually reply within a few hours, Mon–Sat, 11 AM to 11 PM Pakistan time.";
+}
 const named = () => { if ($("f-name").value.trim()) return true; $("msg").textContent = "Please add your name first."; $("f-name").focus(); return false; };
 const openLink = (url, tab) => { const a = document.createElement("a"); a.href = url; if (tab) { a.target = "_blank"; a.rel = "noopener"; } document.body.appendChild(a); a.click(); a.remove(); };
-$("qf").addEventListener("submit", e => {
- e.preventDefault();
- if (!named()) return;
- const su = encodeURIComponent("Quote request: " + $("f-svc").value + " (" + $("f-name").value.trim() + ")"), body = encodeURIComponent(message().replace(/\n/g, "\r\n"));
- openLink("mailto:" + EMAIL + "?subject=" + su + "&body=" + body);
+const subject = () => "Quote request: " + $("f-svc").value + " (" + $("f-name").value.trim() + ")";
+const byApp = (open, lead) => {
+ const su = encodeURIComponent(subject()), body = encodeURIComponent(message().replace(/\n/g, "\r\n")), mail = "mailto:" + EMAIL + "?subject=" + su + "&body=" + body;
+ if (open) openLink(mail);
  /* visitors without an email app can use webmail */
- const web = (t, u) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = t; a.style.cssText = "color:var(--gold2);display:inline-block;padding:6px 2px"; return a; };
- $("msg").replaceChildren("Your email is opening with the message filled in. Just press send. Nothing opened? Use ",
-  web("Gmail", "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + su + "&body=" + body), " or ",
-  web("Outlook", "https://outlook.live.com/mail/0/deeplink/compose?to=" + EMAIL + "&subject=" + su + "&body=" + body), ".");
+ const link = (t, u, tab) => { const a = document.createElement("a"); a.href = u; if (tab) { a.target = "_blank"; a.rel = "noopener"; } a.textContent = t; a.style.cssText = "color:var(--gold2);display:inline-block;padding:6px 2px"; return a; };
+ $("msg").replaceChildren(lead, ...(open ? [] : [link("your email app", mail), ", "]),
+  link("Gmail", "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + su + "&body=" + body, true), " or ",
+  link("Outlook", "https://outlook.live.com/mail/0/deeplink/compose?to=" + EMAIL + "&subject=" + su + "&body=" + body, true), open ? "." : ", or press Send on WhatsApp.");
+};
+let sending = false;
+$("qf").addEventListener("submit", async e => {
+ e.preventDefault();
+ if (sending || !named()) return;
+ if (!FORM_KEY) { byApp(true, "Your email is opening with the message filled in. Just press send. Nothing opened? Use "); return; }
+ const from = $("f-mail").value.trim(), btn = $("f-send");
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(from)) { $("msg").textContent = "Please add your email so I can reply."; $("f-mail").focus(); return; }
+ sending = true; btn.disabled = true; btn.textContent = "Sending…"; $("msg").textContent = "";
+ const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+ let ok = false;
+ try {
+  const res = await fetch("https://api.web3forms.com/submit", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
+   body: JSON.stringify({ access_key: FORM_KEY, subject: subject(), from_name: "Mubexo website", name: $("f-name").value.trim(), email: from, business: $("f-biz").value.trim() || "-", service: $("f-svc").value, details: $("f-about").value.trim() || "-", budget: $("f-budget").value, deadline: $("f-when").value, botcheck: $("f-bot").checked }) });
+  ok = res.ok && (await res.json()).success === true;
+ } catch (err) {}
+ clearTimeout(timer); sending = false; btn.disabled = false; btn.textContent = "Send enquiry";
+ if (ok) { $("msg").textContent = "Thank you! Your enquiry has been sent. I'll reply to " + from + ", usually within a few hours."; $("f-about").value = ""; }
+ else byApp(false, "Sorry, that couldn't be sent. Your details are still here. Please send them with ");
 });
 $("f-wa").addEventListener("click", () => {
  if (!named()) return;
