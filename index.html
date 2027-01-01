@@ -475,11 +475,76 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 #done h3{font-size:24px;letter-spacing:-.03em;margin:12px 0 6px}#done p{color:#d3d4d8;font-size:15px;line-height:1.5}
 #done .alt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:10px}#done .alt a{color:var(--gold2);padding:8px 2px}#done .alt:empty{display:none}
 #done .btn{margin-top:16px;width:100%;justify-content:center}
+/* ===== see your business online ===== */
+#try{content-visibility:auto;contain-intrinsic-size:auto 1300px}@media(max-width:760px){#try{contain-intrinsic-size:auto 1510px}}
+.try{display:grid;grid-template-columns:minmax(0,1.1fr) 290px 290px;gap:16px;align-items:stretch}
+.try-c{padding:20px;display:flex;flex-direction:column;gap:14px}.try-c h3,.biz h3,.quiz h3,.ba-h h3{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+.try-c fieldset,.quiz fieldset{border:0;padding:0;margin:0}.try-c .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.try-c p{color:#c0c1c5;font-size:14px;line-height:1.5}
+.tb{display:flex;flex-wrap:wrap;gap:8px}.tb button,.up{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:500 14px "Inter Tight",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,border-color .2s}
+.tb button[aria-pressed=true]{background:rgba(242,183,5,.2);border-color:var(--gold)}.up{align-self:start}.up input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0}.up:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.try-c ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}.try-c li{counter-increment:s;display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.4}.try-c li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(242,183,5,.18);color:var(--gold2);font-weight:600;font-size:14px}
+.try-c .btn{margin-top:auto;justify-content:center}
+.phn{height:520px;border-radius:38px;padding:8px;background:#16171d;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 0 2px #000;contain:layout paint}
+.scr{height:100%;border-radius:30px;overflow:hidden;background:#fff;color:#191919;display:flex;flex-direction:column;position:relative}
+.cap{text-align:center;color:#c0c1c5;font-size:14px;margin-top:10px}
+.sh{position:relative;height:196px;flex:none;color:#fff;background:#333 center/cover}.sh:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 40%,rgba(0,0,0,.78))}
+.sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sh img+*{z-index:1}.sh .sn{position:absolute;z-index:1;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;font:600 13px/1.3 "Inter Tight",sans-serif}
+.sh .sd{position:absolute;z-index:1;left:16px;right:16px;bottom:14px}.sh .sd b{display:block;font:600 24px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}.sh .sd span{font-size:13px;line-height:1.35;display:block;margin-top:4px}
+.its{flex:1;overflow:auto;padding:4px 12px}.itm{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ececec}.itm:last-child{border:0}
+.itm img{width:56px;height:48px;object-fit:cover;border-radius:8px}.itm b{display:block;font:600 14px/1.25 "Inter Tight",sans-serif}.itm span{font-size:13px;color:#5f5f5f}
+.itm button{width:40px;height:40px;border-radius:50%;border:1px solid #cfcfcf;background:#fff;color:#111;font:600 15px "Inter Tight",sans-serif;cursor:pointer}.itm button.on{background:#111;color:#fff;border-color:#111}
+.ord{margin:8px 12px 12px;min-height:46px;border:0;border-radius:12px;background:#111;color:#fff;font:600 15px "Inter Tight",sans-serif;cursor:pointer}.ord:disabled{background:#d8d8d8;color:#555;cursor:default}
+.scr.wa-s{background:#efe7dc}.wah{display:flex;gap:10px;align-items:center;padding:16px 14px 10px;background:#075e54;color:#fff;font:600 15px/1.2 "Inter Tight",sans-serif}.wah small{display:block;font-weight:400;font-size:12px;opacity:.85}.wah img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}.chat p{max-width:88%;align-self:flex-start;background:#fff;border-radius:2px 12px 12px 12px;padding:8px 10px;font-size:14px;line-height:1.4;white-space:pre-line;color:#1b1b1b;overflow-wrap:anywhere;animation:msg .3s var(--ease) both}.chat p.me2{align-self:flex-end;background:#d9fdd3;border-radius:12px 2px 12px 12px}.chat small{display:block;text-align:right;font-size:11px;color:#66706b}
+@keyframes msg{from{opacity:0;transform:translateY(10px)}}
+/* old or new slider */
+.ba-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:28px 0 12px}.ba-h p{color:#c0c1c5;font-size:15px}
+.ba{--x:50%;position:relative;height:clamp(280px,34vw,420px);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.28);contain:layout paint}
+.ba>div{position:absolute;inset:0}.ob{background:#f4efcf;color:#000;font:15px/1.35 "Times New Roman",Times,serif;padding:14px 18px}.ob b{display:block;font-size:clamp(20px,2.6vw,30px);line-height:1.15;color:#a00000;text-decoration:underline;max-width:46%;overflow-wrap:anywhere}.ob u{color:#00c;margin-right:8px}.ob img{width:min(38%,230px);height:96px;object-fit:fill;border:3px ridge #999;margin:10px 0;display:block}.ob p{max-width:42%;font-size:14px}
+.nb{clip-path:inset(0 0 0 var(--x));background:#222;color:#fff}.nb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nb:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.72),rgba(0,0,0,.12) 75%)}
+.nb div{position:absolute;z-index:1;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);width:42%;text-align:right;display:grid;justify-items:end;gap:10px}.nb b{font:600 clamp(22px,3.8vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}.nb span{font-size:clamp(14px,1.5vw,18px);line-height:1.35}.nb i{font:600 14px/40px "Inter Tight",sans-serif;background:#fff;color:#111;padding:0 16px;border-radius:10px}
+.ba:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--gold2);pointer-events:none}.ba .kn{position:absolute;inset:auto;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--gold2);color:#111;display:grid;place-items:center;z-index:2;pointer-events:none}
+.ba input{position:absolute;z-index:3;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:ew-resize;margin:0;padding:0;touch-action:pan-y}.ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.ba em{position:absolute;z-index:2;bottom:12px;font:600 13px/28px "Inter Tight",sans-serif;padding:0 12px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;pointer-events:none}.ba em.l{left:12px}.ba em.r{right:12px}
+/* who I build for */
+.biz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;margin-top:12px}.biz>img{width:100%;height:100%;min-height:330px;max-height:400px;object-fit:cover}.biz-t{padding:24px;display:flex;flex-direction:column;gap:12px}.biz ul{list-style:none;margin:0;padding:0;display:grid}.biz li{padding:10px 0;border-bottom:1px solid var(--line)}.biz li b{display:block;font-weight:600;font-size:16px;line-height:1.3}.biz li span{color:#c0c1c5;font-size:14px;line-height:1.4}.biz .fr2{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.biz .pf{font-size:15px;color:#c0c1c5}.biz .pf b{color:var(--gold2);font-weight:600}.lk{background:none;border:0;color:var(--gold2);font:600 15px "Inter Tight",sans-serif;min-height:44px;padding:0;cursor:pointer}
+/* what do I need */
+.quiz{margin-top:12px;padding:20px}.quiz .qh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}.quiz .qh span{color:#c0c1c5;font-size:14px;white-space:nowrap}
+.qo button{display:flex;flex-direction:column}
+.qo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.qo button{padding:0;border:1px solid rgba(255,255,255,.2);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer;font:600 15px/1.3 "Inter Tight",sans-serif;transition:border-color .2s}.qo button:hover{border-color:var(--gold)}.qo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.qo span{display:block;padding:10px 12px}
+.qz{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;align-items:center}.qz img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.qz b{display:block;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.025em}.qz .pz{color:var(--gold2);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}.qz p{color:#c0c1c5;font-size:15px;line-height:1.5}.qz .ac{display:grid;gap:4px;justify-items:center}
+@media(max-width:1060px){.try{grid-template-columns:repeat(2,minmax(0,1fr))}.try-c{grid-column:1/-1}.phb{max-width:300px;width:100%;margin:auto}.qo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.try{gap:12px;grid-template-columns:minmax(0,1fr)}.try-c,.quiz{padding:14px;gap:12px}.try-c .btn{margin-top:0}.try-c ol{gap:6px}.try-c li{font-size:14px;gap:10px}.try-c li:before{width:24px;height:24px}
+ .phs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-12px;padding:0 12px 4px;scrollbar-width:none}.phs::-webkit-scrollbar{display:none}.phb{flex:0 0 270px;scroll-snap-align:center;margin:0}.phn{height:470px}.sh{height:160px}.cap{margin-top:6px}
+ .ba-h{margin:18px 0 10px}.ba{height:270px}.nb div{gap:6px}.ob p{display:none}
+ .tb.sc{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:2px 12px;scrollbar-width:none}.tb.sc::-webkit-scrollbar{display:none}.tb.sc button{flex:none}
+ .biz{grid-template-columns:minmax(0,1fr)}.biz>img{min-height:0;height:190px}.biz-t{padding:14px;gap:8px}.biz li{padding:8px 0}
+ .qo{gap:8px}.qo button{font-size:13px}.qo span{padding:8px}.qz{grid-template-columns:96px minmax(0,1fr);gap:12px}.qz b{font-size:19px}.qz .ac{grid-column:1/-1;justify-items:stretch}.qz .btn{justify-content:center}}
+@media(min-width:761px){.phs{display:contents}}
+/* ===== opening: the logo plays once while the page is already ready underneath ===== */
+#intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(60vmax 40vmax at 50% 50%,#17140a,#07080e 70%);pointer-events:none;animation:iout .3s .95s ease-in both}
+#intro div{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}#intro svg{width:clamp(60px,9vw,112px);height:clamp(60px,9vw,112px);border-radius:24%;animation:lpop .6s cubic-bezier(.2,1.5,.3,1) both}
+#intro b{display:flex;overflow:hidden;font:600 clamp(52px,9vw,116px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;padding-right:.06em}#intro b i{font-style:normal;animation:lup .45s calc(.16s + var(--i)*.035s) cubic-bezier(.2,.9,.3,1) both}
+#intro:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform-origin:left;animation:lbar .9s ease-out both}
+@keyframes iout{to{opacity:0;visibility:hidden}}@keyframes lup{from{transform:translateY(105%)}}@keyframes lbar{from{transform:scaleX(0)}}
+/* ===== motion: only transform and opacity, so the browser does it without redrawing the page ===== */
+.hero h1,.hero .sub,.hero>.mono,.hero .cta{animation:hup .6s .9s cubic-bezier(.2,.8,.2,1) backwards}.hero .sub{animation-delay:.96s}.hero>.mono{animation-delay:1s}.hero .cta{animation-delay:1.05s}@keyframes hup{from{transform:translateY(26px)}}
+.pre{transform:translateY(32px)}.pre.in{transform:none;transition:transform .4s var(--ease)}
+.cols i{animation:bob 7s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(5%)}}
+.wk .live i,.avail i{animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+@media(max-width:760px){.hero-glass{overflow:hidden}.hero-glass:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 47%,transparent 58%);transform:translateX(-110%);animation:sheen 7s 2s ease-in-out infinite}@keyframes sheen{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}}
+#cur{position:fixed;left:-17px;top:-17px;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);border-radius:50%;pointer-events:none;z-index:60;opacity:0;transition:opacity .2s;background:rgba(255,255,255,.06)}#cur.live{opacity:1}
+@media(prefers-reduced-motion:reduce){#intro{display:none}.hero h1,.hero .sub,.hero>.mono,.hero .cta,.cols i,.wk .live i,.avail i,#sky,.hero-glass:after,.chat p{animation:none}.pre{transform:none}#cur{display:none}}
+#q-box:empty{min-height:190px}.biz{min-height:330px}@media(max-width:760px){#q-box:empty{min-height:270px}.biz{min-height:535px}}
+html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(max-width:1060px){.ob p:last-of-type{display:none}}
 </style>
 </head>
 <body>
+<script>if(location.hash)document.documentElement.classList.add("full")</script>
 <div class="aura" aria-hidden="true"></div>
 <div id="bar" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><div><svg viewBox="0 0 1000 1000"><use href="#mark"/></svg><b><i style="--i:0">m</i><i style="--i:1">u</i><i style="--i:2">b</i><i style="--i:3">e</i><i style="--i:4">x</i><i style="--i:5">o</i></b></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
@@ -556,6 +621,37 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
  </div>
 </section>
 
+<section class="band" id="try">
+ <div class="wrap">
+  <div class="rv head"><h2>See your business online</h2><p class="mono">Try it with your own name</p></div>
+  <div class="rv try">
+   <div class="try-c glass">
+    <h3>Make it yours</h3>
+    <div class="two"><label>Business name<input id="y-name" maxlength="28" autocomplete="organization" placeholder="e.g. Karachi Grill"></label><label>City<input id="y-city" maxlength="20" autocomplete="address-level2" placeholder="e.g. Lahore"></label></div>
+    <div class="tb sc" id="y-types" role="group" aria-label="Business type"></div>
+    <label class="up"><input type="file" id="y-photo" accept="image/*"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="y-pt">Use my own photo</span></label>
+    <ol><li>Type your business name</li><li>Tap items on the first phone</li><li>Place the order and watch it arrive</li></ol>
+    <p>Your name and photo stay on your device.</p>
+    <button type="button" class="btn g" id="y-go">Get this for my business</button>
+   </div>
+   <div class="phs">
+    <div class="phb"><div class="phn"><div class="scr">
+     <div class="sh"><img data-hero alt="" width="840" height="630" decoding="async"><div class="sn"><span data-nm></span><span data-city></span></div><div class="sd"><b data-nm></b><span data-tag></span></div></div>
+     <div class="its" id="y-its"></div><button type="button" class="ord" id="y-ord"></button></div></div><p class="cap">What your customer sees</p></div>
+    <div class="phb"><div class="phn" id="y-wa"><div class="scr wa-s"><div class="wah"><img data-hero alt="" width="36" height="36" decoding="async"><span><span data-nm></span><small>Your WhatsApp</small></span></div><div class="chat" id="y-chat" aria-live="polite"></div></div></div><p class="cap">What you receive</p></div>
+   </div>
+  </div>
+  <div class="ba-h"><h3>Old website or new website?</h3><p>Drag to compare</p></div>
+  <div class="ba" id="ba">
+   <div class="ob"><b data-nm></b><img data-hero alt="" decoding="async"><u>Home</u><u>About</u><u>Gallery</u><p>Welcome to our website. Please call us for price list.</p><p>Best quality, best service.<br>Visitors: 000412<br>Last updated 2011</p></div>
+   <div class="nb"><img data-hero alt="" decoding="async"><div><b data-nm></b><span data-tag></span><i>Message us</i></div></div>
+   <em class="l">Old</em><em class="r">New</em><span class="kn" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+   <input type="range" id="ba-r" min="4" max="96" value="50" aria-label="Compare the old and the new website">
+  </div>
+  <p class="note">Sample businesses, prices and customers. Photos from Unsplash.</p>
+ </div>
+</section>
+
 <section class="band" id="services">
  <div class="wrap">
   <div class="rv head"><h2>What I build</h2><p class="mono">One person, idea to launch</p></div>
@@ -585,7 +681,8 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 <section class="band" id="industries" style="padding-top:0">
  <div class="wrap">
   <div class="rv head"><h2>Who I build for</h2><p class="mono">Built around your business</p></div>
-  <div class="rv inds"><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 4-3 7h3v11"/></svg><b>Restaurants &amp; food</b><span>Menu website, WhatsApp ordering, table booking</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 5 8 3z"/></svg><b>Clothing &amp; fashion</b><span>Online store, lookbook, catalog for WhatsApp</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg><b>Real estate</b><span>Satellite property maps, 3D city, listing sites</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><b>Clinics &amp; salons</b><span>Booking system, reminders, client records</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg><b>Shops &amp; wholesale</b><span>Inventory, orders and sales dashboards</span></div><div class="ind glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1 6L12 16.7 6.8 19.5l1-6L3.4 9.3l6-.8z"/></svg><b>Creators &amp; sellers</b><span>Digital products, planners, Notion systems</span></div></div>
+  <div class="tb sc" id="b-tabs" role="group" aria-label="Your business"></div>
+  <div class="rv biz glass"><img id="b-img" alt="" width="840" height="630" loading="lazy" decoding="async"><div class="biz-t"><h3 id="b-t"></h3><ul id="b-l"></ul><p class="pf" id="b-p"></p><div class="fr2"><button type="button" class="btn g" id="b-go">Build this for me</button><button type="button" class="lk" id="b-see">See a sample</button></div></div></div>
  </div>
 </section>
 
@@ -601,6 +698,7 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
   <div class="rv prices glass" id="prices"></div>
   <div class="rv incl glass"><h3>Every website includes</h3><ul>
    <li>Mobile-first design</li><li>WhatsApp button</li><li>Contact form</li><li>Basic SEO</li><li>Fast loading</li><li>2 revision rounds</li><li>14 days free support</li><li>Full handover of files &amp; logins</li></ul></div>
+  <div class="rv quiz glass" id="quiz"><div class="qh"><h3 id="q-h" aria-live="polite"></h3><span id="q-n"></span></div><div id="q-box"></div></div>
   <div class="rv est glass" id="estimator">
    <div class="est-l">
     <h3>Estimate your project</h3>
@@ -982,6 +1080,9 @@ if (!FORM_KEY) {
 const toForm = text => { $("f-about").value = text; $("qf").scrollIntoView({ block: "start" }); $("f-name").focus({ preventScroll: true }); };
 $("works").addEventListener("click", e => { const a = e.target.closest(".go"); if (!a) return; e.preventDefault(); toForm("I'd like something like: " + a.closest(".wk").querySelector("h3").textContent); });
 $("e-send").addEventListener("click", e => { e.preventDefault(); toForm($("e-send").dataset.text); });
+/* the try-it sections live in their own file, fetched after the page has opened */
+window.mx={$,esc,fmt,PRICES,toForm};
+addEventListener("load",()=>{const s=document.createElement("script");s.src="assets/features.js?v=16";document.body.append(s)});
 
 $("yr").textContent = new Date().getFullYear();
 }
@@ -1004,6 +1105,14 @@ $("yr").textContent = new Date().getFullYear();
 {
  const root=document.documentElement, still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  root.classList.add("ready");
+ document.getElementById("intro").addEventListener("animationend",e=>{if(e.animationName==="iout")e.currentTarget.remove()});
+ const motion=()=>{root.classList.add("full");
+ /* sections rise in once as they arrive; anything already on screen is never hidden */
+ if("IntersectionObserver" in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!c.contains("seen")){c.add("seen");if(!e.isIntersecting&&e.boundingClientRect.top>0){c.add("pre");return}io.unobserve(e.target);return}if(e.isIntersecting||e.boundingClientRect.top<0){c.add("in");io.unobserve(e.target);setTimeout(()=>c.remove("pre","in"),800)}}),{rootMargin:"0px 0px -6% 0px"});document.querySelectorAll(innerWidth<761?".rv":".rv:not(.glass):not(:has(.glass))").forEach(x=>io.observe(x))}
+ /* ring that follows the mouse on computers */
+ if(!still&&matchMedia("(hover:hover) and (pointer:fine)").matches){const c=document.createElement("div");c.id="cur";document.body.append(c);let x=0,y=0,f=0;addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;if(!f)f=requestAnimationFrame(()=>{f=0;c.style.transform=`translate(${x}px,${y}px)`;c.classList.add("live")})},{passive:true});document.documentElement.addEventListener("pointerleave",()=>c.classList.remove("live"))}
+ };
+ "requestIdleCallback" in window?requestIdleCallback(motion,{timeout:2000}):setTimeout(motion,300);
  /* count up */
  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,to=+b.dataset.n,em=b.querySelector("em");const set=v=>{b.firstChild.textContent=v};if(still){set(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-k,3)));set(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
  document.querySelectorAll("[data-n]").forEach(b=>cio.observe(b));
