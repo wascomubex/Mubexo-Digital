@@ -538,6 +538,16 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 #q-box:empty{min-height:190px}.biz{min-height:330px}@media(max-width:760px){#q-box:empty{min-height:270px}.biz{min-height:535px}}
 html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media(max-width:1060px){.ob p:last-of-type{display:none}}
+/* ===== selected work as a deck: each card sticks and the next one slides over it (CSS only, no scroll script) ===== */
+.wv{display:flex;justify-content:center;margin-bottom:18px}
+#works.stack{--top:76px;--st:9px;--in:5px;display:block;overflow:visible;margin-inline:0;padding:0}
+#works.stack .wk{--r:calc(var(--n) - 1 - var(--i));position:sticky;top:calc(var(--top) + var(--i)*var(--st));margin:0 calc(var(--r)*var(--in)) calc(22px + var(--r)*var(--st));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 clamp(16px,3vw,40px);height:clamp(340px,calc(100svh - 210px),470px);padding:14px;border-radius:24px;background:linear-gradient(150deg,#2b2c35,#15161c 50%,#1d1e26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 -14px 30px -12px rgba(0,0,0,.6);transform:none;transition:border-color .3s}
+#works.stack .v{order:2;height:100%;max-width:58vw;aspect-ratio:16/10;border-radius:14px;min-width:0}
+#works.stack .b{padding:10px 6px 10px 18px;gap:10px;justify-content:center}#works.stack h3{font-size:clamp(24px,2.7vw,38px);line-height:1.1}#works.stack .b p{font-size:16px}#works.stack .go{margin:0}
+@media(max-width:1060px) and (min-width:761px){#works.stack .wk{height:min(372px,calc(100svh - 190px))}#works.stack .v{height:auto;width:50vw}}
+@media(max-width:760px){.wv{margin-bottom:12px}#works.stack{--top:82px;--st:6px;--in:1.5px}#works.stack .wk{display:flex;align-items:stretch;gap:0;height:auto;min-height:min(376px,calc(100svh - 160px));padding:8px;border-radius:18px;margin-bottom:calc(16px + var(--r)*var(--st))}#works.stack .v{order:0;height:auto;max-width:none;border-radius:12px;flex:none}#works.stack .b{padding:12px 8px 8px;gap:4px;justify-content:flex-start}#works.stack h3{font-size:20px}#works.stack .b p{font-size:14px}#works.stack .go{margin-top:auto}}
+/* not enough height to stack (phone held sideways): plain list */
+@media(max-height:540px){#works.stack .wk{position:relative;top:auto;margin:0 0 14px;height:auto}}
 </style>
 </head>
 <body>
@@ -666,7 +676,8 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
   <span class="tagl mono glass">Real builds · Screen recordings</span>
  </div>
  <div class="wrap">
-  <div class="rv work" id="works"></div>
+  <div class="wv"><div class="seg glass" role="group" aria-label="How to show the work"><button type="button" id="w-stack" aria-pressed="true">Stacked</button><button type="button" id="w-grid" aria-pressed="false">Side by side</button></div></div>
+  <div class="rv work stack" id="works"></div>
   <p class="note">Screen recordings of sample apps we built to show each type of product. Client projects stay private; ask on WhatsApp for a full walkthrough.</p>
  </div>
 </section>
@@ -925,16 +936,23 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("men
 
 
 
-$("works").innerHTML = WORK.map(w => `<article class="wk glass">
+$("works").innerHTML = WORK.map((w,i) => `<article class="wk glass" style="--i:${i}">
  <div class="v"><video src="assets/work/${w.v}.mp4" data-poster="assets/work/${w.v}.webp" muted loop playsinline preload="none" aria-label="Screen recording of a sample ${esc(w.t.toLowerCase())}"></video><span class="live"><i></i>Screen recording</span></div>
  <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="go-row"><a class="go" href="#qf">Get one like this →</a></div></div></article>`).join("");
+$("works").style.setProperty("--n", WORK.length);
+/* stacked or side by side */
+{const W=$("works"),A=$("w-stack"),B=$("w-grid"),set=on=>{W.classList.toggle("stack",on);A.setAttribute("aria-pressed",on);B.setAttribute("aria-pressed",!on);W.scrollLeft=0};
+ A.onclick=()=>set(true);B.onclick=()=>set(false);
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)set(false);
+ /* keyboard: bring the focused card out from under the deck */
+ W.addEventListener("focusin",e=>{if(!W.classList.contains("stack")||!e.target.matches(":focus-visible"))return;const c=e.target.closest(".wk");if(getComputedStyle(c).position!=="sticky")return;let y=W.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(c).top);for(let p=c.previousElementSibling;p;p=p.previousElementSibling)y+=p.offsetHeight+parseFloat(getComputedStyle(p).marginBottom);scrollTo({top:y+2,behavior:"instant"})})}
 /* covers load just before they scroll into view */
 {const vs=document.querySelectorAll(".wk video"),set=v=>{v.poster=v.dataset.poster};
  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){set(e.target);o.unobserve(e.target)}}),{rootMargin:"900px 0px"});vs.forEach(v=>o.observe(v))}else vs.forEach(set)}
 {const vs=[...document.querySelectorAll(".wk video")],seen=new Set;let t;
  /* at most one row plays at a time (one video on phones), and only after scrolling settles */
  const max=matchMedia("(max-width:760px)").matches?1:3;
- const run=()=>{let n=0;vs.forEach(v=>{if(seen.has(v)&&n<max){n++;v.play().catch(()=>{})}else v.pause()})};
+ const run=()=>{let n=0;if($("works").classList.contains("stack")){const top=vs.filter(v=>seen.has(v)).pop();vs.forEach(v=>{if(v===top)v.play().catch(()=>{});else v.pause()});return}vs.forEach(v=>{if(seen.has(v)&&n<max){n++;v.play().catch(()=>{})}else v.pause()})};
  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)seen.add(e.target);else{seen.delete(e.target);e.target.pause()}});clearTimeout(t);t=setTimeout(run,350)},{threshold:.6});vs.forEach(v=>vo.observe(v))}}
 
 $("steps").innerHTML = STEPS.map(s => `<div class="st glass"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
