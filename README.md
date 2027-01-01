@@ -4,6 +4,7 @@ Portfolio website for Mubexo Digital: websites, web apps, custom software, CRM a
 
 - `index.html`: the whole site (one file, no build step)
 - Service pages (`website-design.html`, `online-store.html` and others): one page per service for Google search
+- Business pages (`clinic-website.html`, `restaurant-website.html`, `salon-website.html`, `school-website.html`, `property-dealer-website.html`): one page per type of business, with the same prices as the home page
 - `assets/`: logo, WhatsApp profile photo and cover photo
 
 ## Editing

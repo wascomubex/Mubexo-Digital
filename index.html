@@ -535,6 +535,7 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 @media(max-width:760px){.hero-glass{overflow:hidden}.hero-glass:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 47%,transparent 58%);transform:translateX(-110%);animation:sheen 7s 2s ease-in-out infinite}@keyframes sheen{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}}
 #cur{position:fixed;left:-17px;top:-17px;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);border-radius:50%;pointer-events:none;z-index:60;opacity:0;transition:opacity .2s;background:rgba(255,255,255,.06)}#cur.live{opacity:1}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.hero h1,.hero .sub,.hero>.mono,.hero .cta,.cols i,.wk .live i,.avail i,#sky,.hero-glass:after,.chat p{animation:none}.pre{transform:none}#cur{display:none}}
+.bizl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}.bizl span{color:var(--mute);font-size:15px;margin-right:4px}.bizl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}.bizl a:hover,.bizl a:focus-visible{border-color:var(--gold);color:var(--gold2)}@media(max-width:760px){.bizl span{width:100%}}
 #q-box:empty{min-height:190px}.biz{min-height:330px}@media(max-width:760px){#q-box:empty{min-height:270px}.biz{min-height:535px}}
 html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media(max-width:1060px){.ob p:last-of-type{display:none}}
@@ -692,6 +693,7 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
   <div class="rv head"><h2>Who I build for</h2><p class="mono">Built around your business</p></div>
   <div class="tb sc" id="b-tabs" role="group" aria-label="Your business"></div>
   <div class="rv biz glass"><img id="b-img" alt="" width="840" height="630" loading="lazy" decoding="async"><div class="biz-t"><h3 id="b-t"></h3><ul id="b-l"></ul><p class="pf" id="b-p"></p><div class="fr2"><button type="button" class="btn g" id="b-go">Build this for me</button><button type="button" class="lk" id="b-see">See a sample</button></div></div></div>
+  <nav class="bizl" aria-label="Details and prices by business"><span>Details and prices for:</span><a href="clinic-website.html">Clinics</a><a href="restaurant-website.html">Restaurants</a><a href="salon-website.html">Salons</a><a href="school-website.html">Schools</a><a href="property-dealer-website.html">Property dealers</a></nav>
  </div>
 </section>
 
