@@ -1180,6 +1180,8 @@ $("rf").addEventListener("submit", async e => {
  }
  const sent = await deliver(btn, "New review: " + star.value + "/5 from " + v("r-name"), { rating: star.value + "/5", review: v("r-text"), name: v("r-name"), business: v("r-biz") || "-", contact: who, ...(mailOk(who) ? { email: who } : {}), permission: "Agreed to show it on the website", status: live ? "Live on the website now" : used ? "Not live: this link was already used or is wrong" : "Not live: waiting for you" }, text);
  if (live && !sent) popup(true);
+ /* a published review gets a thank-you email; the service sends it once per client link */
+ if (live && mailOk(who)) fetch(REVIEWS_API.replace("/rest/v1/rpc/", "/functions/v1/review-thanks"), { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, email: who }) }).catch(() => {});
  if (live || sent) {
   e.target.reset(); $("done-t").textContent = "Thank you!";
   $("done-p").textContent = live ? "Your review is live on the website now." : "Your review has been sent. It goes live once it's been checked.";
