@@ -396,6 +396,21 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 .live-now:before{content:"";width:8px;height:8px;border-radius:50%;background:#8b8f98;flex:none}
 .live-now.on:before{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6)}
 .status-line{margin-top:14px;font-size:15px;font-weight:600;color:#dcdcd8}
+/* ===== client reviews ===== */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:14px}.revs:empty{display:none}
+.revs figure{margin:0;padding:24px;border-radius:22px;display:flex;flex-direction:column;gap:12px}.revs blockquote{margin:0;font-size:17px;line-height:1.55}.revs figcaption{margin-top:auto;color:#c0c1c5;font-size:15px}.revs figcaption b{display:block;color:#fff}
+.revs .rst i{font-style:normal;color:rgba(255,255,255,.24)}.revs blockquote{overflow-wrap:anywhere;white-space:pre-line}.revs .rst{color:var(--gold2);letter-spacing:3px;font-size:18px}
+.rvf{border-radius:22px;padding:0 clamp(18px,2.6vw,30px);scroll-margin-top:96px}.rvf[open]{border-color:rgba(242,183,5,.45)}
+.rvf summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0}.rvf summary::-webkit-details-marker{display:none}
+.rvf summary b{display:block;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;line-height:1.2}.rvf summary span span{display:block;color:#c0c1c5;font-size:15px;margin-top:4px}
+.rvf summary:after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:22px;color:var(--gold2);transition:transform .5s var(--spring)}.rvf[open] summary:after{transform:rotate(135deg)}
+.rvf form{display:grid;gap:14px;padding:4px 0 26px;max-width:760px}.rvf .fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.rvf .btn{justify-self:start}
+.stars{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center}.stars legend{padding:0;font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#b8b9bd}
+.stars label{position:relative;display:grid;place-items:center;width:46px;height:46px;cursor:pointer;font:400 34px/1 sans-serif;color:var(--gold2);letter-spacing:0}.stars input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.stars:not(:has(input:checked)) label,.stars label:has(input:checked)~label{color:rgba(255,255,255,.24)}
+.stars label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:-2px;border-radius:12px}
+.rvf .ok{display:flex;gap:12px;align-items:flex-start;font:15px/1.5 "Inter Tight",sans-serif;text-transform:none;letter-spacing:0;color:#dcdcd8;cursor:pointer}.rvf .ok input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--gold);box-shadow:none}
+@media(max-width:480px){.rvf .fr{grid-template-columns:minmax(0,1fr)}.rvf .btn{justify-self:stretch;justify-content:center}}
 /* ===== call + review tools ===== */
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 14px}
 @media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}}
@@ -770,6 +785,26 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
  </div>
 </section>
 
+<section class="band" id="reviews" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><h2>Reviews</h2><p class="mono" id="r-avg">From real clients only</p></div>
+  <div class="revs" id="r-list"></div>
+  <details class="rvf glass" id="review">
+   <summary><span><b>Worked with me? Leave a review</b><span>It takes about a minute.</span></span></summary>
+   <form id="rf" novalidate>
+    <fieldset class="stars"><legend>Your rating</legend><label><input type="radio" name="stars" value="1" aria-label="1 star"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="2" aria-label="2 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="3" aria-label="3 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="4" aria-label="4 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="5" aria-label="5 stars"><span aria-hidden="true">★</span></label></fieldset>
+    <label>Your review<textarea id="r-text" maxlength="600" placeholder="What did I build for you, and how has it helped?"></textarea></label>
+    <div class="fr"><label>Your name<input id="r-name" autocomplete="name" maxlength="60"></label><label>Business or role (optional)<input id="r-biz" autocomplete="organization" maxlength="80"></label></div>
+    <label>Email or WhatsApp number<input id="r-who" autocomplete="email" maxlength="80"></label>
+    <small class="hint">Never shown on the website. It's only used to confirm the review is yours.</small>
+    <label class="ok"><input type="checkbox" id="r-ok"><span>Mubexo Digital may show this review on its website with my name and business.</span></label>
+    <button class="btn g" type="submit">Send review</button>
+    <p class="hint" id="r-msg" role="status"></p>
+   </form>
+  </details>
+ </div>
+</section>
+
 <section class="band" id="faq">
  <div class="wrap">
   <div class="head rv"><h2>Questions</h2><p class="mono">Quick answers</p></div>
@@ -860,6 +895,10 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
 /* Your WhatsApp number in international format, digits only, e.g. 923001234567 */
 const WA_NUMBER = "923350001465";
 const WA_LABEL = "+92 335 0001465";
+/* Address of the reviews service. Empty = no reviews are shown and the form only sends an email. */
+const REVIEWS_API = "https://qgbkyqmdmtvbbnjzqibz.supabase.co/rest/v1/rpc/";
+/* Supabase publishable key (public by design): it can only read shown reviews and use a client link */
+const REVIEWS_KEY = "sb_publishable_yNQwkTgIHSIutpEFykTF5A_saymhYGz";
 /* Paste your page links here. A link left empty is hidden on the site. */
 
 const SERVICES = [
@@ -1072,6 +1111,62 @@ const deliver = async (btn, title, data, text) => {
 };
 window.mubexoSend = FORM_KEY ? deliver : null;
 const mailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+/* client reviews: every published review and its rating comes from the reviews service */
+const reviewCall = async (fn, data) => {
+ const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
+ try {
+  const res = await fetch(REVIEWS_API + fn, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", apikey: REVIEWS_KEY }, body: JSON.stringify(data || {}) });
+  return res.ok ? await res.json() : null;
+ } catch (err) { return null; } finally { clearTimeout(timer); }
+};
+const loadReviews = async () => {
+ if (!REVIEWS_API) return;
+ try {
+  const d = await reviewCall("get_reviews");
+  if (!d || !d.count) return;
+  const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+  const stars = n => { const e = el("div", "★".repeat(n), "rst"); e.append(el("i", "★".repeat(5 - n))); e.setAttribute("role", "img"); e.setAttribute("aria-label", n + " out of 5 stars"); return e; };
+  $("r-list").replaceChildren(...d.reviews.map(r => {
+   const f = el("figure", "", "glass"), by = el("figcaption");
+   by.append(el("b", r.n), [r.b, new Date(r.d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })].filter(Boolean).join(", "));
+   f.append(stars(r.s), el("blockquote", r.t), by); return f;
+  }));
+  $("r-avg").textContent = d.avg.toFixed(1) + " out of 5, from " + d.count + (d.count === 1 ? " client review" : " client reviews");
+ } catch (err) {}
+};
+loadReviews();
+/* #review opens the form. #review-CODE is a client's own link: that review is published as soon as it's sent */
+const reviewCode = () => (location.hash.match(/^#review-([a-z0-9]{8,64})$/) || [])[1] || "";
+const openReview = () => { if (location.hash === "#review" || reviewCode()) { $("review").open = true; $("review").scrollIntoView(); } };
+addEventListener("hashchange", openReview); openReview();
+$("rf").addEventListener("submit", async e => {
+ e.preventDefault();
+ const v = id => $(id).value.trim(), star = document.querySelector("#rf [name=stars]:checked"), who = v("r-who");
+ const stop = (t, el) => { $("r-msg").textContent = t; el.focus(); };
+ if (!star) return stop("Please choose a rating.", document.querySelector("#rf [name=stars]"));
+ if (v("r-text").length < 10) return stop("Please write a few words about the work.", $("r-text"));
+ if (!v("r-name")) return stop("Please add your name.", $("r-name"));
+ if (!mailOk(who) && who.replace(/\D/g, "").length < 8) return stop("Please add your email or WhatsApp number.", $("r-who"));
+ if (!$("r-ok").checked) return stop("Please tick the box so I can show your review.", $("r-ok"));
+ $("r-msg").textContent = "";
+ const text = "Review for Mubexo Digital\n\nRating: " + star.value + "/5\nReview: " + v("r-text") + "\nName: " + v("r-name") + "\nBusiness: " + (v("r-biz") || "-") + "\nI agree to this review being shown on the website.";
+ if (!FORM_KEY) { openLink(waBase + "?text=" + encodeURIComponent(text), true); return; }
+ const btn = e.target.querySelector("button"), code = reviewCode(); let live = false, used = false;
+ if (sending) return;
+ if (REVIEWS_API && code) {
+  btn.disabled = true; btn.textContent = "Sending…";
+  const r = await reviewCall("submit_review", { p_code: code, p_name: v("r-name"), p_business: v("r-biz"), p_stars: +star.value, p_text: v("r-text"), p_permission: true });
+  live = r === "published"; used = r === "code";
+  btn.disabled = false; btn.textContent = "Send review";
+ }
+ const sent = await deliver(btn, "New review: " + star.value + "/5 from " + v("r-name"), { rating: star.value + "/5", review: v("r-text"), name: v("r-name"), business: v("r-biz") || "-", contact: who, ...(mailOk(who) ? { email: who } : {}), permission: "Agreed to show it on the website", status: live ? "Live on the website now" : used ? "Not live: this link was already used or is wrong" : "Not live: waiting for you" }, text);
+ if (live && !sent) popup(true);
+ if (live || sent) {
+  e.target.reset(); $("done-t").textContent = "Thank you!";
+  $("done-p").textContent = live ? "Your review is live on the website now." : "Your review has been sent. It goes live once it's been checked.";
+  if (live) { history.replaceState(null, "", "#reviews"); $("review").open = false; loadReviews(); }
+ }
+});
 $("qf").addEventListener("submit", async e => {
  e.preventDefault();
  if (!named()) return;
