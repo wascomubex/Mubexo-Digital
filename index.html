@@ -118,7 +118,7 @@ a{color:inherit}
 
 /* ===== hero ===== */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px max(4vw,16px) 70px;overflow:hidden;isolation:isolate}
-#sky{position:absolute;max-width:none;left:50%;top:105%;z-index:-2;opacity:.85;transform:translate(-50%,-50%)}
+#sky{position:absolute;left:50%;top:50%;z-index:-2;opacity:0;pointer-events:none;will-change:transform;transition:opacity .8s}#sky.on{opacity:.85;animation:orbit 150s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}
 /* anything that moves stops while its section is off screen */
 .off *,.off *:before,.off *:after,.off:before,.off:after{animation-play-state:paused!important}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,5,10,.1),rgba(4,5,10,0) 45%,rgba(4,5,10,.55))}
@@ -275,6 +275,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
 #works{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .wk .v{aspect-ratio:16/10;display:block;position:relative;background:#0c0d12}
 .wk .v video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wk .pl{position:absolute;inset:0;z-index:2;margin:auto;width:68px;height:68px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#111;background:linear-gradient(170deg,#ffe07a,var(--gold));box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}.wk .pl[hidden]{display:none}
 .wk .live{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font:600 12px "Inter Tight",sans-serif;color:#fff;background:rgba(10,10,14,.45);border:1px solid rgba(255,255,255,.22);}
 .wk .live i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
 .wk .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -298,7 +299,7 @@ footer{padding:0 max(3vw,12px) 14px;overflow:hidden}
   radial-gradient(30vmax 30vmax at 88vw 45vh,rgba(240,74,12,var(--a2)),rgba(240,74,12,calc(var(--a2)*.5)) 38%,rgba(240,74,12,calc(var(--a2)*.14)) 70%,rgba(240,74,12,0)),
   radial-gradient(34vmax 30vmax at 62vw 80vh,rgba(28,84,255,var(--a3)),rgba(28,84,255,calc(var(--a3)*.55)) 38%,rgba(28,84,255,calc(var(--a3)*.15)) 70%,rgba(28,84,255,0)),
   radial-gradient(120% 80% at 50% 0%,#0b0d18,#04050a 60%)}
- #sky{opacity:.3}
+ #sky.on{opacity:.6}
  .btn.o,.pill{border-color:rgba(255,255,255,.42);}
 }
 
@@ -514,11 +515,11 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 @keyframes msg{from{opacity:0;transform:translateY(10px)}}
 /* old or new slider */
 .ba-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:28px 0 12px}.ba-h p{color:#c0c1c5;font-size:15px}
-.ba{--x:50%;position:relative;height:clamp(280px,34vw,420px);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.28);contain:layout paint}
+.ba{position:relative;height:clamp(280px,34vw,420px);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.28);contain:layout paint}
 .ba>div{position:absolute;inset:0}.ob{background:#f4efcf;color:#000;font:15px/1.35 "Times New Roman",Times,serif;padding:14px 18px}.ob b{display:block;font-size:clamp(20px,2.6vw,30px);line-height:1.15;color:#a00000;text-decoration:underline;max-width:46%;overflow-wrap:anywhere}.ob u{color:#00c;margin-right:8px}.ob img{width:min(38%,230px);height:96px;object-fit:fill;border:3px ridge #999;margin:10px 0;display:block}.ob p{max-width:42%;font-size:14px}
-.nb{clip-path:inset(0 0 0 var(--x));background:#222;color:#fff}.nb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nb:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.72),rgba(0,0,0,.12) 75%)}
-.nb div{position:absolute;z-index:1;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);width:42%;text-align:right;display:grid;justify-items:end;gap:10px}.nb b{font:600 clamp(22px,3.8vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}.nb span{font-size:clamp(14px,1.5vw,18px);line-height:1.35}.nb i{font:600 14px/40px "Inter Tight",sans-serif;background:#fff;color:#111;padding:0 16px;border-radius:10px}
-.ba:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--gold2);pointer-events:none}.ba .kn{position:absolute;inset:auto;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--gold2);color:#111;display:grid;place-items:center;z-index:2;pointer-events:none}
+.nb{overflow:hidden;transform:translateX(50%);will-change:transform}.nbi{position:absolute;inset:0;transform:translateX(-50%);will-change:transform;background:#222;color:#fff}.nb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nbi:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.72),rgba(0,0,0,.12) 75%)}
+.nb .nt{position:absolute;z-index:1;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);width:42%;text-align:right;display:grid;justify-items:end;gap:10px}.nb b{font:600 clamp(22px,3.8vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}.nb span{font-size:clamp(14px,1.5vw,18px);line-height:1.35}.nb i{font:600 14px/40px "Inter Tight",sans-serif;background:#fff;color:#111;padding:0 16px;border-radius:10px}
+.ba .ln{z-index:2;pointer-events:none;transform:translateX(50%);will-change:transform}.ba .ln:before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:var(--gold2)}.ba .kn{position:absolute;inset:auto;top:50%;left:0;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--gold2);color:#111;display:grid;place-items:center;z-index:2;pointer-events:none}
 .ba input{position:absolute;z-index:3;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:ew-resize;margin:0;padding:0;touch-action:pan-y}.ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
 .ba em{position:absolute;z-index:2;bottom:12px;font:600 13px/28px "Inter Tight",sans-serif;padding:0 12px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;pointer-events:none}.ba em.l{left:12px}.ba em.r{right:12px}
 /* who I build for */
@@ -531,7 +532,7 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 @media(max-width:1060px){.try{grid-template-columns:repeat(2,minmax(0,1fr))}.try-c{grid-column:1/-1}.phb{max-width:300px;width:100%;margin:auto}.qo{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.try{gap:12px;grid-template-columns:minmax(0,1fr)}.try-c,.quiz{padding:14px;gap:12px}.try-c .btn{margin-top:0}.try-c ol{gap:6px}.try-c li{font-size:14px;gap:10px}.try-c li:before{width:24px;height:24px}
  .phs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-12px;padding:0 12px 4px;scrollbar-width:none}.phs::-webkit-scrollbar{display:none}.phb{flex:0 0 270px;scroll-snap-align:center;margin:0}.phn{height:470px}.sh{height:160px}.cap{margin-top:6px}
- .ba-h{margin:18px 0 10px}.ba{height:270px}.nb div{gap:6px}.ob p{display:none}
+ .ba-h{margin:18px 0 10px}.ba{height:270px}.nb .nt{gap:6px}.ob p{display:none}
  .tb.sc{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:2px 12px;scrollbar-width:none}.tb.sc::-webkit-scrollbar{display:none}.tb.sc button{flex:none}
  .biz{grid-template-columns:minmax(0,1fr)}.biz>img{min-height:0;height:190px}.biz-t{padding:14px;gap:8px}.biz li{padding:8px 0}
  .qo{gap:8px}.qo button{font-size:13px}.qo span{padding:8px}.qz{grid-template-columns:96px minmax(0,1fr);gap:12px}.qz b{font-size:19px}.qz .ac{grid-column:1/-1;justify-items:stretch}.qz .btn{justify-content:center}}
@@ -552,7 +553,7 @@ input,select,textarea{min-height:46px;padding:9px 13px;border-radius:12px;font-s
 @media(prefers-reduced-motion:reduce){#intro{display:none}.hero h1,.hero .sub,.hero>.mono,.hero .cta,.cols i,.wk .live i,.avail i,#sky,.hero-glass:after,.chat p{animation:none}.pre{transform:none}#cur{display:none}}
 .bizl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}.bizl span{color:var(--mute);font-size:15px;margin-right:4px}.bizl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}.bizl a:hover,.bizl a:focus-visible{border-color:var(--gold);color:var(--gold2)}@media(max-width:760px){.bizl span{width:100%}}
 #q-box:empty{min-height:190px}.biz{min-height:330px}@media(max-width:760px){#q-box:empty{min-height:270px}.biz{min-height:535px}}
-html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
+html:not(.full) .band>.wrap:not(.laid){content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media(max-width:1060px){.ob p:last-of-type{display:none}}
 /* ===== selected work as a deck: each card sticks and the next one slides over it (CSS only, no scroll script) ===== */
 #works.stack{--top:76px;--st:9px;--in:5px;display:block;overflow:visible;margin-inline:0;padding:0}
@@ -608,6 +609,7 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
  </nav>
  <div class="side-foot">
   <a class="btn g wa" href="#contact">Message me on WhatsApp</a>
+  <a class="btn o mail" href="mailto:create@mubexodigital.com?subject=Project%20enquiry">Send me an email</a>
   <p class="mono">Websites · Apps · Software</p>
  </div>
 </aside>
@@ -623,7 +625,7 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
 </nav>
 
 <header class="hero" id="top">
- <img id="sky" alt="" aria-hidden="true" hidden>
+ <canvas id="sky" aria-hidden="true" width="1" height="1"></canvas>
  <div class="hero-glass" aria-hidden="true"></div>
  <h1>Innovation <span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span> without <span class="pill r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span> limits.</h1>
  <p class="sub">We build <b>websites, apps &amp; software</b> that sell.</p>
@@ -661,16 +663,16 @@ html:not(.full) .band>.wrap{content-visibility:auto;contain-intrinsic-size:auto 
    </div>
    <div class="phs">
     <div class="phb"><div class="phn"><div class="scr">
-     <div class="sh"><img data-hero alt="" width="840" height="630" decoding="async"><div class="sn"><span data-nm></span><span data-city></span></div><div class="sd"><b data-nm></b><span data-tag></span></div></div>
+     <div class="sh"><img data-hero src="assets/real/biryani-s.webp" loading="lazy" alt="" width="840" height="630" decoding="async"><div class="sn"><span data-nm>Karachi Grill</span><span data-city>Lahore</span></div><div class="sd"><b data-nm>Karachi Grill</b><span data-tag>Fresh desi food, hot at your door</span></div></div>
      <div class="its" id="y-its"></div><button type="button" class="ord" id="y-ord"></button></div></div><p class="cap">What your customer sees</p></div>
-    <div class="phb"><div class="phn" id="y-wa"><div class="scr wa-s"><div class="wah"><img data-hero alt="" width="36" height="36" decoding="async"><span><span data-nm></span><small>Your WhatsApp</small></span></div><div class="chat" id="y-chat" aria-live="polite"></div></div></div><p class="cap">What you receive</p></div>
+    <div class="phb"><div class="phn" id="y-wa"><div class="scr wa-s"><div class="wah"><img data-hero src="assets/real/biryani-s.webp" loading="lazy" alt="" width="36" height="36" decoding="async"><span><span data-nm>Karachi Grill</span><small>Your WhatsApp</small></span></div><div class="chat" id="y-chat" aria-live="polite"></div></div></div><p class="cap">What you receive</p></div>
    </div>
   </div>
   <div class="ba-h"><h3>Old website or new website?</h3><p>Drag to compare</p></div>
   <div class="ba" id="ba">
-   <div class="ob"><b data-nm></b><img data-hero alt="" decoding="async"><u>Home</u><u>About</u><u>Gallery</u><p>Welcome to our website. Please call us for price list.</p><p>Best quality, best service.<br>Visitors: 000412<br>Last updated 2011</p></div>
-   <div class="nb"><img data-hero alt="" decoding="async"><div><b data-nm></b><span data-tag></span><i>Message us</i></div></div>
-   <em class="l">Old</em><em class="r">New</em><span class="kn" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+   <div class="ob"><b data-nm>Karachi Grill</b><img data-hero src="assets/real/biryani-s.webp" loading="lazy" alt="" decoding="async"><u>Home</u><u>About</u><u>Gallery</u><p>Welcome to our website. Please call us for price list.</p><p>Best quality, best service.<br>Visitors: 000412<br>Last updated 2011</p></div>
+   <div class="nb"><div class="nbi"><img data-hero src="assets/real/biryani-s.webp" loading="lazy" alt="" decoding="async"><div class="nt"><b data-nm>Karachi Grill</b><span data-tag>Fresh desi food, hot at your door</span><i>Message us</i></div></div></div>
+   <em class="l">Old</em><em class="r">New</em><div class="ln"><span class="kn" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></div>
    <input type="range" id="ba-r" min="4" max="96" value="50" aria-label="Compare the old and the new website">
   </div>
   <p class="note">Sample businesses, prices and customers. Photos from Unsplash.</p>
@@ -911,6 +913,8 @@ const SERVICES = [
  {t:"Support", u:"website-care.html", c:"#f0d9a8", d:"Keep your site or app running smoothly after launch.", i:["Monthly care plan","Bug fix / update"], icon:'<path d="M28 6a8 8 0 0 0-9 11L6 30a3.5 3.5 0 0 0 5 5l13-13a8 8 0 0 0 11-9l-5 5-5-1-1-5z"/>'}
 ];
 
+/* phones get lighter copies of the recordings, from assets/work/m/ */
+const SMALL = matchMedia("(max-width:760px)").matches;
 /* Work: real screen recordings of sample apps we build. Videos live in assets/work/. */
 const WORK = [
  {k:"Real estate · 3D maps", t:"3D property explorer with live satellite", d:"Zoom from the whole planet down to a building on real satellite imagery, with 3D property blocks, price pins and viewing bookings.", tags:["Satellite map","3D","Real estate"], v:"estate"},
@@ -976,7 +980,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("men
 
 
 $("works").innerHTML = WORK.map((w,i) => `<article class="wk glass" style="--i:${i}">
- <div class="v"><video src="assets/work/${w.v}.mp4" data-poster="assets/work/${w.v}.webp" muted loop playsinline preload="none" aria-label="Screen recording of a sample ${esc(w.t.toLowerCase())}"></video><span class="live"><i></i>Screen recording</span></div>
+ <div class="v"><video src="assets/work/${SMALL ? "m/" : ""}${w.v}.mp4" data-poster="assets/work/${w.v}.webp" muted loop playsinline preload="none" aria-label="Screen recording of a sample ${esc(w.t.toLowerCase())}"></video><span class="live"><i></i>Screen recording</span><button type="button" class="pl" hidden aria-label="Play the screen recording"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
  <div class="b"><span class="k">${esc(w.k)}</span><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="tags">${w.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="go-row"><a class="go" href="#qf">Get one like this →</a></div></div></article>`).join("");
 $("works").style.setProperty("--n", WORK.length);
 {const W=$("works");
@@ -985,11 +989,26 @@ $("works").style.setProperty("--n", WORK.length);
 /* covers load just before they scroll into view */
 {const vs=document.querySelectorAll(".wk video"),set=v=>{v.poster=v.dataset.poster};
  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){set(e.target);o.unobserve(e.target)}}),{rootMargin:"900px 0px"});vs.forEach(v=>o.observe(v))}else vs.forEach(set)}
-{const vs=[...document.querySelectorAll(".wk video")],seen=new Set;let t;
- /* at most one row plays at a time (one video on phones), and only after scrolling settles */
- const max=matchMedia("(max-width:760px)").matches?1:3;
- const run=()=>{let n=0;if($("works").classList.contains("stack")){const top=vs.filter(v=>seen.has(v)).pop();vs.forEach(v=>{if(v===top)v.play().catch(()=>{});else v.pause()});return}vs.forEach(v=>{if(seen.has(v)&&n<max){n++;v.play().catch(()=>{})}else v.pause()})};
- if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)seen.add(e.target);else{seen.delete(e.target);e.target.pause()}});clearTimeout(t);t=setTimeout(run,350)},{threshold:.6});vs.forEach(v=>vo.observe(v))}}
+{const vs=[...document.querySelectorAll(".wk video")],seen=new Set,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;let t;
+ /* at most one row plays at a time (one video on phones and in the stack) */
+ const max=SMALL?1:3,btn=v=>v.parentNode.querySelector(".pl");
+ /* a browser can refuse to autoplay (battery saver, data saver): then a play button shows, and the first touch anywhere tries again */
+ const play=v=>{const p=v.play();if(p)p.then(()=>btn(v).hidden=true,e=>{if(e.name==="NotAllowedError")btn(v).hidden=false})};
+ const run=()=>{if(calm)return;let on=vs.filter(v=>seen.has(v));
+  /* in the stack: the card nearest the middle of the screen; of two in the same place, the one on top */
+  if($("works").classList.contains("stack")){let best=1e9,pick=[];on.forEach(v=>{const b=v.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-innerHeight/2);if(d<=best+8){best=d;pick=[v]}});on=pick}else on=on.slice(0,max);vs.forEach(v=>on.includes(v)?play(v):v.pause())};
+ vs.forEach(v=>{btn(v).addEventListener("click",()=>play(v));if(calm)btn(v).hidden=false});
+ if("IntersectionObserver" in window){
+  const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.intersectionRatio>=.39)seen.add(e.target);else{seen.delete(e.target);e.target.pause()}});clearTimeout(t);t=setTimeout(run,120)},{threshold:[.4,.7,.98]});vs.forEach(v=>vo.observe(v));
+  /* the recording is fetched a little before its card arrives, so it starts at once */
+  const pre=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;pre.unobserve(e.target);if(!calm&&!(navigator.connection&&navigator.connection.saveData))e.target.preload=SMALL?"metadata":"auto"}),{rootMargin:"70% 0px"});vs.forEach(v=>pre.observe(v));
+  ["pointerdown","touchend","keydown"].forEach(n=>addEventListener(n,run,{once:true,passive:true}));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)run()});
+ }else vs.forEach(v=>btn(v).hidden=false)}
+/* old or new slider */
+{const r=$("ba-r"),b=$("ba"),n=b.querySelector(".nb"),m=b.querySelector(".nbi"),l=b.querySelector(".ln");let f=0;
+ const set=()=>{f=0;const v=+r.value;n.style.transform=l.style.transform=`translateX(${v}%)`;m.style.transform=`translateX(${-v}%)`};
+ r.addEventListener("input",()=>{if(!f)f=requestAnimationFrame(set)});set()}
 
 $("steps").innerHTML = STEPS.map(s => `<div class="st glass"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
 
@@ -1193,22 +1212,23 @@ $("works").addEventListener("click", e => { const a = e.target.closest(".go"); i
 $("e-send").addEventListener("click", e => { e.preventDefault(); toForm($("e-send").dataset.text); });
 /* the try-it sections live in their own file, fetched after the page has opened */
 window.mx={$,esc,fmt,PRICES,toForm};
-addEventListener("load",()=>{const s=document.createElement("script");s.src="assets/features.js?v=16";document.body.append(s)});
+addEventListener("load",()=>{const s=document.createElement("script");s.src="assets/features.js?v=17";document.body.append(s)});
 
 $("yr").textContent = new Date().getFullYear();
 }
 
 {
- const im=document.getElementById("sky"),cv=document.createElement("canvas"),hero=document.getElementById("top"),ctx=cv.getContext&&cv.getContext("2d");
+ /* star trails: full circles around the middle of the screen, drawn once; the turning is a CSS transform, so it costs no script time */
+ const cv=document.getElementById("sky"),hero=document.getElementById("top"),ctx=cv.getContext&&cv.getContext("2d");
  if(ctx){let w0=0,h0=0;
   const draw=()=>{const W=hero.clientWidth,H=hero.clientHeight;if(W===w0&&Math.abs(H-h0)<140)return;w0=W;h0=H;
-   const R=Math.hypot(W/2,H*1.05)+4,d=Math.min(devicePixelRatio||1,1.5,1500/R),n=Math.round(Math.min(900,W*.7)*1.6);
-   cv.width=cv.height=Math.round(R*2*d);im.style.width=im.style.height=R*2+"px";ctx.setTransform(d,0,0,d,R*d,R*d);ctx.lineCap="round";
-   for(let i=0;i<n;i++){const r=30+Math.pow(Math.random(),.8)*(R-34),a=Math.random()*6.283,al=.12+Math.random()*.6;
-    ctx.strokeStyle=Math.random()<.07?`rgba(242,183,5,${al})`:`rgba(255,255,255,${al})`;ctx.lineWidth=Math.random()<.08?1.6:.4+Math.random()*.9;
-    ctx.beginPath();ctx.arc(0,0,r,a,a+.06+Math.random()*.32);ctx.stroke()}
-   cv.toBlob(b=>{if(!b)return;const o=im.src;im.src=URL.createObjectURL(b);im.hidden=false;if(o)URL.revokeObjectURL(o);cv.width=cv.height=1},"image/webp",.85)};
-  const go=()=>{draw();new ResizeObserver(draw).observe(hero)};window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
+   const R=Math.hypot(W/2,H/2)+80,d=Math.min(devicePixelRatio||1,1.5,1400/(R*2)),n=Math.round(Math.min(900,W*.9+120));
+   cv.width=cv.height=Math.round(R*2*d);cv.style.width=cv.style.height=R*2+"px";cv.style.margin=-R+"px 0 0 "+-R+"px";ctx.setTransform(d,0,0,d,R*d,R*d);ctx.lineCap="round";
+   for(let i=0;i<n;i++){const r=40+Math.pow(Math.random(),.7)*(R-44),a=Math.random()*6.283,al=.12+Math.random()*.6;
+    ctx.strokeStyle=Math.random()<.09?`rgba(242,183,5,${al})`:`rgba(255,255,255,${al})`;ctx.lineWidth=Math.random()<.08?1.6:.4+Math.random()*.9;
+    ctx.beginPath();ctx.arc(0,0,r,a,a+.1+Math.random()*.5);ctx.stroke()}
+   cv.classList.add("on")};
+  requestAnimationFrame(()=>setTimeout(()=>{draw();new ResizeObserver(draw).observe(hero)}));
  }
 }
 </script>
@@ -1217,7 +1237,9 @@ $("yr").textContent = new Date().getFullYear();
  const root=document.documentElement, still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  root.classList.add("ready");
  document.getElementById("intro").addEventListener("animationend",e=>{if(e.animationName==="iout")e.currentTarget.remove()});
- const motion=()=>{root.classList.add("full");
+ const motion=()=>{
+ const rest=[...document.querySelectorAll(".band>.wrap")],idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:400}):f=>setTimeout(f,60);
+ const next=()=>{const w=rest.shift();if(!w){root.classList.add("full");return}w.classList.add("laid");idle(next)};next();
  /* sections rise in once as they arrive; anything already on screen is never hidden */
  if("IntersectionObserver" in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;if(!c.contains("seen")){c.add("seen");if(!e.isIntersecting&&e.boundingClientRect.top>0){c.add("pre");return}io.unobserve(e.target);return}if(e.isIntersecting||e.boundingClientRect.top<0){c.add("in");io.unobserve(e.target);setTimeout(()=>c.remove("pre","in"),800)}}),{rootMargin:"0px 0px -6% 0px"});document.querySelectorAll(innerWidth<761?".rv":".rv:not(.glass):not(:has(.glass))").forEach(x=>io.observe(x))}
  /* ring that follows the mouse on computers */

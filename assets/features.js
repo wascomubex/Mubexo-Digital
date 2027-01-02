@@ -42,10 +42,9 @@ soon(() => {
  $("y-ord").addEventListener("click", () => { send(); const c = $("y-wa").parentNode, r = c.parentNode; if (r.scrollWidth > r.clientWidth + 4) r.scrollTo({ left: c.offsetLeft, behavior: "smooth" }); });
  $("y-photo").addEventListener("change", e => { const f = e.target.files[0]; if (!f || !/^image\//.test(f.type)) return; if (photo) URL.revokeObjectURL(photo); photo = URL.createObjectURL(f); hero(); $("y-pt").textContent = "Change photo"; });
  $("y-go").addEventListener("click", () => mubexoForm(`I tried the preview on your website. I'd like a website like this.\nBusiness type: ${TYPES[t].l}\nCity: ${$("y-city").value.trim() || "-"}`, $("y-name").value.trim()));
- const r = $("ba-r"), box = $("ba"); r.addEventListener("input", () => box.style.setProperty("--x", r.value + "%"));
  /* photos are fetched only when the section is near */
  const go = () => type(0);
- if ("IntersectionObserver" in window) { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: "500px 0px" }); o.observe($("try")); } else go();
+ if ("IntersectionObserver" in window) { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: "1200px 0px" }); o.observe($("try")); } else go();
 });
 
 /* ===== who I build for ===== */
